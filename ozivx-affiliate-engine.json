@@ -1,0 +1,1104 @@
+{
+  "name": "OZIVX Autonomous Affiliate Engine",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "11a1b2c3-0001-4000-8000-000000000001",
+      "name": "Stage 1 - Weekly Research Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -160,
+        -40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "11a1b2c3-0002-4000-8000-000000000002",
+      "name": "Stage 1 - Manual Test Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ozivx-affiliate-run",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "11a1b2c3-0021-4000-8000-000000000021",
+      "name": "Stage 1 - On-Demand Run Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -160,
+        280
+      ],
+      "webhookId": "22b2c3d4-0021-4000-8000-000000000021"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 1: Rotate across 3 high-ticket / recurring AI & SaaS niches (1 focused niche per run to keep LLM calls fast and reliable)\nconst niches = [\n  {\n    niche: 'AI Workflow Automation',\n    query: 'AI workflow automation SaaS',\n    focus: 'recurring B2B automation & AI agent platforms (20%-40% recurring commission)'\n  },\n  {\n    niche: 'AI Coding & Dev Tools',\n    query: 'AI coding editor developer SaaS',\n    focus: 'high-demand AI IDEs, code review, and cloud dev platforms'\n  },\n  {\n    niche: 'AI Video & UGC Creation',\n    query: 'AI video generator UGC SaaS',\n    focus: 'high-ticket AI video, avatar, and voiceover SaaS tools with recurring affiliate programs'\n  }\n];\n\nconst input = $input.first()?.json || {};\nconst body = input.body || input;\nconst weekIdx = Math.floor(Date.now() / (7 * 24 * 60 * 60 * 1000)) % niches.length;\nconst idx = Number.isInteger(body.niche_index) ? (body.niche_index % niches.length) : weekIdx;\nconst selected = niches[idx];\n\nreturn [{\n  json: {\n    ...selected,\n    run_id: `ozivx_${Date.now()}`,\n    site: 'ozivx.com'\n  }\n}];"
+      },
+      "id": "11a1b2c3-0003-4000-8000-000000000003",
+      "name": "Stage 1 - Set Niche Research Queries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        120,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://hn.algolia.com/api/v1/search",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ $json.query }}"
+            },
+            {
+              "name": "tags",
+              "value": "story"
+            },
+            {
+              "name": "hitsPerPage",
+              "value": "8"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11a1b2c3-0004-4000-8000-000000000004",
+      "name": "Stage 1 - Public AI & SaaS Discovery (No Key)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        360,
+        120
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are researching high-ticket or recurring SaaS & AI affiliate programs for ozivx.com (AI & SaaS Tools Hub).\n\nTARGET NICHE: {{ $('Stage 1 - Set Niche Research Queries').first().json.niche }}\nFOCUS: {{ $('Stage 1 - Set Niche Research Queries').first().json.focus }}\n\nLIVE PUBLIC TREND SIGNALS (Hacker News Algolia):\n{{ JSON.stringify(($json.hits || []).slice(0, 6).map(h => ({ title: h.title, url: h.url, points: h.points }))) }}\n\nCombine these live trend signals with your built-in knowledge of real, established high-ticket or recurring SaaS/AI affiliate programs in this niche. Select the top 2 programs with strong recurring commission rates and high buyer demand.\n\nReturn ONLY a valid JSON object with a single key \"programs\" containing an array of 2 objects. Each object MUST have:\n- tool_name (string)\n- slug (lowercase-hyphen string)\n- category (string)\n- website (url string)\n- affiliate_program_url (url string or \"\")\n- partner_email (string email if known/public like partners@domain.com, else \"\")\n- commission_rate (string, e.g. \"30% recurring\")\n- recurring (boolean)\n- demand_score (integer 1-100)\n- commission_score (integer 1-100)\n- overall_score (integer 1-100)\n- best_for (short string)\n- competitors (array of 2 competitor names)\n- pitch_angle (1 sentence why ozivx.com readers will convert)",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are the OZIVX Affiliate Research Analyst. Score SaaS and AI affiliate programs objectively by recurring commission rate, LTV, and buyer demand. Output strict valid JSON only, with no markdown fences or commentary.",
+          "maxIterations": 1
+        }
+      },
+      "id": "11a1b2c3-0005-4000-8000-000000000005",
+      "name": "Stage 1 - Research & Scoring Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        600,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 4000,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "id": "11a1b2c3-0023-4000-8000-000000000023",
+      "name": "Stage 1 - OpenRouter Model (Primary)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        520,
+        340
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "AwEgCtp7Kkf1BezJ",
+          "name": "OZ2X OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "11a1b2c3-0006-4000-8000-000000000006",
+      "name": "Stage 1 - Gemini Model (Fallback)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        700,
+        340
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9LIOJtwM3yqGXANc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Robust JSON parser for Stage 1 AI Agent output with curated recurring-SaaS fallback on 429/503 rate limits\nconst allItems = $input.all();\nconst nicheInfo = $('Stage 1 - Set Niche Research Queries').first()?.json || {};\nconst results = [];\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const objMatch = str.match(/\\{[\\s\\S]*\\}/);\n  if (objMatch) { try { return JSON.parse(objMatch[0]); } catch (_) {} }\n  const arrMatch = str.match(/\\[[\\s\\S]*\\]/);\n  if (arrMatch) { try { return JSON.parse(arrMatch[0]); } catch (_) {} }\n  return null;\n}\n\nfor (const item of allItems) {\n  if (item.json && item.json.error) continue;\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw);\n  const list = parsed ? (Array.isArray(parsed.programs) ? parsed.programs : (Array.isArray(parsed) ? parsed : [])) : [];\n  for (const p of list) {\n    if ((Number(p.overall_score) || 80) >= 70) {\n      const slug = String(p.slug || p.tool_name || 'tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n      results.push({\n        json: {\n          ...p,\n          slug,\n          overall_score: Number(p.overall_score) || 80,\n          competitors: Array.isArray(p.competitors) ? p.competitors : ['Make', 'Zapier'],\n          source: 'gemini_ai',\n          discovered_at: new Date().toISOString(),\n          affiliate_placeholder: `{{AFFILIATE_LINK_${slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}}}`\n        }\n      });\n    }\n  }\n}\n\nif (results.length === 0) {\n  const fallbackCatalog = [\n    {\n      tool_name: 'n8n',\n      slug: 'n8n',\n      category: nicheInfo.niche || 'AI Workflow Automation',\n      website: 'https://n8n.io',\n      affiliate_program_url: 'https://n8n.io/affiliates/',\n      partner_email: 'partners@n8n.io',\n      commission_rate: '30% recurring (12 months)',\n      recurring: true,\n      demand_score: 96,\n      commission_score: 92,\n      overall_score: 94,\n      best_for: 'Builders orchestrating multi-agent AI workflows and SaaS automation',\n      competitors: ['Make', 'Zapier'],\n      pitch_angle: 'High developer & agency retention drives strong recurring payouts.'\n    },\n    {\n      tool_name: 'Make',\n      slug: 'make',\n      category: nicheInfo.niche || 'AI Workflow Automation',\n      website: 'https://www.make.com',\n      affiliate_program_url: 'https://www.make.com/en/partners-directory',\n      partner_email: 'partners@make.com',\n      commission_rate: '20% recurring (24 months)',\n      recurring: true,\n      demand_score: 91,\n      commission_score: 88,\n      overall_score: 90,\n      best_for: 'Marketing teams and no-code operators connecting cloud SaaS apps',\n      competitors: ['n8n', 'Zapier'],\n      pitch_angle: 'Long 24-month recurring commission window with broad SMB appeal.'\n    }\n  ];\n  for (const p of fallbackCatalog) {\n    results.push({\n      json: {\n        ...p,\n        source: 'curated_fallback_on_rate_limit',\n        discovered_at: new Date().toISOString(),\n        affiliate_placeholder: `{{AFFILIATE_LINK_${p.slug.toUpperCase()}}}`\n      }\n    });\n  }\n}\n\nreturn results.slice(0, 2);"
+      },
+      "id": "11a1b2c3-0007-4000-8000-000000000007",
+      "name": "Stage 1 - Filter High-Score Programs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Write a concise, high-converting B2B affiliate partnership and custom higher-commission request email from OZIVX (https://ozivx.com — AI & SaaS Tools Hub) to the partner team of the following tool:\n\nTOOL DATA:\n{{ JSON.stringify($json) }}\n\nGoals of the email:\n1. Introduce OZIVX as a curated AI & SaaS review, head-to-head comparison, and workflow playbook hub.\n2. Mention we are publishing a dedicated review and comparison page featuring {{ $json.tool_name }} vs {{ ($json.competitors || []).join(' & ') }}.\n3. Request official affiliate approval plus a higher custom commission tier or extended cookie window for dedicated placement.\n4. Keep it under 150 words, clear, respectful, and spam-free.\n5. End the email with the exact signature:\nBest regards,\nBashar Al qaisi\nOZIVX Partnerships Manager\n\nReturn ONLY valid JSON with keys:\n- subject (string)\n- body_html (clean HTML string)\n- body_text (plain text string)\n- target_email (use partner_email if provided, else \"partners@<domain>\" from website)\n- follow_up_days (integer, e.g. 5)",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are the OZIVX Partnerships Manager (Bashar Al qaisi). Write crisp, credible SaaS partnership outreach emails ending with the exact signature: Best regards,\\nBashar Al qaisi\\nOZIVX Partnerships Manager. Return strict valid JSON only without markdown fences.",
+          "maxIterations": 1
+        }
+      },
+      "id": "11a1b2c3-0008-4000-8000-000000000008",
+      "name": "Stage 2 - Partnership Outreach Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1140,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 4000,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "id": "11a1b2c3-0024-4000-8000-000000000024",
+      "name": "Stage 2 - OpenRouter Model (Primary)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        1060,
+        340
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "AwEgCtp7Kkf1BezJ",
+          "name": "OZ2X OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "11a1b2c3-0009-4000-8000-000000000009",
+      "name": "Stage 2 - Gemini Model (Fallback)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        1240,
+        340
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9LIOJtwM3yqGXANc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst prevItems = $('Stage 1 - Filter High-Score Programs').all();\n\nconst EXACT_SIG_TEXT = 'Best regards,\\nBashar Al qaisi\\nOZIVX Partnerships Manager';\nconst EXACT_SIG_HTML = '<p>Best regards,<br>Bashar Al qaisi<br>OZIVX Partnerships Manager</p>';\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const m = str.match(/\\{[\\s\\S]*\\}/);\n  if (m) { try { return JSON.parse(m[0]); } catch (_) {} }\n  return null;\n}\n\nfunction enforceHtmlSignature(html) {\n  let cleaned = String(html || '').trim();\n  cleaned = cleaned.replace(/(<p>\\s*)?(Best regards|Kind regards|Warm regards|Regards|Sincerely|Thanks|Cheers)[\\s\\S]*$/i, '').trim();\n  return `${cleaned}\\n${EXACT_SIG_HTML}`;\n}\n\nfunction enforceTextSignature(text) {\n  let cleaned = String(text || '').trim();\n  cleaned = cleaned.replace(/(Best regards|Kind regards|Warm regards|Regards|Sincerely|Thanks|Cheers)[\\s\\S]*$/i, '').trim();\n  return `${cleaned}\\n\\n${EXACT_SIG_TEXT}`;\n}\n\nreturn items.map((item, idx) => {\n  const tool = prevItems[idx]?.json || {};\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw) || {};\n  const host = String(tool.website || '').replace(/^https?:\\/\\//, '').replace(/^www\\./, '').split('/')[0];\n  const fallbackEmail = host ? `partners@${host}` : 'partners@ozivx.com';\n\n  const baseHtml = parsed.body_html || `<p>Hi team,</p><p>We are featuring ${tool.tool_name || 'your platform'} on ozivx.com in a dedicated review and comparison guide, and we would love to discuss affiliate partnership terms and a custom commission tier.</p>`;\n  const baseText = parsed.body_text || `Hi team,\\n\\nWe are featuring ${tool.tool_name || 'your platform'} on ozivx.com in a dedicated review and comparison guide, and we would love to discuss affiliate partnership terms and a custom commission tier.`;\n\n  return {\n    json: {\n      ...tool,\n      outreach_subject: parsed.subject || `Partnership & Review Feature on OZIVX.com — ${tool.tool_name || 'Your Tool'}`,\n      outreach_body_html: enforceHtmlSignature(baseHtml),\n      outreach_body_text: enforceTextSignature(baseText),\n      outreach_target_email: parsed.target_email || tool.partner_email || fallbackEmail,\n      follow_up_days: Number(parsed.follow_up_days) || 5,\n      outreach_created_at: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "id": "11a1b2c3-0010-4000-8000-000000000010",
+      "name": "Stage 2 - Prepare Outreach Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1420,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "draft",
+        "operation": "create",
+        "subject": "={{ $json.outreach_subject }}",
+        "emailType": "html",
+        "message": "={{ $json.outreach_body_html }}",
+        "options": {
+          "sendTo": "={{ $json.outreach_target_email }}"
+        }
+      },
+      "id": "11a1b2c3-0011-4000-8000-000000000011",
+      "name": "Stage 2 - Gmail Draft Outreach",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1660,
+        120
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Merge Gmail draft result back with tool metadata so Stage 3 reads cleanly from $json (zero pairedItem errors)\nconst gmailItems = $input.all();\nconst outreachItems = $('Stage 2 - Prepare Outreach Payload').all();\n\nreturn outreachItems.map((outItem, idx) => {\n  const g = gmailItems[idx]?.json || {};\n  return {\n    json: {\n      ...outItem.json,\n      gmail_draft_id: g.id || '',\n      outreach_status: g.id ? 'DRAFT_CREATED' : 'SKIPPED_OR_ERROR'\n    }\n  };\n});"
+      },
+      "id": "11a1b2c3-0022-4000-8000-000000000022",
+      "name": "Stage 2 - Merge Outreach Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1900,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate a publish-ready SEO review and head-to-head comparison asset for ozivx.com for this tool:\n\nTOOL METADATA:\n{{ JSON.stringify($json) }}\n\nRequirements:\n1. Use the exact affiliate link placeholder: {{ $json.affiliate_placeholder }} in all CTA buttons/links with rel=\"noopener noreferrer sponsored\".\n2. Include a clear Affiliate Disclosure notice.\n3. Provide both:\n   - html_card_and_article: clean dark-theme compatible HTML snippet matching ozivx.com styling\n   - markdown_article: full SEO Markdown review & comparison vs {{ ($json.competitors || []).join(' and ') }}\n4. Include pros, cons, pricing overview, best-for verdict, and FAQ (3 questions).\n\nReturn ONLY valid JSON with keys:\n- seo_title (string, <= 60 chars)\n- meta_description (string, <= 155 chars)\n- target_keywords (array of 5 strings)\n- html_card_and_article (string)\n- markdown_article (string)",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are the OZIVX Senior SEO & SaaS Review Editor. Write honest, high-converting, structured software reviews and comparisons with transparent affiliate disclosures. Output strict valid JSON only.",
+          "maxIterations": 1
+        }
+      },
+      "id": "11a1b2c3-0012-4000-8000-000000000012",
+      "name": "Stage 3 - SEO Review & Comparison Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2160,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 4000,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "id": "11a1b2c3-0025-4000-8000-000000000025",
+      "name": "Stage 3 - OpenRouter Model (Primary)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        340
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "AwEgCtp7Kkf1BezJ",
+          "name": "OZ2X OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "11a1b2c3-0013-4000-8000-000000000013",
+      "name": "Stage 3 - Gemini Model (Fallback)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2260,
+        340
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9LIOJtwM3yqGXANc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const seoItems = $input.all();\nconst mergedItems = $('Stage 2 - Merge Outreach Result').all();\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const m = str.match(/\\{[\\s\\S]*\\}/);\n  if (m) { try { return JSON.parse(m[0]); } catch (_) {} }\n  return null;\n}\n\nfunction esc(s) {\n  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\n}\n\nreturn seoItems.map((item, idx) => {\n  const meta = mergedItems[idx]?.json || {};\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw) || {};\n\n  const slug = String(meta.slug || meta.tool_name || 'tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n  const seoTitle = parsed.seo_title || `${meta.tool_name || 'AI Tool'} Review & Comparison (2026) | OZIVX`;\n  const metaDesc = parsed.meta_description || `Independent review and comparison of ${meta.tool_name || 'this AI tool'} on OZIVX.`;\n  const canonicalUrl = `https://ozivx.com/reviews/${slug}/`;\n  const bodyHtml = parsed.html_card_and_article || `<article><h1>${esc(seoTitle)}</h1><p>${esc(metaDesc)}</p><p><a href=\"${esc(meta.affiliate_placeholder || '{{AFFILIATE_LINK}}')}\" rel=\"noopener noreferrer sponsored\">Visit ${esc(meta.tool_name || 'Tool')}</a></p></article>`;\n\n  const fullHtmlPage = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>${esc(seoTitle)}</title>\n  <meta name=\"description\" content=\"${esc(metaDesc)}\" />\n  <link rel=\"canonical\" href=\"${canonicalUrl}\" />\n  <style>\n    body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1120;color:#f8fafc;margin:0;line-height:1.7}\n    .wrap{max-width:860px;margin:0 auto;padding:32px 20px 64px}\n    a{color:#38bdf8}\n    .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid #263449;margin-bottom:28px}\n    .card{background:#162033;border:1px solid #263449;border-radius:16px;padding:28px}\n    .disc{margin-top:28px;padding:14px;border-radius:10px;background:#0f172a;border:1px solid #263449;color:#94a3b8;font-size:13px}\n  </style>\n</head>\n<body>\n  <div class=\"wrap\">\n    <header class=\"nav\"><a href=\"/\" style=\"font-weight:800;text-decoration:none;color:#f8fafc\">OZIVX — AI &amp; SaaS Tools Hub</a><a href=\"/\">← All Tools</a></header>\n    <main class=\"card\">${bodyHtml}</main>\n    <footer class=\"disc\"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, OZIVX may earn a commission at no extra cost to you.</footer>\n  </div>\n</body>\n</html>`;\n\n  const htmlBase64 = Buffer.from(fullHtmlPage, 'utf8').toString('base64');\n\n  const record = {\n    logged_at: new Date().toISOString(),\n    record_type: 'program',\n    tool_name: String(meta.tool_name || ''),\n    slug,\n    review_path: `reviews/${slug}/index.html`,\n    review_url: canonicalUrl,\n    seo_title: seoTitle,\n    html_base64: htmlBase64,\n    status: `${meta.outreach_status || 'DRAFT_CREATED'} | PENDING_APPROVAL`,\n    metrics: `score:${meta.overall_score || 0} | comm:${meta.commission_rate || 'N/A'} | clicks:0 | rev:$0`,\n    details_json: JSON.stringify({\n      slug,\n      category: meta.category || '',\n      review_url: canonicalUrl,\n      outreach_email: meta.outreach_target_email || '',\n      gmail_draft_id: meta.gmail_draft_id || '',\n      affiliate_placeholder: meta.affiliate_placeholder || '',\n      seo_title: seoTitle,\n      meta_description: metaDesc,\n      html_snippet: bodyHtml,\n      markdown_article: parsed.markdown_article || ''\n    })\n  };\n\n  return { json: record };\n});"
+      },
+      "id": "11a1b2c3-0014-4000-8000-000000000014",
+      "name": "Stage 3 - Build Content & Tracker Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Configure your ozivx.com GitHub repository details once to enable automatic review publishing & dynamic sitemap.xml commits\nconst GITHUB_OWNER = 'YOUR_GITHUB_USERNAME';\nconst GITHUB_REPO = 'ozivx';\nconst GITHUB_BRANCH = 'main';\nconst GITHUB_TOKEN = 'YOUR_GITHUB_PAT_TOKEN';\n\nconst ready = Boolean(\n  GITHUB_OWNER && !GITHUB_OWNER.startsWith('YOUR_') &&\n  GITHUB_REPO &&\n  GITHUB_TOKEN && !GITHUB_TOKEN.startsWith('YOUR_')\n);\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    github_owner: GITHUB_OWNER,\n    github_repo: GITHUB_REPO,\n    github_branch: GITHUB_BRANCH,\n    github_token: GITHUB_TOKEN,\n    github_ready: ready\n  }\n}));"
+      },
+      "id": "11a1b2c3-0030-4000-8000-000000000030",
+      "name": "Stage 3 - GitHub Publishing Config",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-gh-ready",
+              "leftValue": "={{ $json.github_ready }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0031-4000-8000-000000000031",
+      "name": "Stage 3 - Is GitHub Configured?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2700,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $json.github_owner }}/{{ $json.github_repo }}/contents/{{ $json.review_path }}?ref={{ $json.github_branch }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-SEO-Publisher"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11a1b2c3-0032-4000-8000-000000000032",
+      "name": "Stage 3 - Check Existing Review SHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2960,
+        -140
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $('Stage 3 - Is GitHub Configured?').item.json.github_owner }}/{{ $('Stage 3 - Is GitHub Configured?').item.json.github_repo }}/contents/{{ $('Stage 3 - Is GitHub Configured?').item.json.review_path }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Stage 3 - Is GitHub Configured?').item.json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-SEO-Publisher"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): publish review for ' + $('Stage 3 - Is GitHub Configured?').item.json.tool_name, content: $('Stage 3 - Is GitHub Configured?').item.json.html_base64, branch: $('Stage 3 - Is GitHub Configured?').item.json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "11a1b2c3-0033-4000-8000-000000000033",
+      "name": "Stage 3 - Publish Review to GitHub",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3220,
+        -140
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Stage 3 - GitHub Publishing Config').first().json.github_owner }}/{{ $('Stage 3 - GitHub Publishing Config').first().json.github_repo }}/contents/reviews?ref={{ $('Stage 3 - GitHub Publishing Config').first().json.github_branch }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Stage 3 - GitHub Publishing Config').first().json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-SEO-Publisher"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11a1b2c3-0034-4000-8000-000000000034",
+      "name": "Stage 3 - List Published Reviews (GitHub)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3480,
+        -140
+      ],
+      "executeOnce": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate dynamic XML Sitemap 0.9 for ozivx.com (Google Search Console ready)\nconst cfg = $('Stage 3 - GitHub Publishing Config').first()?.json || {};\nconst today = new Date().toISOString().slice(0, 10);\nconst rawItems = $input.all().map(i => i.json);\nconst slugs = new Set();\n\n// Collect directory slugs returned by GitHub /contents/reviews\nfor (const entry of rawItems) {\n  if (Array.isArray(entry)) {\n    for (const e of entry) { if (e && e.name) slugs.add(String(e.name)); }\n  } else if (entry && entry.name && entry.type === 'dir') {\n    slugs.add(String(entry.name));\n  }\n}\n\n// Also ensure newly generated slugs from this run are included\nfor (const rec of $('Stage 3 - Build Content & Tracker Record').all()) {\n  if (rec.json.slug) slugs.add(String(rec.json.slug));\n}\n\nconst urls = [\n  `  <url>\\n    <loc>https://ozivx.com/</loc>\\n    <lastmod>${today}</lastmod>\\n    <changefreq>daily</changefreq>\\n    <priority>1.0</priority>\\n  </url>`\n];\n\nfor (const s of Array.from(slugs).sort()) {\n  urls.push(`  <url>\\n    <loc>https://ozivx.com/reviews/${s}/</loc>\\n    <lastmod>${today}</lastmod>\\n    <changefreq>weekly</changefreq>\\n    <priority>0.8</priority>\\n  </url>`);\n}\n\nconst xml = `<?xml version=\"1.0\" encoding=\"UTF-8\"?>\\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\\n${urls.join('\\n')}\\n</urlset>\\n`;\nconst sitemapBase64 = Buffer.from(xml, 'utf8').toString('base64');\n\nreturn [{\n  json: {\n    github_owner: cfg.github_owner,\n    github_repo: cfg.github_repo,\n    github_branch: cfg.github_branch,\n    github_token: cfg.github_token,\n    total_urls: urls.length,\n    sitemap_xml: xml,\n    sitemap_base64: sitemapBase64\n  }\n}];"
+      },
+      "id": "11a1b2c3-0035-4000-8000-000000000035",
+      "name": "Stage 3 - Build Dynamic sitemap.xml",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3740,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $json.github_owner }}/{{ $json.github_repo }}/contents/sitemap.xml?ref={{ $json.github_branch }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-SEO-Publisher"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11a1b2c3-0036-4000-8000-000000000036",
+      "name": "Stage 3 - Check Existing sitemap.xml SHA",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4000,
+        -140
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_owner }}/{{ $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_repo }}/contents/sitemap.xml",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-SEO-Publisher"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): update dynamic sitemap.xml (' + $('Stage 3 - Build Dynamic sitemap.xml').first().json.total_urls + ' URLs)', content: $('Stage 3 - Build Dynamic sitemap.xml').first().json.sitemap_base64, branch: $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "11a1b2c3-0037-4000-8000-000000000037",
+      "name": "Stage 3 - Commit Dynamic sitemap.xml",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4260,
+        -140
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "logged_at": "={{ $json.logged_at }}",
+            "record_type": "={{ $json.record_type }}",
+            "tool_name": "={{ $json.tool_name }}",
+            "status": "={{ $json.status }}",
+            "metrics": "={{ $json.metrics }}",
+            "details_json": "={{ $json.details_json }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "logged_at", "displayName": "logged_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "record_type", "displayName": "record_type", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "tool_name", "displayName": "tool_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "status", "displayName": "status", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "metrics", "displayName": "metrics", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "details_json", "displayName": "details_json", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0015-4000-8000-000000000015",
+      "name": "Stage 4 - Log Programs to Data Table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2700,
+        120
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build clean executive run summary\nconst records = $('Stage 3 - Build Content & Tracker Record').all().map(i => i.json);\nreturn [{\n  json: {\n    site: 'ozivx.com',\n    run_completed_at: new Date().toISOString(),\n    total_programs_processed: records.length,\n    drafts_created: records.filter(r => String(r.status || '').startsWith('DRAFT_CREATED')).length,\n    programs: records.map(r => ({\n      tool_name: r.tool_name,\n      status: r.status,\n      metrics: r.metrics\n    }))\n  }\n}];"
+      },
+      "id": "11a1b2c3-0020-4000-8000-000000000020",
+      "name": "Stage 4 - Pipeline Run Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2960,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ozivx-affiliate-events",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "11a1b2c3-0016-4000-8000-000000000016",
+      "name": "Stage 4 - Affiliate Performance Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        420
+      ],
+      "webhookId": "22b2c3d4-0016-4000-8000-000000000016"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalize incoming click, approval, conversion, or payout webhook events for unified ozivx_affiliate_log table\nconst body = $json.body || $json;\nconst eventType = String(body.event_type || 'click').toLowerCase();\nconst programName = String(body.program_name || body.tool_name || 'unknown');\nconst clicks = Number(body.clicks || (eventType === 'click' ? 1 : 0));\nconst conversions = Number(body.conversions || (eventType === 'conversion' ? 1 : 0));\nconst commissionUsd = Number(body.commission_usd || body.revenue_usd || 0);\n\nreturn [{\n  json: {\n    logged_at: new Date().toISOString(),\n    record_type: 'event',\n    tool_name: programName,\n    status: String(body.approval_status || eventType).toUpperCase(),\n    metrics: `event:${eventType} | clicks:${clicks} | conv:${conversions} | rev:$${commissionUsd}`,\n    details_json: JSON.stringify({\n      affiliate_network: body.affiliate_network || 'direct',\n      source_page: body.source_page || 'ozivx.com',\n      reference_id: body.reference_id || body.transaction_id || '',\n      raw: body\n    }),\n    event_type: eventType,\n    program_name: programName\n  }\n}];"
+      },
+      "id": "11a1b2c3-0017-4000-8000-000000000017",
+      "name": "Stage 4 - Normalize Performance Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2700,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "logged_at": "={{ $json.logged_at }}",
+            "record_type": "={{ $json.record_type }}",
+            "tool_name": "={{ $json.tool_name }}",
+            "status": "={{ $json.status }}",
+            "metrics": "={{ $json.metrics }}",
+            "details_json": "={{ $json.details_json }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            { "id": "logged_at", "displayName": "logged_at", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "record_type", "displayName": "record_type", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "tool_name", "displayName": "tool_name", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "status", "displayName": "status", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "metrics", "displayName": "metrics", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false },
+            { "id": "details_json", "displayName": "details_json", "required": false, "defaultMatch": false, "display": true, "type": "string", "readOnly": false, "removed": false }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0018-4000-8000-000000000018",
+      "name": "Stage 4 - Log Events to Data Table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        420
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"ok\": true,\n  \"logged\": true,\n  \"program\": {{ JSON.stringify($('Stage 4 - Normalize Performance Event').first().json.program_name) }},\n  \"event_type\": {{ JSON.stringify($('Stage 4 - Normalize Performance Event').first().json.event_type) }},\n  \"timestamp\": {{ JSON.stringify($('Stage 4 - Normalize Performance Event').first().json.logged_at) }}\n}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "11a1b2c3-0019-4000-8000-000000000019",
+      "name": "Stage 4 - Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        3220,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Stage 1 - Weekly Research Schedule": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Set Niche Research Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Manual Test Trigger": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Set Niche Research Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - On-Demand Run Webhook": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Set Niche Research Queries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Set Niche Research Queries": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Public AI & SaaS Discovery (No Key)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Public AI & SaaS Discovery (No Key)": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Research & Scoring Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Research & Scoring Agent": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Filter High-Score Programs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Filter High-Score Programs": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Partnership Outreach Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Partnership Outreach Agent": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Prepare Outreach Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Prepare Outreach Payload": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Gmail Draft Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Gmail Draft Outreach": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Merge Outreach Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Merge Outreach Result": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - SEO Review & Comparison Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - SEO Review & Comparison Agent": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Build Content & Tracker Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Build Content & Tracker Record": {
+      "main": [
+        [
+          {
+            "node": "Stage 4 - Log Programs to Data Table",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Stage 3 - GitHub Publishing Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - GitHub Publishing Config": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Is GitHub Configured?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Is GitHub Configured?": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Check Existing Review SHA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Stage 3 - Check Existing Review SHA": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Publish Review to GitHub",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Publish Review to GitHub": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - List Published Reviews (GitHub)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - List Published Reviews (GitHub)": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Build Dynamic sitemap.xml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Build Dynamic sitemap.xml": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Check Existing sitemap.xml SHA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Check Existing sitemap.xml SHA": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Commit Dynamic sitemap.xml",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 4 - Log Programs to Data Table": {
+      "main": [
+        [
+          {
+            "node": "Stage 4 - Pipeline Run Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 4 - Affiliate Performance Webhook": {
+      "main": [
+        [
+          {
+            "node": "Stage 4 - Normalize Performance Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 4 - Normalize Performance Event": {
+      "main": [
+        [
+          {
+            "node": "Stage 4 - Log Events to Data Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 4 - Log Events to Data Table": {
+      "main": [
+        [
+          {
+            "node": "Stage 4 - Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - OpenRouter Model (Primary)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 1 - Research & Scoring Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Gemini Model (Fallback)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 1 - Research & Scoring Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Stage 2 - OpenRouter Model (Primary)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 2 - Partnership Outreach Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Gemini Model (Fallback)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 2 - Partnership Outreach Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Stage 3 - OpenRouter Model (Primary)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 3 - SEO Review & Comparison Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Gemini Model (Fallback)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 3 - SEO Review & Comparison Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "pinData": {}
+}

@@ -1,0 +1,3 @@
+logged_at,record_type,tool_name,status,metrics,details_json
+2026-11-28T15:35:00.000Z,program,n8n,DRAFT_OR_SKIPPED | PENDING_APPROVAL,score:96 | comm:30% recurring | clicks:0 | rev:$0,"{""slug"":""n8n"",""category"":""AI Workflow Automation"",""affiliate_placeholder"":""{{AFFILIATE_LINK_N8N}}"",""seo_title"":""n8n Review & Comparison (2026) | OZIVX""}"
+2026-11-28T15:36:00.000Z,event,n8n,CLICK,event:click | clicks:1 | conv:0 | rev:$0,"{""affiliate_network"":""direct"",""source_page"":""ozivx.com"",""reference_id"":""sample-click-001""}"
