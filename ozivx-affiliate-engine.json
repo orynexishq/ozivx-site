@@ -1534,7 +1534,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "https://raw.githubusercontent.com/orynexishq/ozivx-site/main/reviews-manifest.json",
+        "url": "https://ozivx.com/reviews-manifest.json",
         "options": {
           "timeout": 12000
         }
@@ -1552,7 +1552,7 @@
     {
       "parameters": {
         "method": "GET",
-        "url": "https://raw.githubusercontent.com/orynexishq/ozivx-site/main/affiliate-links.json",
+        "url": "https://ozivx.com/affiliate-links.json",
         "options": {
           "timeout": 12000
         }
