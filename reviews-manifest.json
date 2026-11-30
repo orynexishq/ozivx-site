@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-11-30T00:00:00Z",
+  "updated_at": "2026-11-30T01:11:32.254Z",
   "reviews": [
+    {
+      "slug": "t-scriptor-for-iphone-ipad",
+      "tool_name": "T-Scriptor for iPhone & iPad",
+      "category": "AI Video Script Generator",
+      "cat_key": "content",
+      "seo_title": "T-Scriptor for iPhone & iPad Review & Comparison",
+      "summary": "Explore the features, pros and cons, and pricing of T-Scriptor for iPhone & iPad. Discover how it compares to competitors like Copy.ai and Jasper AI.",
+      "best_for": "Content creators and digital marketers",
+      "score": 85,
+      "review_url": "/reviews/t-scriptor-for-iphone-ipad/",
+      "website": "https://www.tscriptor.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_T_SCRIPTOR_FOR_IPHONE_IPAD}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-11-30T01:11:28.709Z"
+    },
+    {
+      "slug": "contentin-for-agents",
+      "tool_name": "ContentIn for Agents",
+      "category": "AI Video Creation",
+      "cat_key": "content",
+      "seo_title": "ContentIn for Agents Review | AI Video Creation Tool",
+      "summary": "Discover how ContentIn for Agents optimizes video creation for real estate and marketing professionals, streamlining content production efficiently.",
+      "best_for": "Real estate and marketing professionals",
+      "score": 90,
+      "review_url": "/reviews/contentin-for-agents/",
+      "website": "https://www.contentin.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_CONTENTIN_FOR_AGENTS}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-11-30T01:11:28.708Z"
+    },
     {
       "slug": "code-climate",
       "tool_name": "Code Climate",
