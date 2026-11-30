@@ -104,7 +104,7 @@
     {
       "parameters": {
         "promptType": "define",
-        "text": "=You are researching high-ticket or recurring SaaS & AI affiliate programs for ozivx.com (AI & SaaS Tools Hub).\n\nTARGET NICHE: {{ $json.niche }}\nFOCUS: {{ $json.focus }}\nNICHE BENCHMARK: ARPU ~${{ $json.benchmark_arpu_usd }}/mo, Commission ~{{ $json.benchmark_commission_percent }}%, Recurring ~{{ $json.benchmark_recurring_months }} months.\nQUALIFICATION RULE: Only select REAL, LIVE SaaS/AI tools with an active website, projected_ltv_payout_usd >= 50, AND overall_score >= 70.\n\nALREADY REVIEWED / CONTACTED (STRICTLY EXCLUDED \u2014 DO NOT SELECT ANY OF THESE TOOLS, SLUGS, OR DOMAINS):\nSlugs: {{ JSON.stringify($json.excluded_slugs || []) }}\nTools: {{ JSON.stringify($json.excluded_tools || []) }}\nDomains: {{ JSON.stringify($json.excluded_domains || []) }}\n\nLIVE MULTI-SOURCE TREND SIGNALS (Hacker News + Product Hunt + GitHub + Dev.to):\n{{ JSON.stringify($json.signals || []) }}\n\nSelect 2 FRESH, real, established high-ticket or recurring SaaS/AI affiliate programs in this niche that are NOT in the excluded list above.\n\nReturn ONLY a valid JSON object with a single key \"programs\" containing an array of 2 objects. Each object MUST have:\n- tool_name (string)\n- slug (lowercase-hyphen string)\n- category (string)\n- website (valid https:// url string)\n- affiliate_program_url (real official affiliate/partner url string if known, else \"\")\n- partner_email (string email if known/public like partners@domain.com, else \"\")\n- commission_rate (string, e.g. \"30% recurring (12 months)\")\n- recurring (boolean)\n- estimated_arpu_usd (number, realistic average monthly plan price in USD)\n- commission_percent (number, e.g. 30 for 30%)\n- recurring_months (integer, e.g. 12 or 24; use 1 for one-time payouts)\n- projected_ltv_payout_usd (number: estimated_arpu_usd * (commission_percent / 100) * recurring_months)\n- min_payout_threshold_met (boolean: true if projected_ltv_payout_usd >= 50)\n- demand_score (integer 1-100)\n- commission_score (integer 1-100)\n- overall_score (integer 1-100)\n- best_for (short string)\n- competitors (array of 2 competitor names)\n- pitch_angle (1 sentence why ozivx.com readers will convert)",
+        "text": "=You are researching high-ticket or recurring SaaS & AI affiliate programs for ozivx.com (AI & SaaS Tools Hub).\n\nTARGET NICHE: {{ $json.niche }}\nFOCUS: {{ $json.focus }}\nNICHE BENCHMARK: ARPU ~${{ $json.benchmark_arpu_usd }}/mo, Commission ~{{ $json.benchmark_commission_percent }}%, Recurring ~{{ $json.benchmark_recurring_months }} months.\nQUALIFICATION RULE: Only select REAL, LIVE SaaS/AI tools with an active website, projected_ltv_payout_usd >= 50, AND overall_score >= 70.\n\nALREADY REVIEWED / CONTACTED (STRICTLY EXCLUDED \u2014 DO NOT SELECT ANY OF THESE TOOLS, SLUGS, OR DOMAINS):\nSlugs: {{ JSON.stringify($json.excluded_slugs || []) }}\nTools: {{ JSON.stringify($json.excluded_tools || []) }}\nDomains: {{ JSON.stringify($json.excluded_domains || []) }}\n\nLIVE MULTI-SOURCE TREND SIGNALS (Hacker News + Product Hunt + GitHub + Dev.to):\n{{ JSON.stringify($json.signals || []) }}\n\nSelect 2 FRESH, real, established high-ticket or recurring SaaS/AI affiliate programs in this niche that are NOT in the excluded list above.\n\nReturn ONLY a valid JSON object with a single key \"programs\" containing an array of 2 objects. Each object MUST have:\n- tool_name (string)\n- slug (lowercase-hyphen string)\n- category (string)\n- website (valid https:// official SaaS product domain e.g. https://www.heygen.com \u2014 NEVER producthunt.com, github.com, or dev.to)\n- affiliate_program_url (real official affiliate/partner url string if known, else \"\")\n- partner_email (string email if known/public like partners@domain.com, else \"\")\n- commission_rate (string, e.g. \"30% recurring (12 months)\")\n- recurring (boolean)\n- estimated_arpu_usd (number, realistic average monthly plan price in USD)\n- commission_percent (number, e.g. 30 for 30%)\n- recurring_months (integer, e.g. 12 or 24; use 1 for one-time payouts)\n- projected_ltv_payout_usd (number: estimated_arpu_usd * (commission_percent / 100) * recurring_months)\n- min_payout_threshold_met (boolean: true if projected_ltv_payout_usd >= 50)\n- demand_score (integer 1-100)\n- commission_score (integer 1-100)\n- overall_score (integer 1-100)\n- best_for (short string)\n- competitors (array of 2 competitor names)\n- pitch_angle (1 sentence why ozivx.com readers will convert)",
         "needsFallback": true,
         "options": {
           "systemMessage": "You are the OZIVX Affiliate Research & Unit Economics Analyst. Calculate realistic SaaS ARPU, commission percentage, recurring LTV months, and projected_ltv_payout_usd = ARPU * (commission_percent / 100) * recurring_months. Only recommend programs meeting projected_ltv_payout_usd >= 50 and overall_score >= 70. Output strict valid JSON only, with no markdown fences.",
@@ -166,7 +166,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Deterministic Unit Economics + Strict Deduplication Gate (projected_ltv_payout_usd >= 50 && overall_score >= 70)\nconst allItems = $input.all();\nconst ctx = $('Stage 1 - Merge Discovery & Dedup Context').first()?.json || {};\nconst MIN_LTV_USD = Number(ctx.min_ltv_payout_usd || 50);\nconst MIN_SCORE = Number(ctx.min_overall_score || 70);\n\nconst excludedSlugs = new Set((ctx.excluded_slugs || []).map(s => String(s).toLowerCase()));\nconst excludedTools = new Set((ctx.excluded_tools || []).map(s => String(s).toLowerCase()));\nconst excludedDomains = new Set((ctx.excluded_domains || []).map(s => String(s).toLowerCase()));\n\nfunction toSlug(s) {\n  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n}\n\nfunction extractDomain(url) {\n  try {\n    const u = new URL(String(url || '').startsWith('http') ? url : `https://${url}`);\n    return u.hostname.replace(/^www\\./, '').toLowerCase();\n  } catch (_) {\n    return '';\n  }\n}\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const objMatch = str.match(/\\{[\\s\\S]*\\}/);\n  if (objMatch) { try { return JSON.parse(objMatch[0]); } catch (_) {} }\n  const arrMatch = str.match(/\\[[\\s\\S]*\\]/);\n  if (arrMatch) { try { return JSON.parse(arrMatch[0]); } catch (_) {} }\n  return null;\n}\n\nfunction parsePercent(val, rateStr, fallback) {\n  const n = Number(val);\n  if (Number.isFinite(n) && n > 0) return n;\n  const m = String(rateStr || '').match(/(\\d+(?:\\.\\d+)?)\\s*%/);\n  if (m) return Number(m[1]);\n  return fallback;\n}\n\nconst results = [];\nconst seenInBatch = new Set();\n\nfor (const item of allItems) {\n  if (item.json && item.json.error) continue;\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw);\n  const list = parsed ? (Array.isArray(parsed.programs) ? parsed.programs : (Array.isArray(parsed) ? parsed : [])) : [];\n\n  for (const p of list) {\n    const slug = toSlug(p.slug || p.tool_name || 'tool');\n    const tName = String(p.tool_name || '').toLowerCase().trim();\n    const dom = extractDomain(p.website);\n\n    // Strict deduplication check\n    if (!slug || seenInBatch.has(slug) || excludedSlugs.has(slug) || excludedTools.has(tName) || (dom && excludedDomains.has(dom))) {\n      continue;\n    }\n\n    const arpu = Number(p.estimated_arpu_usd) > 0 ? Number(p.estimated_arpu_usd) : Number(ctx.benchmark_arpu_usd || 49);\n    const commPct = parsePercent(p.commission_percent, p.commission_rate, Number(ctx.benchmark_commission_percent || 25));\n    const recMonths = Number(p.recurring_months) > 0 ? Math.round(Number(p.recurring_months)) : (p.recurring === false ? 1 : Number(ctx.benchmark_recurring_months || 12));\n    const projectedLtv = Number((arpu * (commPct / 100) * recMonths).toFixed(2));\n    const thresholdMet = projectedLtv >= MIN_LTV_USD;\n    const overallScore = Number(p.overall_score) || 0;\n\n    if (thresholdMet && overallScore >= MIN_SCORE) {\n      seenInBatch.add(slug);\n      results.push({\n        json: {\n          ...p,\n          slug,\n          category: p.category || ctx.niche || 'AI & SaaS',\n          cat_key: ctx.cat_key || 'automation',\n          estimated_arpu_usd: arpu,\n          commission_percent: commPct,\n          recurring_months: recMonths,\n          projected_ltv_payout_usd: projectedLtv,\n          min_payout_threshold_met: thresholdMet,\n          commission_rate: p.commission_rate || `${commPct}% ${recMonths > 1 ? `recurring (${recMonths} months)` : 'one-time'}`,\n          overall_score: overallScore,\n          competitors: Array.isArray(p.competitors) && p.competitors.length ? p.competitors : ['Make', 'Zapier'],\n          source: 'multi_source_openrouter_ai',\n          source_counts: ctx.source_counts || {},\n          dedup_checked: true,\n          discovered_at: new Date().toISOString(),\n          affiliate_placeholder: `{{AFFILIATE_LINK_${slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}}}`\n        }\n      });\n    }\n  }\n}\n\n// Curated non-duplicate fallback only if LLM returned 0 valid fresh programs\nif (results.length === 0) {\n  const fallbackCatalog = [\n    {\n      tool_name: 'HeyGen',\n      slug: 'heygen',\n      category: 'AI Video & UGC Creation',\n      cat_key: 'content',\n      website: 'https://www.heygen.com',\n      affiliate_program_url: 'https://www.heygen.com/affiliate-program',\n      partner_email: 'partners@heygen.com',\n      commission_rate: '20% recurring (12 months)',\n      recurring: true,\n      estimated_arpu_usd: 89,\n      commission_percent: 20,\n      recurring_months: 12,\n      projected_ltv_payout_usd: 213.6,\n      min_payout_threshold_met: true,\n      demand_score: 95,\n      commission_score: 90,\n      overall_score: 93,\n      best_for: 'Performance marketers and brands creating AI spokesperson & UGC videos',\n      competitors: ['Synthesia', 'Creatify'],\n      pitch_angle: 'High B2B video production budgets and strong recurring subscription retention.'\n    },\n    {\n      tool_name: 'ElevenLabs',\n      slug: 'elevenlabs',\n      category: 'AI Video & UGC Creation',\n      cat_key: 'content',\n      website: 'https://elevenlabs.io',\n      affiliate_program_url: 'https://elevenlabs.io/affiliates',\n      partner_email: 'partners@elevenlabs.io',\n      commission_rate: '22% recurring (12 months)',\n      recurring: true,\n      estimated_arpu_usd: 44,\n      commission_percent: 22,\n      recurring_months: 12,\n      projected_ltv_payout_usd: 116.16,\n      min_payout_threshold_met: true,\n      demand_score: 96,\n      commission_score: 88,\n      overall_score: 92,\n      best_for: 'Creators and developers generating lifelike AI voiceovers and dubbing',\n      competitors: ['PlayHT', 'Murf AI'],\n      pitch_angle: 'Category-leading AI audio quality converts creator and enterprise traffic rapidly.'\n    }\n  ];\n  for (const p of fallbackCatalog) {\n    const dom = extractDomain(p.website);\n    if (excludedSlugs.has(p.slug) || excludedDomains.has(dom)) continue;\n    results.push({\n      json: {\n        ...p,\n        source: 'curated_fallback_deduped',\n        source_counts: ctx.source_counts || {},\n        dedup_checked: true,\n        discovered_at: new Date().toISOString(),\n        affiliate_placeholder: `{{AFFILIATE_LINK_${p.slug.toUpperCase()}}}`\n      }\n    });\n  }\n}\n\nreturn results.slice(0, 2);"
+        "jsCode": "// Deterministic Unit Economics + Strict Deduplication Gate (projected_ltv_payout_usd >= 50 && overall_score >= 70)\nconst allItems = $input.all();\nconst ctx = $('Stage 1 - Merge Discovery & Dedup Context').first()?.json || {};\nconst MIN_LTV_USD = Number(ctx.min_ltv_payout_usd || 50);\nconst MIN_SCORE = Number(ctx.min_overall_score || 70);\n\nconst excludedSlugs = new Set((ctx.excluded_slugs || []).map(s => String(s).toLowerCase()));\nconst excludedTools = new Set((ctx.excluded_tools || []).map(s => String(s).toLowerCase()));\nconst AGGREGATORS = ['producthunt.com', 'github.com', 'dev.to', 'news.ycombinator.com', 'medium.com', 'reddit.com'];\nconst excludedDomains = new Set([...(ctx.excluded_domains || []).map(s => String(s).toLowerCase()), ...AGGREGATORS]);\n\nfunction toSlug(s) {\n  return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n}\n\nfunction extractDomain(url) {\n  try {\n    const u = new URL(String(url || '').startsWith('http') ? url : `https://${url}`);\n    return u.hostname.replace(/^www\\./, '').toLowerCase();\n  } catch (_) {\n    return '';\n  }\n}\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const objMatch = str.match(/\\{[\\s\\S]*\\}/);\n  if (objMatch) { try { return JSON.parse(objMatch[0]); } catch (_) {} }\n  const arrMatch = str.match(/\\[[\\s\\S]*\\]/);\n  if (arrMatch) { try { return JSON.parse(arrMatch[0]); } catch (_) {} }\n  return null;\n}\n\nfunction parsePercent(val, rateStr, fallback) {\n  const n = Number(val);\n  if (Number.isFinite(n) && n > 0) return n;\n  const m = String(rateStr || '').match(/(\\d+(?:\\.\\d+)?)\\s*%/);\n  if (m) return Number(m[1]);\n  return fallback;\n}\n\nconst results = [];\nconst seenInBatch = new Set();\n\nfor (const item of allItems) {\n  if (item.json && item.json.error) continue;\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw);\n  const list = parsed ? (Array.isArray(parsed.programs) ? parsed.programs : (Array.isArray(parsed) ? parsed : [])) : [];\n\n  for (const p of list) {\n    const slug = toSlug(p.slug || p.tool_name || 'tool');\n    const tName = String(p.tool_name || '').toLowerCase().trim();\n    const dom = extractDomain(p.website);\n\n    // Strict deduplication check\n    if (!slug || seenInBatch.has(slug) || excludedSlugs.has(slug) || excludedTools.has(tName) || (dom && excludedDomains.has(dom))) {\n      continue;\n    }\n\n    const arpu = Number(p.estimated_arpu_usd) > 0 ? Number(p.estimated_arpu_usd) : Number(ctx.benchmark_arpu_usd || 49);\n    const commPct = parsePercent(p.commission_percent, p.commission_rate, Number(ctx.benchmark_commission_percent || 25));\n    const recMonths = Number(p.recurring_months) > 0 ? Math.round(Number(p.recurring_months)) : (p.recurring === false ? 1 : Number(ctx.benchmark_recurring_months || 12));\n    const projectedLtv = Number((arpu * (commPct / 100) * recMonths).toFixed(2));\n    const thresholdMet = projectedLtv >= MIN_LTV_USD;\n    const overallScore = Number(p.overall_score) || 0;\n\n    if (thresholdMet && overallScore >= MIN_SCORE) {\n      seenInBatch.add(slug);\n      results.push({\n        json: {\n          ...p,\n          slug,\n          category: p.category || ctx.niche || 'AI & SaaS',\n          cat_key: ctx.cat_key || 'automation',\n          estimated_arpu_usd: arpu,\n          commission_percent: commPct,\n          recurring_months: recMonths,\n          projected_ltv_payout_usd: projectedLtv,\n          min_payout_threshold_met: thresholdMet,\n          commission_rate: p.commission_rate || `${commPct}% ${recMonths > 1 ? `recurring (${recMonths} months)` : 'one-time'}`,\n          overall_score: overallScore,\n          competitors: Array.isArray(p.competitors) && p.competitors.length ? p.competitors : ['Make', 'Zapier'],\n          source: 'multi_source_openrouter_ai',\n          source_counts: ctx.source_counts || {},\n          dedup_checked: true,\n          discovered_at: new Date().toISOString(),\n          affiliate_program_url: (p.affiliate_program_url && /^https?:\\/\\//i.test(p.affiliate_program_url)) ? p.affiliate_program_url.trim() : `${String(p.website || '').replace(/\\/$/, '')}/affiliates`,\n          affiliate_placeholder: `{{AFFILIATE_LINK_${slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}}}`\n        }\n      });\n    }\n  }\n}\n\n// Curated non-duplicate fallback only if LLM returned 0 valid fresh programs\nif (results.length === 0) {\n  const fallbackCatalog = [\n    {\n      tool_name: 'HeyGen',\n      slug: 'heygen',\n      category: 'AI Video & UGC Creation',\n      cat_key: 'content',\n      website: 'https://www.heygen.com',\n      affiliate_program_url: 'https://www.heygen.com/affiliate-program',\n      partner_email: 'partners@heygen.com',\n      commission_rate: '20% recurring (12 months)',\n      recurring: true,\n      estimated_arpu_usd: 89,\n      commission_percent: 20,\n      recurring_months: 12,\n      projected_ltv_payout_usd: 213.6,\n      min_payout_threshold_met: true,\n      demand_score: 95,\n      commission_score: 90,\n      overall_score: 93,\n      best_for: 'Performance marketers and brands creating AI spokesperson & UGC videos',\n      competitors: ['Synthesia', 'Creatify'],\n      pitch_angle: 'High B2B video production budgets and strong recurring subscription retention.'\n    },\n    {\n      tool_name: 'ElevenLabs',\n      slug: 'elevenlabs',\n      category: 'AI Video & UGC Creation',\n      cat_key: 'content',\n      website: 'https://elevenlabs.io',\n      affiliate_program_url: 'https://elevenlabs.io/affiliates',\n      partner_email: 'partners@elevenlabs.io',\n      commission_rate: '22% recurring (12 months)',\n      recurring: true,\n      estimated_arpu_usd: 44,\n      commission_percent: 22,\n      recurring_months: 12,\n      projected_ltv_payout_usd: 116.16,\n      min_payout_threshold_met: true,\n      demand_score: 96,\n      commission_score: 88,\n      overall_score: 92,\n      best_for: 'Creators and developers generating lifelike AI voiceovers and dubbing',\n      competitors: ['PlayHT', 'Murf AI'],\n      pitch_angle: 'Category-leading AI audio quality converts creator and enterprise traffic rapidly.'\n    }\n  ];\n  for (const p of fallbackCatalog) {\n    const dom = extractDomain(p.website);\n    if (excludedSlugs.has(p.slug) || excludedDomains.has(dom)) continue;\n    results.push({\n      json: {\n        ...p,\n        source: 'curated_fallback_deduped',\n        source_counts: ctx.source_counts || {},\n        dedup_checked: true,\n        discovered_at: new Date().toISOString(),\n        affiliate_placeholder: `{{AFFILIATE_LINK_${p.slug.toUpperCase()}}}`\n      }\n    });\n  }\n}\n\nreturn results.slice(0, 2);"
       },
       "id": "11a1b2c3-0007-4000-8000-000000000007",
       "name": "Stage 1 - Filter High-Score Programs",
@@ -1354,16 +1354,84 @@
     },
     {
       "parameters": {
-        "jsCode": "// Live HTTP Verification: verify website (2xx/3xx) + affiliate/partner page keywords before outreach or publishing\nconst items = $input.all();\nconst KEYWORDS = ['affiliate', 'partner', 'commission', 'referral', 'payout', 'recurring', 'partnerstack', 'firstpromoter', 'rewardful', 'impact'];\nconst verified = [];\n\nasync function probeUrl(url) {\n  try {\n    const res = await this.helpers.httpRequest({\n      method: 'GET',\n      url,\n      returnFullResponse: true,\n      ignoreHttpStatusErrors: true,\n      timeout: 8000,\n      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; OZIVX-Verifier/2.0)' }\n    });\n    const status = Number(res.statusCode || 0);\n    const ok = status >= 200 && status < 400;\n    const bodyText = typeof res.body === 'string' ? res.body.slice(0, 50000).toLowerCase() : '';\n    const matched = KEYWORDS.filter(k => bodyText.includes(k));\n    return { ok, status, matched };\n  } catch (err) {\n    return { ok: false, status: 0, matched: [] };\n  }\n}\n\nfor (const item of items) {\n  const p = item.json || {};\n  let website = String(p.website || '').trim();\n  if (!website) continue;\n  if (!/^https?:\\/\\//i.test(website)) website = `https://${website}`;\n\n  let origin = '';\n  try {\n    origin = new URL(website).origin;\n  } catch (_) {\n    continue;\n  }\n\n  // 1. Verify main website is live\n  const siteCheck = await probeUrl.call(this, website);\n  if (!siteCheck.ok) {\n    // Skip dead / hallucinated websites\n    continue;\n  }\n\n  // 2. Probe affiliate_program_url + common affiliate/partner paths\n  const candidateUrls = [];\n  if (p.affiliate_program_url && /^https?:\\/\\//i.test(p.affiliate_program_url)) {\n    candidateUrls.push(p.affiliate_program_url.trim());\n  }\n  for (const suffix of ['/affiliates', '/affiliate', '/partners', '/referral']) {\n    const u = `${origin}${suffix}`;\n    if (!candidateUrls.includes(u)) candidateUrls.push(u);\n  }\n\n  let affiliateVerified = false;\n  let verifiedAffiliateUrl = '';\n  let keywordsFound = [];\n  let affiliateHttpStatus = 0;\n\n  for (const candUrl of candidateUrls) {\n    const chk = await probeUrl.call(this, candUrl);\n    if (chk.ok && chk.matched.length > 0) {\n      affiliateVerified = true;\n      verifiedAffiliateUrl = candUrl;\n      keywordsFound = chk.matched;\n      affiliateHttpStatus = chk.status;\n      break;\n    }\n  }\n\n  verified.push({\n    json: {\n      ...p,\n      website,\n      affiliate_program_url: verifiedAffiliateUrl || p.affiliate_program_url || `${origin}/partners`,\n      website_verified: true,\n      website_http_status: siteCheck.status,\n      affiliate_verified: affiliateVerified,\n      affiliate_http_status: affiliateHttpStatus,\n      verified_affiliate_url: verifiedAffiliateUrl,\n      verification_keywords_found: keywordsFound,\n      verification_status: affiliateVerified ? 'VERIFIED_AFFILIATE_PAGE' : 'WEBSITE_LIVE_ONLY'\n    }\n  });\n}\n\nreturn verified;"
+        "jsCode": "// Evaluate native HTTP responses for Website + Affiliate/Partner page keywords\nconst candidates = $('Stage 1 - Filter High-Score Programs').all();\nconst siteResps = $('Stage 1 - Verify Tool Website (HTTP)').all();\nconst affResps = $input.all();\n\nconst KEYWORDS = ['affiliate', 'partner', 'commission', 'referral', 'payout', 'recurring', 'partnerstack', 'firstpromoter', 'rewardful', 'impact'];\nconst verified = [];\n\nfor (let i = 0; i < candidates.length; i++) {\n  const p = candidates[i]?.json || {};\n  const s = siteResps[i]?.json || {};\n  const a = affResps[i]?.json || {};\n\n  const siteStatus = Number(s.statusCode || 0);\n  const siteOk = siteStatus >= 200 && siteStatus < 400;\n\n  const affStatus = Number(a.statusCode || 0);\n  const affOk = affStatus >= 200 && affStatus < 400;\n\n  const siteBody = String(s.data || s.body || '').slice(0, 50000).toLowerCase();\n  const affBody = String(a.data || a.body || '').slice(0, 50000).toLowerCase();\n\n  const affKeywords = KEYWORDS.filter(k => affBody.includes(k));\n  const siteKeywords = KEYWORDS.filter(k => siteBody.includes(k));\n\n  const affiliateVerified = (affOk && affKeywords.length > 0) || (siteOk && siteKeywords.includes('affiliate'));\n\n  // Drop unreachable / dead domains (require live website or live affiliate page)\n  if (!siteOk && !affOk) continue;\n\n  verified.push({\n    json: {\n      ...p,\n      website_verified: siteOk,\n      website_http_status: siteStatus,\n      affiliate_verified: affiliateVerified,\n      affiliate_http_status: affStatus,\n      verified_affiliate_url: affOk ? p.affiliate_program_url : '',\n      verification_keywords_found: affKeywords.length ? affKeywords : siteKeywords,\n      verification_status: affiliateVerified ? 'VERIFIED_AFFILIATE_PAGE' : 'WEBSITE_LIVE_ONLY'\n    }\n  });\n}\n\nreturn verified;"
       },
       "id": "11a1b2c3-0107-4000-8000-000000000107",
       "name": "Stage 1 - Verify Website & Affiliate Program",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1260,
+        1520,
         120
       ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.website }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "11a1b2c3-0108-4000-8000-000000000108",
+      "name": "Stage 1 - Verify Tool Website (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1160,
+        120
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Stage 1 - Filter High-Score Programs').item.json.affiliate_program_url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 10000
+        }
+      },
+      "id": "11a1b2c3-0109-4000-8000-000000000109",
+      "name": "Stage 1 - Verify Affiliate Page (HTTP)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        120
+      ],
+      "continueOnFail": true
     }
   ],
   "connections": {
@@ -1437,7 +1505,7 @@
       "main": [
         [
           {
-            "node": "Stage 1 - Verify Website & Affiliate Program",
+            "node": "Stage 1 - Verify Tool Website (HTTP)",
             "type": "main",
             "index": 0
           }
@@ -1913,6 +1981,28 @@
         [
           {
             "node": "Stage 2 - Partnership Outreach Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Verify Tool Website (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Verify Affiliate Page (HTTP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 1 - Verify Affiliate Page (HTTP)": {
+      "main": [
+        [
+          {
+            "node": "Stage 1 - Verify Website & Affiliate Program",
             "type": "main",
             "index": 0
           }
