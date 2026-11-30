@@ -119,5 +119,16 @@
 
     <footer class="disc"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, OZIVX may earn a commission at no extra cost to you.</footer>
   </div>
+  <script>
+    (function(){
+      const endpoint='https://orynexis.app.n8n.cloud/webhook/ozivx-affiliate-events';
+      document.addEventListener('click',function(e){
+        const a=e.target&&e.target.closest?e.target.closest('a[rel~="sponsored"]'):null;
+        if(!a)return;
+        const payload=JSON.stringify({event:'outbound_click',event_type:'outbound_click',slug:"strada",tool_name:"Strada",target_url:a.href||'',source_page:window.location.pathname});
+        try{if(navigator.sendBeacon){navigator.sendBeacon(endpoint,new Blob([payload],{type:'application/json'}));}else{fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){});}}catch(_){}
+      });
+    })();
+  </script>
 </body>
 </html>

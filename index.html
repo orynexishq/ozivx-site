@@ -1048,6 +1048,32 @@
         digestEmail.value = "";
       });
 
+      // Non-blocking outbound affiliate click tracker -> n8n ozivx-affiliate-events
+      document.addEventListener("click", (e) => {
+        const link = e.target && e.target.closest ? e.target.closest("a[rel~='sponsored']") : null;
+        if (!link) return;
+        const card = link.closest(".tool-card");
+        const slug = (card && card.getAttribute("data-slug")) || "homepage-cta";
+        const heading = card && card.querySelector("h3");
+        const toolName = (heading && heading.textContent.trim()) || slug;
+        const payload = JSON.stringify({
+          event: "outbound_click",
+          event_type: "outbound_click",
+          slug,
+          tool_name: toolName,
+          target_url: link.href || "",
+          source_page: window.location.pathname || "/"
+        });
+        const endpoint = "https://orynexis.app.n8n.cloud/webhook/ozivx-affiliate-events";
+        try {
+          if (navigator.sendBeacon) {
+            navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+          } else {
+            fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: payload, keepalive: true }).catch(() => {});
+          }
+        } catch (_) {}
+      });
+
       loadDynamicReviewsAndLinks();
     })();
   </script>
