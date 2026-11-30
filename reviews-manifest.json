@@ -1,0 +1,37 @@
+{
+  "updated_at": "2026-11-30T00:00:00Z",
+  "reviews": [
+    {
+      "slug": "code-climate",
+      "tool_name": "Code Climate",
+      "category": "AI Coding & Dev Tools",
+      "cat_key": "coding",
+      "seo_title": "Code Climate Review & Comparison: Optimize Code Quality",
+      "summary": "Explore Code Climate's features, pricing, and how it stacks against SonarCloud and Codecov in our comprehensive review.",
+      "best_for": "Engineering teams automating code quality checks and PR review analytics.",
+      "score": 88,
+      "review_url": "/reviews/code-climate/",
+      "website": "https://codeclimate.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_CODE_CLIMATE}}",
+      "commission_rate": "20% recurring (12 months)",
+      "projected_ltv_payout_usd": 120,
+      "published_at": "2026-11-28T00:00:00Z"
+    },
+    {
+      "slug": "strada",
+      "tool_name": "Strada",
+      "category": "AI Workflow Automation",
+      "cat_key": "automation",
+      "seo_title": "Strada Review: B2B Workflow Automation Simplified",
+      "summary": "Discover how Strada streamlines API integrations for B2B SaaS and compares with Zapier and Make.",
+      "best_for": "B2B SaaS teams automating multi-app API workflows and customer integrations.",
+      "score": 86,
+      "review_url": "/reviews/strada/",
+      "website": "https://getstrada.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_STRADA}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 150,
+      "published_at": "2026-11-28T00:00:00Z"
+    }
+  ]
+}

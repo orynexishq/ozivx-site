@@ -689,8 +689,9 @@
       <div class="section-head">
         <div>
           <h2>Featured AI &amp; SaaS Reviews</h2>
-          <p>Filter curated software reviews ready to scale with automated publishing pipelines.</p>
+          <p>Live published reviews synced automatically from our review manifest alongside curated stack picks.</p>
         </div>
+        <span class="tag" id="published-reviews-badge">Syncing published reviews...</span>
       </div>
 
       <div class="filter-pills" role="tablist" aria-label="Filter tools by category">
@@ -702,7 +703,7 @@
       </div>
 
       <div class="grid-3" id="reviews-grid">
-        <article class="tool-card" data-cat="automation" data-keywords="n8n workflow automation webhooks ai agents self hosted">
+        <article class="tool-card" data-slug="n8n" data-cat="automation" data-keywords="n8n workflow automation webhooks ai agents self hosted">
           <div class="card-meta">
             <span class="tag">Automation</span>
             <span class="score">9.6 / 10</span>
@@ -716,7 +717,7 @@
           </div>
         </article>
 
-        <article class="tool-card" data-cat="coding" data-keywords="cursor ide ai coding editor agents developer">
+        <article class="tool-card" data-slug="cursor" data-cat="coding" data-keywords="cursor ide ai coding editor agents developer">
           <div class="card-meta">
             <span class="tag">AI Coding</span>
             <span class="score">9.5 / 10</span>
@@ -730,7 +731,7 @@
           </div>
         </article>
 
-        <article class="tool-card" data-cat="billing" data-keywords="paddle merchant of record saas billing subscriptions global tax">
+        <article class="tool-card" data-slug="paddle" data-cat="billing" data-keywords="paddle merchant of record saas billing subscriptions global tax">
           <div class="card-meta">
             <span class="tag">SaaS Billing</span>
             <span class="score">9.2 / 10</span>
@@ -744,7 +745,7 @@
           </div>
         </article>
 
-        <article class="tool-card" data-cat="automation" data-keywords="make integromat no code automation scenarios">
+        <article class="tool-card" data-slug="make" data-cat="automation" data-keywords="make integromat no code automation scenarios">
           <div class="card-meta">
             <span class="tag">Automation</span>
             <span class="score">8.9 / 10</span>
@@ -772,7 +773,7 @@
           </div>
         </article>
 
-        <article class="tool-card" data-cat="billing" data-keywords="netlify hosting jamstack static deploy ci cd">
+        <article class="tool-card" data-slug="netlify" data-cat="billing" data-keywords="netlify hosting jamstack static deploy ci cd">
           <div class="card-meta">
             <span class="tag">Cloud &amp; Hosting</span>
             <span class="score">9.3 / 10</span>
@@ -910,15 +911,33 @@
     (function () {
       const searchInput = document.getElementById("tool-search");
       const filterBtns = document.querySelectorAll(".pill-btn");
-      const cards = document.querySelectorAll("#reviews-grid .tool-card");
+      const reviewsGrid = document.getElementById("reviews-grid");
+      const publishedBadge = document.getElementById("published-reviews-badge");
       const digestForm = document.getElementById("digest-form");
       const digestMsg = document.getElementById("digest-msg");
       const digestEmail = document.getElementById("digest-email");
 
       let activeCat = "all";
 
+      function escHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function inferCatKey(category) {
+        const c = String(category || "").toLowerCase();
+        if (c.includes("code") || c.includes("coding") || c.includes("dev")) return "coding";
+        if (c.includes("video") || c.includes("ugc") || c.includes("content")) return "content";
+        if (c.includes("billing") || c.includes("payment") || c.includes("host")) return "billing";
+        return "automation";
+      }
+
       function filterTools() {
         const q = (searchInput.value || "").trim().toLowerCase();
+        const cards = reviewsGrid.querySelectorAll(".tool-card");
         cards.forEach((card) => {
           const cat = card.getAttribute("data-cat");
           const keywords = (card.getAttribute("data-keywords") || "").toLowerCase();
@@ -927,6 +946,88 @@
           const matchQuery = !q || keywords.includes(q) || text.includes(q);
           card.classList.toggle("hidden", !(matchCat && matchQuery));
         });
+      }
+
+      function buildDynamicReviewCard(rev, linksMap) {
+        const slug = String(rev.slug || "").toLowerCase();
+        const linkEntry = linksMap[slug] || {};
+        const visitUrl = linkEntry.affiliate_url || linkEntry.fallback_url || rev.website || "#";
+        const catKey = rev.cat_key || inferCatKey(rev.category);
+        const scoreOutOf10 = rev.score ? (Number(rev.score) > 10 ? (Number(rev.score) / 10).toFixed(1) : Number(rev.score).toFixed(1)) : "9.0";
+        const reviewHref = rev.review_url || `/reviews/${slug}/`;
+
+        const article = document.createElement("article");
+        article.className = "tool-card";
+        article.setAttribute("data-slug", slug);
+        article.setAttribute("data-cat", catKey);
+        article.setAttribute("data-dynamic", "true");
+        article.setAttribute(
+          "data-keywords",
+          `${rev.tool_name || ""} ${rev.category || ""} ${rev.summary || ""} ${rev.best_for || ""}`.toLowerCase()
+        );
+        article.innerHTML = `
+          <div class="card-meta">
+            <span class="tag">${escHtml(rev.category || "AI & SaaS")}</span>
+            <span class="score">${escHtml(scoreOutOf10)} / 10</span>
+          </div>
+          <h3>${escHtml(rev.tool_name || slug)}</h3>
+          <p>${escHtml(rev.summary || rev.seo_title || "Independent AI & SaaS tool review on OZIVX.")}</p>
+          <div class="best-for"><strong>Best for:</strong> ${escHtml(rev.best_for || "Teams scaling modern AI & SaaS workflows.")}</div>
+          <div class="card-actions">
+            <a href="${escHtml(reviewHref)}" class="btn btn-secondary">Read Full Review</a>
+            <a href="${escHtml(visitUrl)}" target="_blank" rel="noopener noreferrer sponsored" class="btn btn-primary">Visit Tool ↗</a>
+          </div>
+        `;
+        return article;
+      }
+
+      async function loadDynamicReviewsAndLinks() {
+        try {
+          const [manifestRes, linksRes] = await Promise.allSettled([
+            fetch("/reviews-manifest.json", { cache: "no-store" }),
+            fetch("/affiliate-links.json", { cache: "no-store" })
+          ]);
+
+          let linksMap = {};
+          if (linksRes.status === "fulfilled" && linksRes.value.ok) {
+            const linksJson = await linksRes.value.json();
+            linksMap = linksJson.links || {};
+          }
+
+          // Upgrade outbound links on curated cards if an approved affiliate_url exists
+          reviewsGrid.querySelectorAll(".tool-card[data-slug]").forEach((card) => {
+            const slug = card.getAttribute("data-slug");
+            const entry = linksMap[slug];
+            if (entry && entry.affiliate_url) {
+              const primaryLink = card.querySelector("a.btn-primary[target='_blank']");
+              if (primaryLink) primaryLink.setAttribute("href", entry.affiliate_url);
+            }
+          });
+
+          if (manifestRes.status === "fulfilled" && manifestRes.value.ok) {
+            const manifest = await manifestRes.value.json();
+            const reviews = Array.isArray(manifest.reviews) ? manifest.reviews : [];
+            const fragment = document.createDocumentFragment();
+
+            reviews.forEach((rev) => {
+              const slug = String(rev.slug || "").toLowerCase();
+              if (!slug) return;
+              const existing = reviewsGrid.querySelector(`.tool-card[data-slug="${CSS.escape(slug)}"]`);
+              if (existing) existing.remove();
+              fragment.appendChild(buildDynamicReviewCard(rev, linksMap));
+            });
+
+            reviewsGrid.prepend(fragment);
+            if (publishedBadge) {
+              publishedBadge.textContent = `${reviews.length} Live Published Review${reviews.length === 1 ? "" : "s"} Synced`;
+            }
+            filterTools();
+          } else if (publishedBadge) {
+            publishedBadge.textContent = "Curated Stack Picks";
+          }
+        } catch (_) {
+          if (publishedBadge) publishedBadge.textContent = "Curated Stack Picks";
+        }
       }
 
       filterBtns.forEach((btn) => {
@@ -946,6 +1047,8 @@
         digestMsg.style.display = "block";
         digestEmail.value = "";
       });
+
+      loadDynamicReviewsAndLinks();
     })();
   </script>
 </body>
