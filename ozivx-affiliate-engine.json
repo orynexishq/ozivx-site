@@ -253,41 +253,14 @@
     },
     {
       "parameters": {
-        "resource": "draft",
-        "operation": "create",
-        "subject": "={{ $json.outreach_subject }}",
-        "emailType": "html",
-        "message": "={{ $json.outreach_body_html }}",
-        "options": {
-          "sendTo": "={{ $json.outreach_target_email }}"
-        }
-      },
-      "id": "11a1b2c3-0011-4000-8000-000000000011",
-      "name": "Stage 2 - Gmail Draft Outreach",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        1660,
-        120
-      ],
-      "continueOnFail": true,
-      "credentials": {
-        "gmailOAuth2": {
-          "id": "lcYR7XDfXoDmVM1w",
-          "name": "Gmail account"
-        }
-      }
-    },
-    {
-      "parameters": {
-        "jsCode": "// Merge Gmail draft result back with tool metadata so Stage 3 reads cleanly from $json (zero pairedItem errors)\nconst gmailItems = $input.all();\nconst outreachItems = $('Stage 2 - Prepare Outreach Payload').all();\n\nreturn outreachItems.map((outItem, idx) => {\n  const g = gmailItems[idx]?.json || {};\n  return {\n    json: {\n      ...outItem.json,\n      gmail_draft_id: g.id || '',\n      outreach_status: g.id ? 'DRAFT_CREATED' : 'SKIPPED_OR_ERROR'\n    }\n  };\n});"
+        "jsCode": "// Merge Gmail send or skipped validation results back with full tool metadata\nconst incoming = $input.all();\nconst validatedItems = $('Stage 2 - Pre-Send Email Filter & Validation').all();\nconst validPassed = validatedItems.filter(i => i.json.email_validation_passed);\n\nlet sentIdx = 0;\nreturn incoming.map((item) => {\n  const g = item.json || {};\n  // If item came from the skipped branch, it already carries slug & outreach_status\n  if (g.outreach_status === 'OUTREACH_SKIPPED_INVALID_EMAIL') {\n    return { json: g };\n  }\n  const orig = validPassed[sentIdx++]?.json || validatedItems[0]?.json || {};\n  const sentOk = Boolean(g.id || g.threadId);\n  return {\n    json: {\n      ...orig,\n      gmail_message_id: g.id || '',\n      gmail_thread_id: g.threadId || '',\n      outreach_sent_at: sentOk ? new Date().toISOString() : '',\n      followup_count: 0,\n      outreach_status: sentOk ? 'OUTREACH_SENT' : 'OUTREACH_SKIPPED_INVALID_EMAIL'\n    }\n  };\n});"
       },
       "id": "11a1b2c3-0022-4000-8000-000000000022",
       "name": "Stage 2 - Merge Outreach Result",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1900,
+        2260,
         120
       ]
     },
@@ -356,7 +329,7 @@
     },
     {
       "parameters": {
-        "jsCode": "const seoItems = $input.all();\nconst mergedItems = $('Stage 2 - Merge Outreach Result').all();\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const m = str.match(/\\{[\\s\\S]*\\}/);\n  if (m) { try { return JSON.parse(m[0]); } catch (_) {} }\n  return null;\n}\n\nfunction esc(s) {\n  return String(s || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n}\n\nfunction inlineMd(text) {\n  let out = esc(text);\n  // Inline code\n  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');\n  // Links [label](url)\n  out = out.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, (_, label, url) => {\n    const cleanUrl = url.trim();\n    const isAff = cleanUrl.includes('{{AFFILIATE_LINK_') || /^https?:\\/\\//i.test(cleanUrl);\n    const attrs = isAff ? ' target=\"_blank\" rel=\"noopener noreferrer sponsored\"' : '';\n    return `<a href=\"${cleanUrl}\"${attrs}>${label}</a>`;\n  });\n  // Bold & Italic\n  out = out.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');\n  out = out.replace(/\\*([^*]+)\\*/g, '<em>$1</em>');\n  return out;\n}\n\nfunction markdownToHtml(md) {\n  const lines = String(md || '').replace(/\\r\\n/g, '\\n').split('\\n');\n  const html = [];\n  let inUl = false;\n  let inOl = false;\n  let i = 0;\n\n  function closeLists() {\n    if (inUl) { html.push('</ul>'); inUl = false; }\n    if (inOl) { html.push('</ol>'); inOl = false; }\n  }\n\n  while (i < lines.length) {\n    const line = lines[i].trim();\n    if (!line) {\n      closeLists();\n      i++;\n      continue;\n    }\n\n    // Markdown Table detection\n    if (line.includes('|') && i + 1 < lines.length && /^\\s*\\|?[\\s:-]+\\|[\\s|:-]*$/.test(lines[i + 1])) {\n      closeLists();\n      const parseRow = (r) => r.replace(/^\\||\\|$/g, '').split('|').map(c => c.trim());\n      const headers = parseRow(line);\n      i += 2; // skip header + separator\n      const rows = [];\n      while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {\n        rows.push(parseRow(lines[i].trim()));\n        i++;\n      }\n      html.push('<div class=\"table-wrap\"><table><thead><tr>' +\n        headers.map(h => `<th>${inlineMd(h)}</th>`).join('') +\n        '</tr></thead><tbody>' +\n        rows.map(r => '<tr>' + r.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') +\n        '</tbody></table></div>');\n      continue;\n    }\n\n    // Headings\n    if (line.startsWith('### ')) {\n      closeLists();\n      html.push(`<h3>${inlineMd(line.slice(4))}</h3>`);\n      i++;\n      continue;\n    }\n    if (line.startsWith('## ')) {\n      closeLists();\n      html.push(`<h2>${inlineMd(line.slice(3))}</h2>`);\n      i++;\n      continue;\n    }\n    if (line.startsWith('# ')) {\n      closeLists();\n      html.push(`<h1>${inlineMd(line.slice(2))}</h1>`);\n      i++;\n      continue;\n    }\n\n    // Blockquote\n    if (line.startsWith('> ')) {\n      closeLists();\n      html.push(`<blockquote>${inlineMd(line.slice(2))}</blockquote>`);\n      i++;\n      continue;\n    }\n\n    // Unordered list\n    if (/^[-*+]\\s+/.test(line)) {\n      if (inOl) { html.push('</ol>'); inOl = false; }\n      if (!inUl) { html.push('<ul>'); inUl = true; }\n      html.push(`<li>${inlineMd(line.replace(/^[-*+]\\s+/, ''))}</li>`);\n      i++;\n      continue;\n    }\n\n    // Ordered list\n    if (/^\\d+\\.\\s+/.test(line)) {\n      if (inUl) { html.push('</ul>'); inUl = false; }\n      if (!inOl) { html.push('<ol>'); inOl = true; }\n      html.push(`<li>${inlineMd(line.replace(/^\\d+\\.\\s+/, ''))}</li>`);\n      i++;\n      continue;\n    }\n\n    // Paragraph\n    closeLists();\n    html.push(`<p>${inlineMd(line)}</p>`);\n    i++;\n  }\n\n  closeLists();\n  return html.join('\\n');\n}\n\nfunction inferCatKey(category) {\n  const c = String(category || '').toLowerCase();\n  if (c.includes('code') || c.includes('coding') || c.includes('dev')) return 'coding';\n  if (c.includes('video') || c.includes('ugc') || c.includes('content')) return 'content';\n  if (c.includes('billing') || c.includes('payment') || c.includes('host')) return 'billing';\n  return 'automation';\n}\n\nreturn seoItems.map((item, idx) => {\n  const meta = mergedItems[idx]?.json || {};\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw) || {};\n\n  const slug = String(meta.slug || meta.tool_name || 'tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n  const toolName = String(meta.tool_name || slug);\n  const seoTitle = parsed.seo_title || `${toolName} Review & Comparison (2026) | OZIVX`;\n  const metaDesc = parsed.meta_description || `Independent review, pricing breakdown, and comparison of ${toolName} on OZIVX.`;\n  const summary = parsed.summary || metaDesc;\n  const canonicalUrl = `https://ozivx.com/reviews/${slug}/`;\n  const placeholder = meta.affiliate_placeholder || `{{AFFILIATE_LINK_${slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}}}`;\n  const score100 = Number(meta.overall_score) || 88;\n  const score10 = (score100 / 10).toFixed(1);\n  const competitors = Array.isArray(meta.competitors) ? meta.competitors : ['Competitor A', 'Competitor B'];\n\n  const fallbackMd = `## Overview\\n${metaDesc}\\n\\n## Key Features\\n- Purpose-built for ${meta.best_for || 'modern AI & SaaS teams'}.\\n- Integrates cleanly into scalable cloud workflows.\\n\\n## Pros & Cons\\n- **Pros:** Strong market demand, clear ROI, scalable pricing.\\n- **Cons:** Requires initial workflow setup for advanced automation.\\n\\n## Pricing Breakdown\\nEstimated average plan price starts around $${meta.estimated_arpu_usd || 49}/month depending on seats and usage.\\n\\n## Head-to-Head Comparison\\n| Tool | Primary Focus | Best For |\\n|---|---|---|\\n| **${toolName}** | ${meta.category || 'AI & SaaS'} | ${meta.best_for || 'Teams scaling fast'} |\\n| ${competitors[0] || 'Alternative 1'} | Comparable SaaS | General workflows |\\n| ${competitors[1] || 'Alternative 2'} | Comparable SaaS | Enterprise stacks |\\n\\n## Best-For Verdict\\n${toolName} is best suited for ${meta.best_for || 'builders and operators looking for high-leverage SaaS automation'}.\\n\\n## Frequently Asked Questions\\n### Is ${toolName} worth it in 2026?\\nYes \u2014 especially for teams seeking measurable time savings and reliable integrations.\\n### Does ${toolName} offer a free trial or starter tier?\\nCheck the official pricing page via [Try ${toolName}](${placeholder}) for current plans.\\n### Who are the main alternatives to ${toolName}?\\nTop alternatives include ${competitors.join(' and ')}.`;\n\n  const markdownSource = (parsed.markdown_article && String(parsed.markdown_article).trim().length > 120)\n    ? String(parsed.markdown_article)\n    : fallbackMd;\n\n  const articleHtml = markdownToHtml(markdownSource);\n\n  const fullHtmlPage = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>${esc(seoTitle)}</title>\n  <meta name=\"description\" content=\"${esc(metaDesc)}\" />\n  <link rel=\"canonical\" href=\"${canonicalUrl}\" />\n  <style>\n    :root{--bg:#0b1120;--card:#162033;--border:#263449;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e}\n    *{box-sizing:border-box}\n    body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.75}\n    .wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}\n    a{color:var(--accent)}\n    .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:28px}\n    .hero-card{background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(129,140,248,0.10));border:1px solid rgba(56,189,248,0.3);border-radius:16px;padding:26px;margin-bottom:24px}\n    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}\n    .badge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:rgba(129,140,248,0.16);color:#a5b4fc;border:1px solid rgba(129,140,248,0.35)}\n    .badge-score{background:rgba(34,197,94,0.15);color:var(--green);border-color:rgba(34,197,94,0.35)}\n    .hero-card h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}\n    .hero-card p{margin:0 0 18px;color:var(--muted)}\n    .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 20px}\n    .meta-box{background:rgba(11,17,32,0.65);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px}\n    .meta-box span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}\n    .cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px}\n    .cta-btn:hover{filter:brightness(1.08)}\n    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}\n    .card h2{margin:28px 0 12px;font-size:1.35rem;border-bottom:1px solid var(--border);padding-bottom:8px;color:#fff}\n    .card h2:first-child{margin-top:0}\n    .card h3{margin:20px 0 8px;font-size:1.05rem;color:#e2e8f0}\n    .card p{margin:0 0 14px;color:#cbd5e1}\n    .card ul,.card ol{margin:0 0 16px;padding-left:22px;color:#cbd5e1}\n    .card li{margin-bottom:6px}\n    .card code{background:#0f172a;padding:2px 6px;border-radius:6px;font-size:0.9em}\n    .card blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:#0f172a;border-radius:0 10px 10px 0;color:#cbd5e1}\n    .table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--border);border-radius:12px}\n    table{width:100%;border-collapse:collapse;font-size:14px}\n    th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left}\n    th{background:#0f172a;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}\n    tr:last-child td{border-bottom:none}\n    .bottom-cta{margin-top:28px;padding:22px;border-radius:14px;background:#0f172a;border:1px solid rgba(56,189,248,0.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}\n    .disc{margin-top:24px;padding:14px;border-radius:10px;background:#0f172a;border:1px solid var(--border);color:var(--muted);font-size:13px}\n  </style>\n</head>\n<body>\n  <div class=\"wrap\">\n    <header class=\"nav\">\n      <a href=\"/\" style=\"font-weight:800;text-decoration:none;color:#f8fafc\">OZIVX \u2014 AI &amp; SaaS Tools Hub</a>\n      <a href=\"/\">\u2190 All Tools</a>\n    </header>\n\n    <section class=\"hero-card\">\n      <div class=\"badges\">\n        <span class=\"badge\">${esc(meta.category || 'AI & SaaS')}</span>\n        <span class=\"badge badge-score\">OZIVX Score: ${esc(score10)} / 10</span>\n      </div>\n      <h1>${esc(seoTitle)}</h1>\n      <p>${esc(summary)}</p>\n      <div class=\"meta-grid\">\n        <div class=\"meta-box\"><span>Best For</span><strong>${esc(meta.best_for || 'Modern AI & SaaS Teams')}</strong></div>\n        <div class=\"meta-box\"><span>Est. Monthly Plan</span><strong>~$${esc(meta.estimated_arpu_usd || 49)}/mo</strong></div>\n        <div class=\"meta-box\"><span>Top Alternatives</span><strong>${esc(competitors.join(', '))}</strong></div>\n      </div>\n      <a class=\"cta-btn\" href=\"${esc(placeholder)}\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">Visit ${esc(toolName)} Official Site \u2197</a>\n    </section>\n\n    <main class=\"card\">\n      ${articleHtml}\n      <div class=\"bottom-cta\">\n        <div>\n          <strong style=\"font-size:1.05rem\">Ready to try ${esc(toolName)}?</strong>\n          <div style=\"color:#94a3b8;font-size:14px\">Explore current plans and features directly on the official website.</div>\n        </div>\n        <a class=\"cta-btn\" href=\"${esc(placeholder)}\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">Get Started with ${esc(toolName)} \u2197</a>\n      </div>\n    </main>\n\n    <footer class=\"disc\"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, OZIVX may earn a commission at no extra cost to you.</footer>\n  </div>\n  <script>\n    (function(){\n      const endpoint='https://orynexis.app.n8n.cloud/webhook/ozivx-affiliate-events';\n      document.addEventListener('click',function(e){\n        const a=e.target&&e.target.closest?e.target.closest('a[rel~=\"sponsored\"]'):null;\n        if(!a)return;\n        const payload=JSON.stringify({event:'outbound_click',event_type:'outbound_click',slug:${JSON.stringify(slug)},tool_name:${JSON.stringify(toolName)},target_url:a.href||'',source_page:window.location.pathname});\n        try{if(navigator.sendBeacon){navigator.sendBeacon(endpoint,new Blob([payload],{type:'application/json'}));}else{fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){});}}catch(_){}\n      });\n    })();\n  </script>\n</body>\n</html>`;\n\n  const htmlBase64 = Buffer.from(fullHtmlPage, 'utf8').toString('base64');\n  const nowIso = new Date().toISOString();\n\n  const manifestEntry = {\n    slug,\n    tool_name: toolName,\n    category: meta.category || 'AI & SaaS',\n    cat_key: meta.cat_key || inferCatKey(meta.category),\n    seo_title: seoTitle,\n    summary,\n    best_for: meta.best_for || 'Teams scaling modern AI & SaaS workflows.',\n    score: score100,\n    review_url: `/reviews/${slug}/`,\n    website: meta.website || '',\n    affiliate_placeholder: placeholder,\n    commission_rate: meta.commission_rate || 'N/A',\n    projected_ltv_payout_usd: Number(meta.projected_ltv_payout_usd || 0),\n    published_at: nowIso\n  };\n\n  const xHook = parsed.x_thread_hook || `We just reviewed ${toolName} (${score10}/10) \u2014 pricing, pros/cons & head-to-head comparison vs ${competitors.join(' & ')}.\\n\\nFull breakdown:\\n${canonicalUrl}\\n\\n#AI #SaaS`;\n  const liPost = parsed.linkedin_post || `Evaluating ${toolName} for your 2026 stack?\\n\\nWe published an independent breakdown on OZIVX covering core features, pricing, and a head-to-head comparison with ${competitors.join(' and ')}.\\n\\nRead the full review: ${canonicalUrl}`;\n\n  const igCaption = parsed.instagram_caption || `Comparing ${toolName} vs ${competitors.join(' & ')} in 2026? \ud83d\ude80\\n\\nWe broke down pricing, pros/cons, and the best-for verdict on OZIVX (${score10}/10).\\n\\nTap the link in bio to read the full review!\\n\ud83d\udd17 ${canonicalUrl}\\n\\n#AItools #SaaS #Automation #OZIVX`;\n  const ttScript = parsed.tiktok_script || `[0-3s HOOK] Looking for the best ${meta.category || 'AI & SaaS'} tool in 2026? Let's break down ${toolName}.\\n[3-18s BODY] We tested ${toolName} against ${competitors.join(' and ')} on OZIVX \u2014 covering real pricing, standout features, and who should actually use it (${meta.best_for || 'modern teams'}).\\n[18-30s CTA] Get the full comparison table at ${canonicalUrl} \u2014 link in bio.`;\n\n  const socialEntry = {\n    slug,\n    tool_name: toolName,\n    review_url: canonicalUrl,\n    status: 'ready',\n    created_at: nowIso,\n    x_thread_hook: xHook,\n    linkedin_post: liPost,\n    instagram_caption: igCaption,\n    tiktok_script: ttScript\n  };\n\n  const record = {\n    logged_at: nowIso,\n    record_type: 'program',\n    tool_name: toolName,\n    slug,\n    review_path: `reviews/${slug}/index.html`,\n    review_url: canonicalUrl,\n    seo_title: seoTitle,\n    html_base64: htmlBase64,\n    manifest_entry: manifestEntry,\n    social_entry: socialEntry,\n    status: `${meta.outreach_status || 'DRAFT_CREATED'} | PENDING_APPROVAL`,\n    metrics: `score:${score100} | arpu:$${meta.estimated_arpu_usd || 0} | comm:${meta.commission_percent || 0}%x${meta.recurring_months || 1}m | ltv:$${meta.projected_ltv_payout_usd || 0} | ver:${meta.verification_status || 'UNCHECKED'} | clicks:0 | rev:$0`,\n    details_json: JSON.stringify({\n      slug,\n      category: meta.category || '',\n      review_url: canonicalUrl,\n      outreach_email: meta.outreach_target_email || '',\n      gmail_draft_id: meta.gmail_draft_id || '',\n      affiliate_placeholder: placeholder,\n      estimated_arpu_usd: meta.estimated_arpu_usd || 0,\n      commission_percent: meta.commission_percent || 0,\n      recurring_months: meta.recurring_months || 1,\n      projected_ltv_payout_usd: meta.projected_ltv_payout_usd || 0,\n      min_payout_threshold_met: Boolean(meta.min_payout_threshold_met),\n      website: meta.website || '',\n      website_verified: Boolean(meta.website_verified),\n      affiliate_verified: Boolean(meta.affiliate_verified),\n      verified_affiliate_url: meta.verified_affiliate_url || '',\n      verification_status: meta.verification_status || 'UNCHECKED',\n      seo_title: seoTitle,\n      meta_description: metaDesc,\n      summary,\n      markdown_article: markdownSource,\n      social_posts: { x_thread_hook: xHook, linkedin_post: liPost, instagram_caption: igCaption, tiktok_script: ttScript }\n    })\n  };\n\n  return { json: record };\n});"
+        "jsCode": "const seoItems = $input.all();\nconst mergedItems = $('Stage 2 - Merge Outreach Result').all();\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const m = str.match(/\\{[\\s\\S]*\\}/);\n  if (m) { try { return JSON.parse(m[0]); } catch (_) {} }\n  return null;\n}\n\nfunction esc(s) {\n  return String(s || '')\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;');\n}\n\nfunction inlineMd(text) {\n  let out = esc(text);\n  // Inline code\n  out = out.replace(/`([^`]+)`/g, '<code>$1</code>');\n  // Links [label](url)\n  out = out.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, (_, label, url) => {\n    const cleanUrl = url.trim();\n    const isAff = cleanUrl.includes('{{AFFILIATE_LINK_') || /^https?:\\/\\//i.test(cleanUrl);\n    const attrs = isAff ? ' target=\"_blank\" rel=\"noopener noreferrer sponsored\"' : '';\n    return `<a href=\"${cleanUrl}\"${attrs}>${label}</a>`;\n  });\n  // Bold & Italic\n  out = out.replace(/\\*\\*([^*]+)\\*\\*/g, '<strong>$1</strong>');\n  out = out.replace(/\\*([^*]+)\\*/g, '<em>$1</em>');\n  return out;\n}\n\nfunction markdownToHtml(md) {\n  const lines = String(md || '').replace(/\\r\\n/g, '\\n').split('\\n');\n  const html = [];\n  let inUl = false;\n  let inOl = false;\n  let i = 0;\n\n  function closeLists() {\n    if (inUl) { html.push('</ul>'); inUl = false; }\n    if (inOl) { html.push('</ol>'); inOl = false; }\n  }\n\n  while (i < lines.length) {\n    const line = lines[i].trim();\n    if (!line) {\n      closeLists();\n      i++;\n      continue;\n    }\n\n    // Markdown Table detection\n    if (line.includes('|') && i + 1 < lines.length && /^\\s*\\|?[\\s:-]+\\|[\\s|:-]*$/.test(lines[i + 1])) {\n      closeLists();\n      const parseRow = (r) => r.replace(/^\\||\\|$/g, '').split('|').map(c => c.trim());\n      const headers = parseRow(line);\n      i += 2; // skip header + separator\n      const rows = [];\n      while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {\n        rows.push(parseRow(lines[i].trim()));\n        i++;\n      }\n      html.push('<div class=\"table-wrap\"><table><thead><tr>' +\n        headers.map(h => `<th>${inlineMd(h)}</th>`).join('') +\n        '</tr></thead><tbody>' +\n        rows.map(r => '<tr>' + r.map(c => `<td>${inlineMd(c)}</td>`).join('') + '</tr>').join('') +\n        '</tbody></table></div>');\n      continue;\n    }\n\n    // Headings\n    if (line.startsWith('### ')) {\n      closeLists();\n      html.push(`<h3>${inlineMd(line.slice(4))}</h3>`);\n      i++;\n      continue;\n    }\n    if (line.startsWith('## ')) {\n      closeLists();\n      html.push(`<h2>${inlineMd(line.slice(3))}</h2>`);\n      i++;\n      continue;\n    }\n    if (line.startsWith('# ')) {\n      closeLists();\n      html.push(`<h1>${inlineMd(line.slice(2))}</h1>`);\n      i++;\n      continue;\n    }\n\n    // Blockquote\n    if (line.startsWith('> ')) {\n      closeLists();\n      html.push(`<blockquote>${inlineMd(line.slice(2))}</blockquote>`);\n      i++;\n      continue;\n    }\n\n    // Unordered list\n    if (/^[-*+]\\s+/.test(line)) {\n      if (inOl) { html.push('</ol>'); inOl = false; }\n      if (!inUl) { html.push('<ul>'); inUl = true; }\n      html.push(`<li>${inlineMd(line.replace(/^[-*+]\\s+/, ''))}</li>`);\n      i++;\n      continue;\n    }\n\n    // Ordered list\n    if (/^\\d+\\.\\s+/.test(line)) {\n      if (inUl) { html.push('</ul>'); inUl = false; }\n      if (!inOl) { html.push('<ol>'); inOl = true; }\n      html.push(`<li>${inlineMd(line.replace(/^\\d+\\.\\s+/, ''))}</li>`);\n      i++;\n      continue;\n    }\n\n    // Paragraph\n    closeLists();\n    html.push(`<p>${inlineMd(line)}</p>`);\n    i++;\n  }\n\n  closeLists();\n  return html.join('\\n');\n}\n\nfunction inferCatKey(category) {\n  const c = String(category || '').toLowerCase();\n  if (c.includes('code') || c.includes('coding') || c.includes('dev')) return 'coding';\n  if (c.includes('video') || c.includes('ugc') || c.includes('content')) return 'content';\n  if (c.includes('billing') || c.includes('payment') || c.includes('host')) return 'billing';\n  return 'automation';\n}\n\nreturn seoItems.map((item, idx) => {\n  const meta = mergedItems[idx]?.json || {};\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw) || {};\n\n  const slug = String(meta.slug || meta.tool_name || 'tool').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n  const toolName = String(meta.tool_name || slug);\n  const seoTitle = parsed.seo_title || `${toolName} Review & Comparison (2026) | OZIVX`;\n  const metaDesc = parsed.meta_description || `Independent review, pricing breakdown, and comparison of ${toolName} on OZIVX.`;\n  const summary = parsed.summary || metaDesc;\n  const canonicalUrl = `https://ozivx.com/reviews/${slug}/`;\n  const placeholder = meta.affiliate_placeholder || `{{AFFILIATE_LINK_${slug.toUpperCase().replace(/[^A-Z0-9]+/g, '_')}}}`;\n  const score100 = Number(meta.overall_score) || 88;\n  const score10 = (score100 / 10).toFixed(1);\n  const competitors = Array.isArray(meta.competitors) ? meta.competitors : ['Competitor A', 'Competitor B'];\n\n  const fallbackMd = `## Overview\\n${metaDesc}\\n\\n## Key Features\\n- Purpose-built for ${meta.best_for || 'modern AI & SaaS teams'}.\\n- Integrates cleanly into scalable cloud workflows.\\n\\n## Pros & Cons\\n- **Pros:** Strong market demand, clear ROI, scalable pricing.\\n- **Cons:** Requires initial workflow setup for advanced automation.\\n\\n## Pricing Breakdown\\nEstimated average plan price starts around $${meta.estimated_arpu_usd || 49}/month depending on seats and usage.\\n\\n## Head-to-Head Comparison\\n| Tool | Primary Focus | Best For |\\n|---|---|---|\\n| **${toolName}** | ${meta.category || 'AI & SaaS'} | ${meta.best_for || 'Teams scaling fast'} |\\n| ${competitors[0] || 'Alternative 1'} | Comparable SaaS | General workflows |\\n| ${competitors[1] || 'Alternative 2'} | Comparable SaaS | Enterprise stacks |\\n\\n## Best-For Verdict\\n${toolName} is best suited for ${meta.best_for || 'builders and operators looking for high-leverage SaaS automation'}.\\n\\n## Frequently Asked Questions\\n### Is ${toolName} worth it in 2026?\\nYes \u2014 especially for teams seeking measurable time savings and reliable integrations.\\n### Does ${toolName} offer a free trial or starter tier?\\nCheck the official pricing page via [Try ${toolName}](${placeholder}) for current plans.\\n### Who are the main alternatives to ${toolName}?\\nTop alternatives include ${competitors.join(' and ')}.`;\n\n  const markdownSource = (parsed.markdown_article && String(parsed.markdown_article).trim().length > 120)\n    ? String(parsed.markdown_article)\n    : fallbackMd;\n\n  const articleHtml = markdownToHtml(markdownSource);\n\n  const fullHtmlPage = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <title>${esc(seoTitle)}</title>\n  <meta name=\"description\" content=\"${esc(metaDesc)}\" />\n  <link rel=\"canonical\" href=\"${canonicalUrl}\" />\n  <style>\n    :root{--bg:#0b1120;--card:#162033;--border:#263449;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--green:#22c55e}\n    *{box-sizing:border-box}\n    body{font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);margin:0;line-height:1.75}\n    .wrap{max-width:900px;margin:0 auto;padding:28px 20px 64px}\n    a{color:var(--accent)}\n    .nav{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--border);margin-bottom:28px}\n    .hero-card{background:linear-gradient(135deg,rgba(56,189,248,0.10),rgba(129,140,248,0.10));border:1px solid rgba(56,189,248,0.3);border-radius:16px;padding:26px;margin-bottom:24px}\n    .badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}\n    .badge{font-size:12px;font-weight:700;padding:4px 11px;border-radius:999px;background:rgba(129,140,248,0.16);color:#a5b4fc;border:1px solid rgba(129,140,248,0.35)}\n    .badge-score{background:rgba(34,197,94,0.15);color:var(--green);border-color:rgba(34,197,94,0.35)}\n    .hero-card h1{margin:0 0 10px;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1.2}\n    .hero-card p{margin:0 0 18px;color:var(--muted)}\n    .meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 20px}\n    .meta-box{background:rgba(11,17,32,0.65);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:13px}\n    .meta-box span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em}\n    .cta-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;text-decoration:none;font-weight:700;padding:11px 20px;border-radius:10px}\n    .cta-btn:hover{filter:brightness(1.08)}\n    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px}\n    .card h2{margin:28px 0 12px;font-size:1.35rem;border-bottom:1px solid var(--border);padding-bottom:8px;color:#fff}\n    .card h2:first-child{margin-top:0}\n    .card h3{margin:20px 0 8px;font-size:1.05rem;color:#e2e8f0}\n    .card p{margin:0 0 14px;color:#cbd5e1}\n    .card ul,.card ol{margin:0 0 16px;padding-left:22px;color:#cbd5e1}\n    .card li{margin-bottom:6px}\n    .card code{background:#0f172a;padding:2px 6px;border-radius:6px;font-size:0.9em}\n    .card blockquote{margin:16px 0;padding:12px 16px;border-left:3px solid var(--accent);background:#0f172a;border-radius:0 10px 10px 0;color:#cbd5e1}\n    .table-wrap{overflow-x:auto;margin:16px 0 20px;border:1px solid var(--border);border-radius:12px}\n    table{width:100%;border-collapse:collapse;font-size:14px}\n    th,td{padding:11px 14px;border-bottom:1px solid var(--border);text-align:left}\n    th{background:#0f172a;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}\n    tr:last-child td{border-bottom:none}\n    .bottom-cta{margin-top:28px;padding:22px;border-radius:14px;background:#0f172a;border:1px solid rgba(56,189,248,0.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}\n    .disc{margin-top:24px;padding:14px;border-radius:10px;background:#0f172a;border:1px solid var(--border);color:var(--muted);font-size:13px}\n  </style>\n</head>\n<body>\n  <div class=\"wrap\">\n    <header class=\"nav\">\n      <a href=\"/\" style=\"font-weight:800;text-decoration:none;color:#f8fafc\">OZIVX \u2014 AI &amp; SaaS Tools Hub</a>\n      <a href=\"/\">\u2190 All Tools</a>\n    </header>\n\n    <section class=\"hero-card\">\n      <div class=\"badges\">\n        <span class=\"badge\">${esc(meta.category || 'AI & SaaS')}</span>\n        <span class=\"badge badge-score\">OZIVX Score: ${esc(score10)} / 10</span>\n      </div>\n      <h1>${esc(seoTitle)}</h1>\n      <p>${esc(summary)}</p>\n      <div class=\"meta-grid\">\n        <div class=\"meta-box\"><span>Best For</span><strong>${esc(meta.best_for || 'Modern AI & SaaS Teams')}</strong></div>\n        <div class=\"meta-box\"><span>Est. Monthly Plan</span><strong>~$${esc(meta.estimated_arpu_usd || 49)}/mo</strong></div>\n        <div class=\"meta-box\"><span>Top Alternatives</span><strong>${esc(competitors.join(', '))}</strong></div>\n      </div>\n      <a class=\"cta-btn\" href=\"${esc(placeholder)}\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">Visit ${esc(toolName)} Official Site \u2197</a>\n    </section>\n\n    <main class=\"card\">\n      ${articleHtml}\n      <div class=\"bottom-cta\">\n        <div>\n          <strong style=\"font-size:1.05rem\">Ready to try ${esc(toolName)}?</strong>\n          <div style=\"color:#94a3b8;font-size:14px\">Explore current plans and features directly on the official website.</div>\n        </div>\n        <a class=\"cta-btn\" href=\"${esc(placeholder)}\" target=\"_blank\" rel=\"noopener noreferrer sponsored\">Get Started with ${esc(toolName)} \u2197</a>\n      </div>\n    </main>\n\n    <footer class=\"disc\"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, OZIVX may earn a commission at no extra cost to you.</footer>\n  </div>\n  <script>\n    (function(){\n      const endpoint='https://orynexis.app.n8n.cloud/webhook/ozivx-affiliate-events';\n      document.addEventListener('click',function(e){\n        const a=e.target&&e.target.closest?e.target.closest('a[rel~=\"sponsored\"]'):null;\n        if(!a)return;\n        const payload=JSON.stringify({event:'outbound_click',event_type:'outbound_click',slug:${JSON.stringify(slug)},tool_name:${JSON.stringify(toolName)},target_url:a.href||'',source_page:window.location.pathname});\n        try{if(navigator.sendBeacon){navigator.sendBeacon(endpoint,new Blob([payload],{type:'application/json'}));}else{fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:payload,keepalive:true}).catch(function(){});}}catch(_){}\n      });\n    })();\n  </script>\n</body>\n</html>`;\n\n  const htmlBase64 = Buffer.from(fullHtmlPage, 'utf8').toString('base64');\n  const nowIso = new Date().toISOString();\n\n  const manifestEntry = {\n    slug,\n    tool_name: toolName,\n    category: meta.category || 'AI & SaaS',\n    cat_key: meta.cat_key || inferCatKey(meta.category),\n    seo_title: seoTitle,\n    summary,\n    best_for: meta.best_for || 'Teams scaling modern AI & SaaS workflows.',\n    score: score100,\n    review_url: `/reviews/${slug}/`,\n    website: meta.website || '',\n    affiliate_placeholder: placeholder,\n    commission_rate: meta.commission_rate || 'N/A',\n    projected_ltv_payout_usd: Number(meta.projected_ltv_payout_usd || 0),\n    published_at: nowIso\n  };\n\n  const xHook = parsed.x_thread_hook || `We just reviewed ${toolName} (${score10}/10) \u2014 pricing, pros/cons & head-to-head comparison vs ${competitors.join(' & ')}.\\n\\nFull breakdown:\\n${canonicalUrl}\\n\\n#AI #SaaS`;\n  const liPost = parsed.linkedin_post || `Evaluating ${toolName} for your 2026 stack?\\n\\nWe published an independent breakdown on OZIVX covering core features, pricing, and a head-to-head comparison with ${competitors.join(' and ')}.\\n\\nRead the full review: ${canonicalUrl}`;\n\n  const igCaption = parsed.instagram_caption || `Comparing ${toolName} vs ${competitors.join(' & ')} in 2026? \ud83d\ude80\\n\\nWe broke down pricing, pros/cons, and the best-for verdict on OZIVX (${score10}/10).\\n\\nTap the link in bio to read the full review!\\n\ud83d\udd17 ${canonicalUrl}\\n\\n#AItools #SaaS #Automation #OZIVX`;\n  const ttScript = parsed.tiktok_script || `[0-3s HOOK] Looking for the best ${meta.category || 'AI & SaaS'} tool in 2026? Let's break down ${toolName}.\\n[3-18s BODY] We tested ${toolName} against ${competitors.join(' and ')} on OZIVX \u2014 covering real pricing, standout features, and who should actually use it (${meta.best_for || 'modern teams'}).\\n[18-30s CTA] Get the full comparison table at ${canonicalUrl} \u2014 link in bio.`;\n\n  const socialEntry = {\n    slug,\n    tool_name: toolName,\n    review_url: canonicalUrl,\n    status: 'ready',\n    created_at: nowIso,\n    x_thread_hook: xHook,\n    linkedin_post: liPost,\n    instagram_caption: igCaption,\n    tiktok_script: ttScript\n  };\n\n  const record = {\n    logged_at: nowIso,\n    record_type: 'program',\n    tool_name: toolName,\n    slug,\n    review_path: `reviews/${slug}/index.html`,\n    review_url: canonicalUrl,\n    seo_title: seoTitle,\n    html_base64: htmlBase64,\n    manifest_entry: manifestEntry,\n    social_entry: socialEntry,\n    status: `${meta.outreach_status || 'OUTREACH_SKIPPED_INVALID_EMAIL'} | PENDING_APPROVAL`,\n    metrics: `score:${score100} | arpu:$${meta.estimated_arpu_usd || 0} | comm:${meta.commission_percent || 0}%x${meta.recurring_months || 1}m | ltv:$${meta.projected_ltv_payout_usd || 0} | ver:${meta.verification_status || 'UNCHECKED'} | clicks:0 | rev:$0`,\n    details_json: JSON.stringify({\n      slug,\n      category: meta.category || '',\n      review_url: canonicalUrl,\n      outreach_email: meta.outreach_target_email || '',\n      gmail_message_id: meta.gmail_message_id || '',\n      gmail_thread_id: meta.gmail_thread_id || '',\n      outreach_subject: meta.outreach_subject || '',\n      outreach_sent_at: meta.outreach_sent_at || '',\n      followup_count: Number(meta.followup_count || 0),\n      email_validation_reasons: meta.email_validation_reasons || [],\n      affiliate_placeholder: placeholder,\n      estimated_arpu_usd: meta.estimated_arpu_usd || 0,\n      commission_percent: meta.commission_percent || 0,\n      recurring_months: meta.recurring_months || 1,\n      projected_ltv_payout_usd: meta.projected_ltv_payout_usd || 0,\n      min_payout_threshold_met: Boolean(meta.min_payout_threshold_met),\n      website: meta.website || '',\n      website_verified: Boolean(meta.website_verified),\n      affiliate_verified: Boolean(meta.affiliate_verified),\n      verified_affiliate_url: meta.verified_affiliate_url || '',\n      verification_status: meta.verification_status || 'UNCHECKED',\n      seo_title: seoTitle,\n      meta_description: metaDesc,\n      summary,\n      markdown_article: markdownSource,\n      social_posts: { x_thread_hook: xHook, linkedin_post: liPost, instagram_caption: igCaption, tiktok_script: ttScript }\n    })\n  };\n\n  return { json: record };\n});"
       },
       "id": "11a1b2c3-0014-4000-8000-000000000014",
       "name": "Stage 3 - Build Content & Tracker Record",
@@ -708,7 +681,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Build clean executive run summary\nconst records = $('Stage 3 - Build Content & Tracker Record').all().map(i => i.json);\nreturn [{\n  json: {\n    site: 'ozivx.com',\n    run_completed_at: new Date().toISOString(),\n    total_programs_processed: records.length,\n    drafts_created: records.filter(r => String(r.status || '').startsWith('DRAFT_CREATED')).length,\n    programs: records.map(r => ({\n      tool_name: r.tool_name,\n      status: r.status,\n      metrics: r.metrics\n    }))\n  }\n}];"
+        "jsCode": "// Build clean executive run summary\nconst records = $('Stage 3 - Build Content & Tracker Record').all().map(i => i.json);\nreturn [{\n  json: {\n    site: 'ozivx.com',\n    run_completed_at: new Date().toISOString(),\n    total_programs_processed: records.length,\n    emails_sent: records.filter(r => String(r.status || '').startsWith('OUTREACH_SENT')).length,\n    emails_skipped: records.filter(r => String(r.status || '').startsWith('OUTREACH_SKIPPED')).length,\n    programs: records.map(r => ({\n      tool_name: r.tool_name,\n      status: r.status,\n      metrics: r.metrics\n    }))\n  }\n}];"
       },
       "id": "11a1b2c3-0020-4000-8000-000000000020",
       "name": "Stage 4 - Pipeline Run Summary",
@@ -1826,6 +1799,693 @@
         1100
       ],
       "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Stage 2 Pre-Send Quality Filter & Validation Gate\nconst items = $input.all();\nconst ctx = $('Stage 1 - Merge Discovery & Dedup Context').first()?.json || {};\nconst contactedDomains = new Set((ctx.excluded_domains || []).map(d => String(d).toLowerCase()));\n\nconst EMAIL_RE = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\nconst BLOCKED_LOCALS = ['noreply', 'no-reply', 'donotreply', 'do-not-reply', 'mailer-daemon', 'postmaster', 'bounce', 'abuse', 'spam', 'unsubscribe', 'notifications'];\nconst FREE_DOMAINS = new Set(['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'live.com', 'icloud.com', 'aol.com', 'example.com', 'test.com', 'ozivx.com']);\n\nreturn items.map(item => {\n  const d = item.json || {};\n  const email = String(d.outreach_target_email || '').trim().toLowerCase();\n  const subject = String(d.outreach_subject || '').trim();\n  const bodyHtml = String(d.outreach_body_html || '').trim();\n  const reasons = [];\n\n  if (!email || !EMAIL_RE.test(email)) {\n    reasons.push('invalid_email_format');\n  } else {\n    const [localPart, domainPart] = email.split('@');\n    if (BLOCKED_LOCALS.some(b => localPart === b || localPart.startsWith(b + '+'))) {\n      reasons.push('blocked_noreply_or_system_address');\n    }\n    if (FREE_DOMAINS.has(domainPart)) {\n      reasons.push('non_business_or_internal_domain');\n    }\n    if (contactedDomains.has(domainPart)) {\n      reasons.push('domain_already_contacted_in_log');\n    }\n  }\n\n  if (subject.length < 8) reasons.push('subject_too_short');\n  if (bodyHtml.length < 80) reasons.push('body_too_short');\n  if (subject.includes('{{') || subject.includes('}}') || bodyHtml.includes('{{') || bodyHtml.includes('}}')) {\n    reasons.push('unreplaced_template_placeholder');\n  }\n\n  const passed = reasons.length === 0;\n  return {\n    json: {\n      ...d,\n      outreach_target_email: email,\n      outreach_domain: email.includes('@') ? email.split('@')[1] : '',\n      email_validation_passed: passed,\n      email_validation_reasons: reasons\n    }\n  };\n});"
+      },
+      "id": "11a1b2c3-0011-4000-8000-000000000110",
+      "name": "Stage 2 - Pre-Send Email Filter & Validation",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1620,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-email-valid",
+              "leftValue": "={{ $json.email_validation_passed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0011-4000-8000-000000000111",
+      "name": "Stage 2 - Email Valid To Send?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.outreach_target_email }}",
+        "subject": "={{ $json.outreach_subject }}",
+        "emailType": "html",
+        "message": "={{ $json.outreach_body_html }}",
+        "options": {}
+      },
+      "id": "11a1b2c3-0011-4000-8000-000000000112",
+      "name": "Stage 2 - Gmail Send Outreach",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2040,
+        40
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pass skipped outreach items cleanly into Merge Outreach Result\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    gmail_message_id: '',\n    gmail_thread_id: '',\n    outreach_sent_at: '',\n    followup_count: 0,\n    outreach_status: 'OUTREACH_SKIPPED_INVALID_EMAIL'\n  }\n}));"
+      },
+      "id": "11a1b2c3-0011-4000-8000-000000000113",
+      "name": "Stage 2 - Mark Outreach Skipped",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2040,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1,
+              "triggerAtHour": 11
+            }
+          ]
+        }
+      },
+      "id": "11a1b2c3-0071-4000-8000-000000000071",
+      "name": "Stage 7 - Daily Follow-Up Check",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2440,
+        1400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "returnAll": true
+      },
+      "id": "11a1b2c3-0072-4000-8000-000000000072",
+      "name": "Stage 7 - Fetch Affiliate Log (Follow-Up)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2700,
+        1400
+      ],
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Find OUTREACH_SENT threads >= 5 days old with no reply and followup_count == 0\nconst rows = $input.all().map(i => i.json).filter(Boolean);\nconst FIVE_DAYS_MS = 5 * 24 * 60 * 60 * 1000;\nconst nowMs = Date.now();\n\nconst closedSlugs = new Set();\nconst closedThreads = new Set();\nconst candidates = [];\n\nfor (const row of rows) {\n  let det = {};\n  try {\n    det = typeof row.details_json === 'string' ? JSON.parse(row.details_json) : (row.details_json || {});\n  } catch (_) {}\n\n  const status = String(row.status || '').toUpperCase();\n  const recType = String(row.record_type || '').toLowerCase();\n  const slug = String(det.slug || row.tool_name || '').toLowerCase().trim();\n  const threadId = String(det.gmail_thread_id || '').trim();\n\n  // Close thread/slug if follow-up already sent or partner already replied\n  if (\n    recType === 'followup' ||\n    Number(det.followup_count || 0) >= 1 ||\n    status.includes('FOLLOWUP_SENT') ||\n    status.includes('PARTNER_APPROVED') ||\n    status.includes('PARTNER_ACTION_REQUIRED') ||\n    status.includes('PARTNER_REJECTED') ||\n    status.includes('PARTNER_AUTO_REPLY')\n  ) {\n    if (slug) closedSlugs.add(slug);\n    if (threadId) closedThreads.add(threadId);\n  }\n\n  if (recType === 'program' && status.startsWith('OUTREACH_SENT')) {\n    candidates.push({ row, det, slug, threadId });\n  }\n}\n\nconst due = [];\nfor (const c of candidates) {\n  if (!c.det.outreach_email || !c.threadId) continue;\n  if (closedSlugs.has(c.slug) || closedThreads.has(c.threadId)) continue;\n\n  const sentTs = Date.parse(c.det.outreach_sent_at || c.row.logged_at || '');\n  if (!Number.isFinite(sentTs) || (nowMs - sentTs) < FIVE_DAYS_MS) continue;\n\n  const toolName = c.row.tool_name || c.slug;\n  const origSubject = c.det.outreach_subject || `Partnership & Review Feature on OZIVX.com \u2014 ${toolName}`;\n  const followupSubject = origSubject.toLowerCase().startsWith('re:') ? origSubject : `Re: ${origSubject}`;\n  const reviewUrl = c.det.review_url || `https://ozivx.com/reviews/${c.slug}/`;\n\n  const followupHtml = `<p>Hi ${toolName} Partnerships Team,</p>\n<p>Just following up briefly on my note from last week \u2014 our dedicated review and comparison page for <strong>${toolName}</strong> is live on <a href=\"${reviewUrl}\">OZIVX.com</a>.</p>\n<p>We would love to connect your official affiliate tracking link (and discuss any custom partner tier if available). Feel free to reply with your affiliate link or partner portal URL.</p>\n<p>Best regards,<br>Bashar Al qaisi<br>OZIVX Partnerships Manager</p>`;\n\n  due.push({\n    json: {\n      slug: c.slug,\n      tool_name: toolName,\n      outreach_email: c.det.outreach_email,\n      gmail_thread_id: c.threadId,\n      followup_subject: followupSubject,\n      followup_body_html: followupHtml,\n      review_url: reviewUrl,\n      followup_count: 1\n    }\n  });\n}\n\n// Cap at 5 follow-ups per daily run to protect sender reputation\nreturn due.slice(0, 5);"
+      },
+      "id": "11a1b2c3-0073-4000-8000-000000000073",
+      "name": "Stage 7 - Select 5-Day Due Threads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2960,
+        1400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "={{ $json.outreach_email }}",
+        "subject": "={{ $json.followup_subject }}",
+        "emailType": "html",
+        "message": "={{ $json.followup_body_html }}",
+        "options": {
+          "threadId": "={{ $json.gmail_thread_id }}"
+        }
+      },
+      "id": "11a1b2c3-0074-4000-8000-000000000074",
+      "name": "Stage 7 - Gmail Send Follow-Up",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3220,
+        1400
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const sentItems = $input.all();\nconst dueItems = $('Stage 7 - Select 5-Day Due Threads').all();\n\nreturn dueItems.map((due, idx) => {\n  const s = sentItems[idx]?.json || {};\n  const d = due.json || {};\n  const ok = Boolean(s.id || s.threadId);\n  const nowIso = new Date().toISOString();\n  return {\n    json: {\n      logged_at: nowIso,\n      record_type: 'followup',\n      tool_name: d.tool_name || d.slug,\n      status: ok ? 'FOLLOWUP_SENT' : 'FOLLOWUP_ERROR',\n      metrics: `followup_count:1 | thread:${d.gmail_thread_id}`,\n      details_json: JSON.stringify({\n        slug: d.slug,\n        outreach_email: d.outreach_email,\n        gmail_thread_id: d.gmail_thread_id,\n        followup_message_id: s.id || '',\n        followup_count: 1,\n        followup_sent_at: nowIso\n      })\n    }\n  };\n});"
+      },
+      "id": "11a1b2c3-0075-4000-8000-000000000075",
+      "name": "Stage 7 - Build Follow-Up Log Record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3480,
+        1400
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "logged_at": "={{ $json.logged_at }}",
+            "record_type": "={{ $json.record_type }}",
+            "tool_name": "={{ $json.tool_name }}",
+            "status": "={{ $json.status }}",
+            "metrics": "={{ $json.metrics }}",
+            "details_json": "={{ $json.details_json }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "logged_at",
+              "displayName": "logged_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "record_type",
+              "displayName": "record_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tool_name",
+              "displayName": "tool_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "metrics",
+              "displayName": "metrics",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "details_json",
+              "displayName": "details_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0076-4000-8000-000000000076",
+      "name": "Stage 7 - Log Follow-Up to Data Table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3740,
+        1400
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyX",
+              "value": 30,
+              "unit": "minutes"
+            }
+          ]
+        },
+        "filters": {
+          "q": "in:inbox -from:me (OZIVX OR affiliate OR partnership OR commission OR partner)"
+        }
+      },
+      "id": "11a1b2c3-0080-4000-8000-000000000080",
+      "name": "Stage 8 - Gmail Inbound Reply Monitor",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        2440,
+        1720
+      ],
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "returnAll": true
+      },
+      "id": "11a1b2c3-0081-4000-8000-000000000081",
+      "name": "Stage 8 - Fetch Affiliate Log (Replies)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2700,
+        1720
+      ],
+      "alwaysOutputData": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Match incoming Gmail reply to OZIVX outreach thread/domain and skip already-processed message IDs\nconst emails = $('Stage 8 - Gmail Inbound Reply Monitor').all().map(i => i.json).filter(Boolean);\nconst logRows = $input.all().map(i => i.json).filter(Boolean);\n\nconst processedMsgIds = new Set();\nconst byThread = new Map();\nconst byDomain = new Map();\n\nfor (const row of logRows) {\n  let det = {};\n  try {\n    det = typeof row.details_json === 'string' ? JSON.parse(row.details_json) : (row.details_json || {});\n  } catch (_) {}\n  if (det.reply_message_id) processedMsgIds.add(String(det.reply_message_id));\n  if (row.record_type === 'program') {\n    const info = {\n      slug: String(det.slug || '').toLowerCase(),\n      tool_name: String(row.tool_name || det.slug || ''),\n      outreach_email: String(det.outreach_email || '').toLowerCase()\n    };\n    if (det.gmail_thread_id) byThread.set(String(det.gmail_thread_id), info);\n    if (info.outreach_email.includes('@')) {\n      byDomain.set(info.outreach_email.split('@')[1], info);\n    }\n  }\n}\n\nconst out = [];\nfor (const em of emails) {\n  const msgId = String(em.id || '');\n  if (!msgId || processedMsgIds.has(msgId)) continue;\n\n  const fromStr = String(em.From || em.from || '');\n  const emailM = fromStr.match(/[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}/);\n  const fromEmail = emailM ? emailM[0].toLowerCase() : '';\n  const fromDomain = fromEmail.includes('@') ? fromEmail.split('@')[1] : '';\n  const threadId = String(em.threadId || '');\n\n  const matched = byThread.get(threadId) || byDomain.get(fromDomain) || { slug: '', tool_name: '' };\n  const subject = String(em.Subject || em.subject || '');\n  const bodyText = String(em.text || em.textPlain || em.snippet || '').slice(0, 4000);\n\n  out.push({\n    json: {\n      gmail_message_id: msgId,\n      gmail_thread_id: threadId,\n      from_email: fromEmail,\n      from_domain: fromDomain,\n      subject,\n      body_text: bodyText,\n      matched_slug: matched.slug,\n      matched_tool_name: matched.tool_name\n    }\n  });\n}\n\nreturn out;"
+      },
+      "id": "11a1b2c3-0082-4000-8000-000000000082",
+      "name": "Stage 8 - Prepare Reply Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2960,
+        1720
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Classify this inbound reply to an OZIVX affiliate partnership outreach email and extract any affiliate tracking link or signup URL.\n\nEMAIL DATA:\nFrom: {{ $json.from_email }}\nSubject: {{ $json.subject }}\nMatched Tool: {{ $json.matched_tool_name }} (slug: {{ $json.matched_slug }})\nBody:\n{{ $json.body_text }}\n\nChoose EXACTLY ONE classification:\n- APPROVED_WITH_LINK: Partner approved us AND included a live affiliate/referral tracking URL in the email.\n- APPROVED_NEEDS_SIGNUP: Partner approved or invited us to join their portal (PartnerStack/FirstPromoter/Rewardful/Impact/form) and requires signup.\n- INFO_REQUESTED: Partner asked follow-up questions (traffic stats, audience details, etc.) before approving.\n- REJECTED: Partner declined the partnership.\n- AUTO_REPLY: Out-of-office, bounce, ticket confirmation, or automated receipt.\n\nReturn ONLY valid JSON with keys:\n- classification (one of the 5 enum strings above)\n- slug (string: use matched_slug if non-empty, else derive lowercase-hyphen slug from tool/company)\n- tool_name (string)\n- affiliate_url (string: exact https:// tracking URL ONLY if APPROVED_WITH_LINK, else \"\")\n- signup_or_action_url (string: portal/signup URL if mentioned, else \"\")\n- summary (1 concise sentence explaining the reply or required action)",
+        "needsFallback": true,
+        "options": {
+          "systemMessage": "You are the OZIVX Partnership Reply Classifier. Accurately classify inbound affiliate emails and extract exact tracking URLs without hallucinating URLs. Output strict valid JSON only.",
+          "maxIterations": 1
+        }
+      },
+      "id": "11a1b2c3-0083-4000-8000-000000000083",
+      "name": "Stage 8 - Reply Classifier & Link Extractor",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        3220,
+        1720
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-4o-mini",
+        "options": {}
+      },
+      "id": "11a1b2c3-0084-4000-8000-000000000084",
+      "name": "Stage 8 - OpenRouter Model (Primary)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        3140,
+        1940
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "AwEgCtp7Kkf1BezJ",
+          "name": "OZ2X OpenRouter API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash",
+        "options": {}
+      },
+      "id": "11a1b2c3-0085-4000-8000-000000000085",
+      "name": "Stage 8 - Gemini Model (Fallback)",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        3320,
+        1940
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "9LIOJtwM3yqGXANc",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const llmItems = $input.all();\nconst ctxItems = $('Stage 8 - Prepare Reply Context').all();\n\nfunction extractJson(text) {\n  const str = String(text || '').replace(/```json/gi, '').replace(/```/g, '').trim();\n  try { return JSON.parse(str); } catch (_) {}\n  const m = str.match(/\\{[\\s\\S]*\\}/);\n  if (m) { try { return JSON.parse(m[0]); } catch (_) {} }\n  return null;\n}\n\nreturn llmItems.map((item, idx) => {\n  const ctx = ctxItems[idx]?.json || {};\n  const raw = typeof item.json.output === 'string' ? item.json.output : JSON.stringify(item.json);\n  const parsed = extractJson(raw) || {};\n\n  const cls = String(parsed.classification || 'INFO_REQUESTED').toUpperCase();\n  const slug = String(parsed.slug || ctx.matched_slug || ctx.from_domain.split('.')[0] || 'unknown')\n    .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');\n  const toolName = String(parsed.tool_name || ctx.matched_tool_name || slug);\n  const affUrl = /^https?:\\/\\//i.test(String(parsed.affiliate_url || '').trim())\n    ? String(parsed.affiliate_url).trim()\n    : '';\n  const actionUrl = String(parsed.signup_or_action_url || '').trim();\n  const summary = String(parsed.summary || 'Partner replied to OZIVX outreach.');\n\n  const isApprovedWithLink = (cls === 'APPROVED_WITH_LINK' && Boolean(affUrl));\n  let logStatus = 'PARTNER_ACTION_REQUIRED';\n  if (isApprovedWithLink) logStatus = 'PARTNER_APPROVED_LIVE';\n  else if (cls === 'REJECTED') logStatus = 'PARTNER_REJECTED';\n  else if (cls === 'AUTO_REPLY') logStatus = 'PARTNER_AUTO_REPLY';\n\n  const nowIso = new Date().toISOString();\n  return {\n    json: {\n      logged_at: nowIso,\n      record_type: 'reply',\n      tool_name: toolName,\n      slug,\n      classification: cls,\n      is_approved_with_link: isApprovedWithLink,\n      needs_manual_action: logStatus === 'PARTNER_ACTION_REQUIRED',\n      affiliate_url: affUrl,\n      signup_or_action_url: actionUrl,\n      summary,\n      gmail_message_id: ctx.gmail_message_id,\n      gmail_thread_id: ctx.gmail_thread_id,\n      from_email: ctx.from_email,\n      status: logStatus,\n      metrics: `reply:${cls} | link:${affUrl ? 'injected' : 'none'}`,\n      details_json: JSON.stringify({\n        slug,\n        classification: cls,\n        affiliate_url: affUrl,\n        signup_or_action_url: actionUrl,\n        summary,\n        from_email: ctx.from_email,\n        reply_message_id: ctx.gmail_message_id,\n        gmail_thread_id: ctx.gmail_thread_id\n      })\n    }\n  };\n});"
+      },
+      "id": "11a1b2c3-0086-4000-8000-000000000086",
+      "name": "Stage 8 - Parse Reply Classification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3480,
+        1720
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-approved-link",
+              "leftValue": "={{ $json.is_approved_with_link }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0087-4000-8000-000000000087",
+      "name": "Stage 8 - Is Approved With Link?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3740,
+        1720
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://orynexis.app.n8n.cloud/webhook/ozivx-update-link",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slug: $json.slug, tool_name: $json.tool_name, affiliate_url: $json.affiliate_url, status: 'approved' }) }}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "11a1b2c3-0088-4000-8000-000000000088",
+      "name": "Stage 8 - Trigger Auto-Link Injection",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        4000,
+        1600
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-needs-action",
+              "leftValue": "={{ $json.needs_manual_action }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0089-4000-8000-000000000089",
+      "name": "Stage 8 - Needs Manual Action?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4000,
+        1840
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "label",
+        "operation": "create",
+        "name": "OZIVX-Action-Required"
+      },
+      "id": "11a1b2c3-0090-4000-8000-000000000090",
+      "name": "Stage 8 - Ensure Action Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4260,
+        1760
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "label",
+        "operation": "getAll",
+        "returnAll": true
+      },
+      "id": "11a1b2c3-0091-4000-8000-000000000091",
+      "name": "Stage 8 - Get Gmail Labels",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4480,
+        1760
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const labels = $input.all().map(i => i.json).filter(Boolean);\nconst found = labels.find(l => String(l.name || '').toLowerCase() === 'ozivx-action-required');\nconst reply = $('Stage 8 - Parse Reply Classification').first()?.json || {};\nreturn [{\n  json: {\n    ...reply,\n    action_label_id: found ? found.id : ''\n  }\n}];"
+      },
+      "id": "11a1b2c3-0092-4000-8000-000000000092",
+      "name": "Stage 8 - Resolve Action Label ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4700,
+        1760
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "addLabels",
+        "messageId": "={{ $json.gmail_message_id }}",
+        "labelIds": "={{ $json.action_label_id ? [$json.action_label_id] : [] }}"
+      },
+      "id": "11a1b2c3-0093-4000-8000-000000000093",
+      "name": "Stage 8 - Apply OZIVX-Action-Required Label",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        4920,
+        1760
+      ],
+      "continueOnFail": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "lcYR7XDfXoDmVM1w",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "IwVsneMZD5gXUfEK",
+          "cachedResultName": "ozivx_affiliate_log"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "logged_at": "={{ $('Stage 8 - Parse Reply Classification').first().json.logged_at }}",
+            "record_type": "={{ $('Stage 8 - Parse Reply Classification').first().json.record_type }}",
+            "tool_name": "={{ $('Stage 8 - Parse Reply Classification').first().json.tool_name }}",
+            "status": "={{ $('Stage 8 - Parse Reply Classification').first().json.status }}",
+            "metrics": "={{ $('Stage 8 - Parse Reply Classification').first().json.metrics }}",
+            "details_json": "={{ $('Stage 8 - Parse Reply Classification').first().json.details_json }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "logged_at",
+              "displayName": "logged_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "record_type",
+              "displayName": "record_type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tool_name",
+              "displayName": "tool_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "metrics",
+              "displayName": "metrics",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "details_json",
+              "displayName": "details_json",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "11a1b2c3-0094-4000-8000-000000000094",
+      "name": "Stage 8 - Log Reply to Data Table",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        5200,
+        1720
+      ],
+      "continueOnFail": true
     }
   ],
   "connections": {
@@ -1921,18 +2581,7 @@
       "main": [
         [
           {
-            "node": "Stage 2 - Gmail Draft Outreach",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Stage 2 - Gmail Draft Outreach": {
-      "main": [
-        [
-          {
-            "node": "Stage 2 - Merge Outreach Result",
+            "node": "Stage 2 - Pre-Send Email Filter & Validation",
             "type": "main",
             "index": 0
           }
@@ -2547,6 +3196,280 @@
         [
           {
             "node": "Stage 6 - Respond Health Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Pre-Send Email Filter & Validation": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Email Valid To Send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Email Valid To Send?": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Gmail Send Outreach",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 2 - Mark Outreach Skipped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Gmail Send Outreach": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Merge Outreach Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 2 - Mark Outreach Skipped": {
+      "main": [
+        [
+          {
+            "node": "Stage 2 - Merge Outreach Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7 - Daily Follow-Up Check": {
+      "main": [
+        [
+          {
+            "node": "Stage 7 - Fetch Affiliate Log (Follow-Up)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7 - Fetch Affiliate Log (Follow-Up)": {
+      "main": [
+        [
+          {
+            "node": "Stage 7 - Select 5-Day Due Threads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7 - Select 5-Day Due Threads": {
+      "main": [
+        [
+          {
+            "node": "Stage 7 - Gmail Send Follow-Up",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7 - Gmail Send Follow-Up": {
+      "main": [
+        [
+          {
+            "node": "Stage 7 - Build Follow-Up Log Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 7 - Build Follow-Up Log Record": {
+      "main": [
+        [
+          {
+            "node": "Stage 7 - Log Follow-Up to Data Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Gmail Inbound Reply Monitor": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Fetch Affiliate Log (Replies)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Fetch Affiliate Log (Replies)": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Prepare Reply Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Prepare Reply Context": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Reply Classifier & Link Extractor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - OpenRouter Model (Primary)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 8 - Reply Classifier & Link Extractor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Gemini Model (Fallback)": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Stage 8 - Reply Classifier & Link Extractor",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Reply Classifier & Link Extractor": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Parse Reply Classification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Parse Reply Classification": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Is Approved With Link?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Is Approved With Link?": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Trigger Auto-Link Injection",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 8 - Needs Manual Action?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Trigger Auto-Link Injection": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Log Reply to Data Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Needs Manual Action?": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Ensure Action Label",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stage 8 - Log Reply to Data Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Ensure Action Label": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Get Gmail Labels",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Get Gmail Labels": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Resolve Action Label ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Resolve Action Label ID": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Apply OZIVX-Action-Required Label",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 8 - Apply OZIVX-Action-Required Label": {
+      "main": [
+        [
+          {
+            "node": "Stage 8 - Log Reply to Data Table",
             "type": "main",
             "index": 0
           }
