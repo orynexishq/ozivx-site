@@ -1,16 +1,27 @@
 {
-  "updated_at": "2026-11-30T01:26:00Z",
+  "updated_at": "2026-12-01T06:01:15.124Z",
   "queue": [
+    {
+      "slug": "pictory",
+      "tool_name": "Pictory",
+      "review_url": "https://ozivx.com/reviews/pictory/",
+      "status": "ready",
+      "created_at": "2026-12-01T06:01:09.984Z",
+      "x_thread_hook": "Create stunning videos in minutes with Pictory! Discover how this AI tool can elevate your content creation game: https://ozivx.com/reviews/pictory/ #VideoMarketing #ContentCreation",
+      "linkedin_post": "🚀 Looking to enhance your video marketing strategy? Pictory is an AI video creation tool designed for content creators and marketers alike. With its user-friendly interface and robust features, you can turn scripts into engaging videos quickly. Explore our in-depth review for insights on pricing, features, and how it stacks up against the competition: https://ozivx.com/reviews/pictory/",
+      "instagram_caption": "🎥✨ Transform your scripts into stunning videos with Pictory! Perfect for content creators and marketers wanting to elevate their production value. Check out our detailed review on the best video creation tools! 👉 https://ozivx.com/reviews/pictory/ #VideoCreation #Pictory #ContentCreators #AItools #Marketing",
+      "tiktok_script": "[0-3s HOOK] Want to create engaging videos without the hassle of editing? Check this out!\n[3-18s BODY] Meet Pictory, the AI video creation tool that turns your scripts into stunning videos in just minutes! Perfect for marketers and creators alike. You won't believe how easy it is to use!\n[18-30s CTA] Try Pictory now and elevate your content game! Check out the full review at ozivx.com!"
+    },
     {
       "slug": "contentin-for-agents",
       "tool_name": "ContentIn for Agents",
       "review_url": "https://ozivx.com/reviews/contentin-for-agents/",
       "status": "ready",
       "created_at": "2026-11-30T01:11:33Z",
-      "x_thread_hook": "AI UGC & content workflows are moving fast. We broke down ContentIn for Agents \u2014 pricing, pros/cons, and how it compares to top alternatives in 2026.\n\nFull review + comparison table:\nhttps://ozivx.com/reviews/contentin-for-agents/\n\n#AI #SaaS #UGC",
-      "linkedin_post": "If your team is scaling AI-powered content and UGC workflows in 2026, choosing the right automation stack matters.\n\nWe just published an independent breakdown of ContentIn for Agents on OZIVX, covering:\n\u2022 Core features & agent workflow readiness\n\u2022 Transparent pros, cons, and pricing\n\u2022 Head-to-head comparison against leading alternatives\n\nRead the full review here: https://ozivx.com/reviews/contentin-for-agents/",
-      "instagram_caption": "Scaling AI content & UGC workflows in 2026? \ud83d\ude80\n\nWe broke down ContentIn for Agents \u2014 its core automation features, real pricing, pros & cons, and how it stacks up against the top alternatives.\n\nSwipe through the key takeaways or tap the link in bio to read the full side-by-side comparison on ozivx.com!\n\n\ud83d\udd17 ozivx.com/reviews/contentin-for-agents/\n\n#AItools #UGCmarketing #SaaS #ContentAutomation #OZIVX",
-      "tiktok_script": "[0-3s HOOK] Stop manually scripting and formatting content \u2014 AI agents can now run the entire pipeline for you.\n[3-18s BODY] We tested ContentIn for Agents on OZIVX and compared its pricing, workflow depth, and pros/cons against the biggest tools in the space. If you're a creator, marketer, or solo founder scaling daily output, this is one of the highest-leverage upgrades in 2026.\n[18-30s CTA] Want the full breakdown and side-by-side comparison table? Check the link in bio or visit ozivx.com/reviews/contentin-for-agents/."
+      "x_thread_hook": "AI UGC & content workflows are moving fast. We broke down ContentIn for Agents — pricing, pros/cons, and how it compares to top alternatives in 2026.\n\nFull review + comparison table:\nhttps://ozivx.com/reviews/contentin-for-agents/\n\n#AI #SaaS #UGC",
+      "linkedin_post": "If your team is scaling AI-powered content and UGC workflows in 2026, choosing the right automation stack matters.\n\nWe just published an independent breakdown of ContentIn for Agents on OZIVX, covering:\n• Core features & agent workflow readiness\n• Transparent pros, cons, and pricing\n• Head-to-head comparison against leading alternatives\n\nRead the full review here: https://ozivx.com/reviews/contentin-for-agents/",
+      "instagram_caption": "Scaling AI content & UGC workflows in 2026? 🚀\n\nWe broke down ContentIn for Agents — its core automation features, real pricing, pros & cons, and how it stacks up against the top alternatives.\n\nSwipe through the key takeaways or tap the link in bio to read the full side-by-side comparison on ozivx.com!\n\n🔗 ozivx.com/reviews/contentin-for-agents/\n\n#AItools #UGCmarketing #SaaS #ContentAutomation #OZIVX",
+      "tiktok_script": "[0-3s HOOK] Stop manually scripting and formatting content — AI agents can now run the entire pipeline for you.\n[3-18s BODY] We tested ContentIn for Agents on OZIVX and compared its pricing, workflow depth, and pros/cons against the biggest tools in the space. If you're a creator, marketer, or solo founder scaling daily output, this is one of the highest-leverage upgrades in 2026.\n[18-30s CTA] Want the full breakdown and side-by-side comparison table? Check the link in bio or visit ozivx.com/reviews/contentin-for-agents/."
     },
     {
       "slug": "code-climate",
@@ -20,8 +31,8 @@
       "created_at": "2026-11-30T01:05:00Z",
       "x_thread_hook": "Shipping faster with AI code editors means automated code quality matters more than ever. Here's our 2026 breakdown of Code Climate vs SonarCloud & Codecov:\n\nhttps://ozivx.com/reviews/code-climate/\n\n#DevTools #Engineering #SaaS",
       "linkedin_post": "Engineering teams adopting AI coding workflows need reliable guardrails for maintainability and test coverage.\n\nOur updated 2026 review of Code Climate breaks down its pricing, key strengths, limitations, and a side-by-side comparison with SonarCloud and Codecov.\n\nRead the full comparison on OZIVX: https://ozivx.com/reviews/code-climate/",
-      "instagram_caption": "Using AI code editors to ship 3x faster? Don't let code quality slip. \ud83d\udcbb\u26a1\n\nOur updated 2026 review of Code Climate covers automated PR checks, test coverage tracking, pricing tiers, and a head-to-head comparison vs SonarCloud & Codecov.\n\nTap the link in bio for the full comparison matrix on ozivx.com!\n\n\ud83d\udd17 ozivx.com/reviews/code-climate/\n\n#DevTools #SoftwareEngineering #AICoding #SaaSReviews #OZIVX",
-      "tiktok_script": "[0-3s HOOK] AI coding tools help you ship faster \u2014 but they can also double your technical debt if you don't catch bugs early.\n[3-18s BODY] We reviewed Code Climate for 2026 and compared it head-to-head with SonarCloud and Codecov across pricing, maintainability checks, and CI/CD speed. Here's who should pick it and who should skip it.\n[18-30s CTA] Read the full breakdown and comparison table via the link in bio at ozivx.com/reviews/code-climate/."
+      "instagram_caption": "Using AI code editors to ship 3x faster? Don't let code quality slip. 💻⚡\n\nOur updated 2026 review of Code Climate covers automated PR checks, test coverage tracking, pricing tiers, and a head-to-head comparison vs SonarCloud & Codecov.\n\nTap the link in bio for the full comparison matrix on ozivx.com!\n\n🔗 ozivx.com/reviews/code-climate/\n\n#DevTools #SoftwareEngineering #AICoding #SaaSReviews #OZIVX",
+      "tiktok_script": "[0-3s HOOK] AI coding tools help you ship faster — but they can also double your technical debt if you don't catch bugs early.\n[3-18s BODY] We reviewed Code Climate for 2026 and compared it head-to-head with SonarCloud and Codecov across pricing, maintainability checks, and CI/CD speed. Here's who should pick it and who should skip it.\n[18-30s CTA] Read the full breakdown and comparison table via the link in bio at ozivx.com/reviews/code-climate/."
     },
     {
       "slug": "strada",
@@ -31,8 +42,8 @@
       "created_at": "2026-11-30T01:05:00Z",
       "x_thread_hook": "Looking for a cleaner B2B API workflow automation stack? We compared Strada vs Zapier and Make across pricing, integration depth, and scalability:\n\nhttps://ozivx.com/reviews/strada/\n\n#Automation #SaaS #AIWorkflows",
       "linkedin_post": "B2B SaaS teams spend too much engineering time maintaining brittle customer integrations.\n\nWe reviewed Strada on OZIVX and compared it head-to-head with Zapier and Make so you can pick the right workflow engine for your stack.\n\nRead the full review: https://ozivx.com/reviews/strada/",
-      "instagram_caption": "Tired of brittle Zapier chains breaking your B2B integrations? \ud83d\udd17\u2699\ufe0f\n\nWe reviewed Strada and compared it directly against Zapier and Make across pricing, API flexibility, and scalability for modern SaaS teams.\n\nCheck the link in bio for the full review and verdict on ozivx.com!\n\n\ud83d\udd17 ozivx.com/reviews/strada/\n\n#WorkflowAutomation #B2BSaaS #AIWorkflows #NoCode #OZIVX",
-      "tiktok_script": "[0-3s HOOK] If your B2B integrations keep breaking in Zapier, you need to see how Strada handles API workflows.\n[3-18s BODY] We ran a full 2026 comparison of Strada vs Zapier and Make on OZIVX \u2014 covering real pricing, strengths, limitations, and which teams get the biggest ROI.\n[18-30s CTA] Hit the link in bio or go to ozivx.com/reviews/strada/ for the full comparison table."
+      "instagram_caption": "Tired of brittle Zapier chains breaking your B2B integrations? 🔗⚙️\n\nWe reviewed Strada and compared it directly against Zapier and Make across pricing, API flexibility, and scalability for modern SaaS teams.\n\nCheck the link in bio for the full review and verdict on ozivx.com!\n\n🔗 ozivx.com/reviews/strada/\n\n#WorkflowAutomation #B2BSaaS #AIWorkflows #NoCode #OZIVX",
+      "tiktok_script": "[0-3s HOOK] If your B2B integrations keep breaking in Zapier, you need to see how Strada handles API workflows.\n[3-18s BODY] We ran a full 2026 comparison of Strada vs Zapier and Make on OZIVX — covering real pricing, strengths, limitations, and which teams get the biggest ROI.\n[18-30s CTA] Hit the link in bio or go to ozivx.com/reviews/strada/ for the full comparison table."
     }
   ]
 }
