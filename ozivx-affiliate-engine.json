@@ -342,7 +342,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Configure your ozivx.com GitHub repository details once to enable automatic review publishing & dynamic sitemap.xml commits\nconst GITHUB_OWNER = 'orynexishq';\nconst GITHUB_REPO = 'ozivx-site';\nconst GITHUB_BRANCH = 'main';\nconst GITHUB_TOKEN = 'YOUR_GITHUB_PAT_TOKEN';\n\nconst ready = Boolean(\n  GITHUB_OWNER && !GITHUB_OWNER.startsWith('YOUR_') &&\n  GITHUB_REPO &&\n  GITHUB_TOKEN && !GITHUB_TOKEN.startsWith('YOUR_')\n);\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    github_owner: GITHUB_OWNER,\n    github_repo: GITHUB_REPO,\n    github_branch: GITHUB_BRANCH,\n    github_token: GITHUB_TOKEN,\n    github_ready: ready\n  }\n}));"
+        "jsCode": "// Configure ozivx.com (Cloudflare Pages: https://ozivx.com | https://ozivx-site.pages.dev) GitHub auto-publishing\nconst GITHUB_OWNER = 'orynexishq';\nconst GITHUB_REPO = 'ozivx-site';\nconst GITHUB_BRANCH = 'main';\nconst GITHUB_TOKEN = 'YOUR_GITHUB_PAT_TOKEN';\n\nconst ready = Boolean(\n  GITHUB_OWNER && !GITHUB_OWNER.startsWith('YOUR_') &&\n  GITHUB_REPO &&\n  GITHUB_TOKEN && !GITHUB_TOKEN.startsWith('YOUR_')\n);\n\nreturn $input.all().map(item => ({\n  json: {\n    ...item.json,\n    github_owner: GITHUB_OWNER,\n    github_repo: GITHUB_REPO,\n    github_branch: GITHUB_BRANCH,\n    github_token: GITHUB_TOKEN,\n    github_ready: ready\n  }\n}));"
       },
       "id": "11a1b2c3-0030-4000-8000-000000000030",
       "name": "Stage 3 - GitHub Publishing Config",
@@ -445,7 +445,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): [skip ci] publish review for ' + $('Stage 3 - Is GitHub Configured?').item.json.tool_name, content: $('Stage 3 - Is GitHub Configured?').item.json.html_base64, branch: $('Stage 3 - Is GitHub Configured?').item.json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): publish review for ' + $('Stage 3 - Is GitHub Configured?').item.json.tool_name, content: $('Stage 3 - Is GitHub Configured?').item.json.html_base64, branch: $('Stage 3 - Is GitHub Configured?').item.json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
         "options": {
           "timeout": 20000
         }
@@ -567,7 +567,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): [skip ci] update dynamic sitemap.xml (' + $('Stage 3 - Build Dynamic sitemap.xml').first().json.total_urls + ' URLs)', content: $('Stage 3 - Build Dynamic sitemap.xml').first().json.sitemap_base64, branch: $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): update dynamic sitemap.xml (' + $('Stage 3 - Build Dynamic sitemap.xml').first().json.total_urls + ' URLs)', content: $('Stage 3 - Build Dynamic sitemap.xml').first().json.sitemap_base64, branch: $('Stage 3 - Build Dynamic sitemap.xml').first().json.github_branch, ...($json.sha ? { sha: $json.sha } : {}) }) }}",
         "options": {
           "timeout": 20000
         }
@@ -908,7 +908,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): [skip ci] sync reviews-manifest.json (' + $json.total_reviews + ' reviews)', content: $json.manifest_base64, branch: $json.github_branch, ...($json.existing_sha ? { sha: $json.existing_sha } : {}) }) }}",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(seo): sync reviews-manifest.json (' + $json.total_reviews + ' reviews)', content: $json.manifest_base64, branch: $json.github_branch, ...($json.existing_sha ? { sha: $json.existing_sha } : {}) }) }}",
         "options": {
           "timeout": 20000
         }
