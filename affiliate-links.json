@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-11-30T00:00:00Z",
+  "updated_at": "2026-12-01T16:10:00Z",
   "links": {
     "code-climate": {
       "tool_name": "Code Climate",
@@ -57,6 +57,22 @@
       "fallback_url": "https://www.netlify.com",
       "status": "pending_approval",
       "updated_at": "2026-11-30T00:00:00Z"
+    },
+    "pictory": {
+      "tool_name": "Pictory",
+      "placeholder": "{{AFFILIATE_LINK_PICTORY}}",
+      "affiliate_url": "",
+      "fallback_url": "https://pictory.ai",
+      "status": "pending_approval",
+      "updated_at": "2026-12-01T16:10:00Z"
+    },
+    "contentin-for-agents": {
+      "tool_name": "ContentIn for Agents",
+      "placeholder": "{{AFFILIATE_LINK_CONTENTIN_FOR_AGENTS}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.contentin.com",
+      "status": "pending_approval",
+      "updated_at": "2026-12-01T16:10:00Z"
     }
   },
   "note": "Maps OZIVX tool slugs to approved affiliate URLs. When affiliate_url is empty, frontend and updater fall back to fallback_url."
