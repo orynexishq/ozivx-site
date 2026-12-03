@@ -2486,6 +2486,145 @@
         1720
       ],
       "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=https://api.github.com/repos/{{ $('Stage 3 - GitHub Publishing Config').first().json.github_owner }}/{{ $('Stage 3 - GitHub Publishing Config').first().json.github_repo }}/contents/tiktok-queue.json?ref={{ $('Stage 3 - GitHub Publishing Config').first().json.github_branch }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $('Stage 3 - GitHub Publishing Config').first().json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-TikTok-Publisher"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "11a1b2c3-0044-4000-8000-000000000044",
+      "name": "Stage 3 - Fetch Existing tiktok-queue.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6080,
+        -140
+      ],
+      "executeOnce": true,
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Build ready-to-post @ozivx01 TikTok short-form video packages and merge into tiktok-queue.json\nconst cfg = $('Stage 3 - GitHub Publishing Config').first()?.json || {};\nconst existingResp = $input.first()?.json || {};\nconst existingSha = existingResp.sha || '';\nlet existingPackages = [];\n\nif (existingResp.content) {\n  try {\n    const decoded = Buffer.from(String(existingResp.content).replace(/\\n/g, ''), 'base64').toString('utf8');\n    const parsed = JSON.parse(decoded);\n    if (Array.isArray(parsed.packages)) existingPackages = parsed.packages;\n  } catch (_) {}\n}\n\nfunction splitScript(script, toolName, reviewUrl) {\n  const s = String(script || '').trim();\n  const hookM = s.match(/\\[0-3s\\s*HOOK\\]\\s*([\\s\\S]*?)(?=\\[3-18s|$)/i);\n  const bodyM = s.match(/\\[3-18s\\s*BODY\\]\\s*([\\s\\S]*?)(?=\\[18-30s|$)/i);\n  const ctaM = s.match(/\\[18-30s\\s*CTA\\]\\s*([\\s\\S]*)/i);\n  return {\n    hook: (hookM ? hookM[1] : `Stop wasting time \u2014 meet ${toolName} in 2026!`).trim(),\n    body: (bodyM ? bodyM[1] : `We tested ${toolName} on OZIVX across pricing, features, and top alternatives.`).trim(),\n    cta: (ctaM ? ctaM[1] : `Read the full breakdown at ${reviewUrl} \u2014 link in bio!`).trim()\n  };\n}\n\nconst bySlug = new Map();\nfor (const pkg of existingPackages) {\n  if (pkg && pkg.slug) bySlug.set(String(pkg.slug).toLowerCase(), pkg);\n}\n\nfor (const rec of $('Stage 3 - Build Content & Tracker Record').all()) {\n  const s = rec.json.social_entry;\n  if (!s || !s.slug) continue;\n  const slug = String(s.slug).toLowerCase();\n  const tool = String(s.tool_name || slug);\n  const url = String(s.review_url || `https://ozivx.com/reviews/${slug}/`);\n  const parts = splitScript(s.tiktok_script, tool, url);\n  const tagTool = '#' + tool.replace(/[^a-zA-Z0-9]+/g, '');\n  const hashtags = ['#AItools', '#SaaS', '#TechReview', '#Productivity', '#OZIVX', tagTool];\n  const caption = `${parts.hook}\\n\\nFull 2026 review & comparison: ${url}\\nFollow @ozivx01 for daily AI & SaaS breakdowns.\\n\\n${hashtags.join(' ')}`;\n\n  bySlug.set(slug, {\n    profile: '@ozivx01',\n    slug,\n    tool_name: tool,\n    review_url: url,\n    hook: parts.hook,\n    body: parts.body,\n    cta: parts.cta,\n    full_script: s.tiktok_script || `[0-3s HOOK] ${parts.hook}\\n[3-18s BODY] ${parts.body}\\n[18-30s CTA] ${parts.cta}`,\n    caption,\n    hashtags,\n    on_screen_text: [\n      `0-3s: ${tool} Review (2026)`,\n      `3-18s: Features, Pricing & Competitors`,\n      `18-30s: Full Breakdown -> ozivx.com/reviews/${slug}/`\n    ],\n    status: 'ready_to_post',\n    created_at: s.created_at || new Date().toISOString()\n  });\n}\n\nconst merged = Array.from(bySlug.values()).sort((a, b) =>\n  String(b.created_at || '').localeCompare(String(a.created_at || ''))\n);\n\nconst outObj = {\n  profile: '@ozivx01',\n  feed_url: 'https://ozivx.com/tiktok-queue.json',\n  updated_at: new Date().toISOString(),\n  total_packages: merged.length,\n  packages: merged\n};\n\nreturn [{\n  json: {\n    github_owner: cfg.github_owner,\n    github_repo: cfg.github_repo,\n    github_branch: cfg.github_branch,\n    github_token: cfg.github_token,\n    existing_sha: existingSha,\n    total_packages: merged.length,\n    tiktok_base64: Buffer.from(JSON.stringify(outObj, null, 2) + '\\n', 'utf8').toString('base64')\n  }\n}];"
+      },
+      "id": "11a1b2c3-0045-4000-8000-000000000045",
+      "name": "Stage 3 - Build @ozivx01 TikTok Package",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6340,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "=https://api.github.com/repos/{{ $json.github_owner }}/{{ $json.github_repo }}/contents/tiktok-queue.json",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $json.github_token }}"
+            },
+            {
+              "name": "Accept",
+              "value": "application/vnd.github+json"
+            },
+            {
+              "name": "User-Agent",
+              "value": "OZIVX-TikTok-Publisher"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ message: 'chore(tiktok): sync @ozivx01 tiktok-queue.json (' + $json.total_packages + ' packages)', content: $json.tiktok_base64, branch: $json.github_branch, ...($json.existing_sha ? { sha: $json.existing_sha } : {}) }) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "11a1b2c3-0046-4000-8000-000000000046",
+      "name": "Stage 3 - Commit tiktok-queue.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        6600,
+        -140
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "ozivx-tiktok-feed",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "11a1b2c3-0095-4000-8000-000000000095",
+      "name": "Stage 9 - TikTok @ozivx01 Feed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        2440,
+        2120
+      ],
+      "webhookId": "22b2c3d4-0095-4000-8000-000000000095"
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://ozivx.com/tiktok-queue.json",
+        "options": {
+          "timeout": 12000
+        }
+      },
+      "id": "11a1b2c3-0096-4000-8000-000000000096",
+      "name": "Stage 9 - Fetch Live tiktok-queue.json",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2700,
+        2120
+      ],
+      "continueOnFail": true
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: true, profile: '@ozivx01', feed_url: 'https://ozivx.com/tiktok-queue.json', total_packages: ($json.packages || []).length, latest: ($json.packages || [])[0] || null, packages: $json.packages || [] }) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "11a1b2c3-0097-4000-8000-000000000097",
+      "name": "Stage 9 - Respond TikTok Feed",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        2960,
+        2120
+      ]
     }
   ],
   "connections": {
@@ -3470,6 +3609,61 @@
         [
           {
             "node": "Stage 8 - Log Reply to Data Table",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Commit social-queue.json": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Fetch Existing tiktok-queue.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Fetch Existing tiktok-queue.json": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Build @ozivx01 TikTok Package",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 3 - Build @ozivx01 TikTok Package": {
+      "main": [
+        [
+          {
+            "node": "Stage 3 - Commit tiktok-queue.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 9 - TikTok @ozivx01 Feed Webhook": {
+      "main": [
+        [
+          {
+            "node": "Stage 9 - Fetch Live tiktok-queue.json",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stage 9 - Fetch Live tiktok-queue.json": {
+      "main": [
+        [
+          {
+            "node": "Stage 9 - Respond TikTok Feed",
             "type": "main",
             "index": 0
           }
