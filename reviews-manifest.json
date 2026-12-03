@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-01T06:01:13.642Z",
+  "updated_at": "2026-12-03T06:01:23.032Z",
   "reviews": [
+    {
+      "slug": "landbase",
+      "tool_name": "Landbase",
+      "category": "AI Dev Tools",
+      "cat_key": "coding",
+      "seo_title": "Landbase Review | Optimize Your Development Workflow",
+      "summary": "Landbase is an AI tool designed to optimize development workflows through actionable insights. Explore its features, pricing, and a comparison with competitors like Code Climate and GitPrime.",
+      "best_for": "businesses looking to enhance their development workflow",
+      "score": 85,
+      "review_url": "/reviews/landbase/",
+      "website": "https://www.landbase.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_LANDBASE}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 162,
+      "published_at": "2026-12-03T06:01:18.950Z"
+    },
     {
       "slug": "pictory",
       "tool_name": "Pictory",
