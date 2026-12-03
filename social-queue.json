@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-01T06:01:15.124Z",
+  "updated_at": "2026-12-03T06:01:24.635Z",
   "queue": [
+    {
+      "slug": "landbase",
+      "tool_name": "Landbase",
+      "review_url": "https://ozivx.com/reviews/landbase/",
+      "status": "ready",
+      "created_at": "2026-12-03T06:01:18.950Z",
+      "x_thread_hook": "Unlock the power of AI in your development process with Landbase. Boost productivity and performance now! 👉 https://ozivx.com/reviews/landbase/ #AIDevTools #Productivity",
+      "linkedin_post": "🚀 Discover how Landbase can transform your software development workflow! With AI-driven analytics and insights, it helps teams identify inefficiencies and optimize processes effectively. \n\nCheck out our detailed review and see how it stacks up against competitors like Code Climate and GitPrime. \n\nExplore more here: https://ozivx.com/reviews/landbase/",
+      "instagram_caption": "📈 Ready to elevate your development game? Meet Landbase, the AI tool designed to streamline your workflow and enhance productivity! 🌟 Dive into our detailed review to learn more about its features and pricing. 🔍\n👉 Check out the full review: https://ozivx.com/reviews/landbase/ \n#DevTools #ProductivityTools #AI #SoftwareDevelopment #Landbase",
+      "tiktok_script": "[0-3s HOOK] Want to supercharge your dev workflow? Meet Landbase! 🚀\n\n[3-18s BODY] This game-changing AI tool analyzes your coding patterns to identify inefficiencies and boost team productivity. With real-time insights and customizable dashboards, it's a must-have for any serious developer!\n\n[18-30s CTA] Curious? Explore our full review at ozivx.com and see how Landbase stacks up against its competitors! 🎯"
+    },
     {
       "slug": "pictory",
       "tool_name": "Pictory",
