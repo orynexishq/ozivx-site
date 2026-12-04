@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-03T06:01:23.032Z",
+  "updated_at": "2026-12-04T06:01:19.534Z",
   "reviews": [
+    {
+      "slug": "glypmagic",
+      "tool_name": "GlypMagic",
+      "category": "AI Video Creation",
+      "cat_key": "content",
+      "seo_title": "GlypMagic Review: Transform Your Video Creation",
+      "summary": "Explore GlypMagic, the cutting-edge AI video creation tool designed for video marketers and content creators, and see how it stacks up against Synthesia and Pictory.",
+      "best_for": "Video marketers and content creators",
+      "score": 85,
+      "review_url": "/reviews/glypmagic/",
+      "website": "https://www.glypmagic.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_GLYPMAGIC}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-04T06:01:16.005Z"
+    },
     {
       "slug": "landbase",
       "tool_name": "Landbase",
