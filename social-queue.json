@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-03T06:01:24.635Z",
+  "updated_at": "2026-12-04T06:01:21.052Z",
   "queue": [
+    {
+      "slug": "glypmagic",
+      "tool_name": "GlypMagic",
+      "review_url": "https://ozivx.com/reviews/glypmagic/",
+      "status": "ready",
+      "created_at": "2026-12-04T06:01:16.005Z",
+      "x_thread_hook": "Unleash your creativity with GlypMagic! Dive into our comparison with Synthesia & Pictory and see why it's a game-changer for video creators! https://ozivx.com/reviews/glypmagic/ #VideoCreation #AItools #GlypMagic",
+      "linkedin_post": "If you're in video marketing or content creation, you'll want to check out GlypMagic! This AI-driven tool simplifies video production with advanced features that save time and enhance creativity. Explore how it compares to leading competitors like Synthesia and Pictory in our in-depth review: https://ozivx.com/reviews/glypmagic/. \n\nTransform your workflow today!",
+      "instagram_caption": "🚀 Ready to elevate your video content? Discover GlypMagic, the AI video creation tool perfect for marketers and creators! We compare it to competitors like Synthesia and Pictory to help you find the best fit. 🌟\n\n👉 Dive into our full review here: ozivx.com/reviews/glypmagic/\n\n#GlypMagic #VideoMarketing #AIVideoCreation #ContentCreation #SaaS",
+      "tiktok_script": "[0-3s HOOK] Want to create stunning videos effortlessly? 🎥💡\n[3-18s BODY] Meet GlypMagic, the AI-driven video creation tool that streamlines your content production! With customizable templates and voiceover integration, you can produce professional videos in no time. Plus, we compare it to competitors like Synthesia and Pictory for you!\n[18-30s CTA] Discover more and start creating today at ozivx.com!"
+    },
     {
       "slug": "landbase",
       "tool_name": "Landbase",
