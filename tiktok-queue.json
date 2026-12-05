@@ -1,9 +1,35 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-04T06:01:22.522Z",
-  "total_packages": 6,
+  "updated_at": "2026-12-05T14:34:06.352Z",
+  "total_packages": 7,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "bytechef",
+      "tool_name": "ByteChef",
+      "review_url": "https://ozivx.com/reviews/bytechef/",
+      "hook": "Looking for the best AI Workflow Automation tool in 2026? Let's break down ByteChef.",
+      "body": "We tested ByteChef against Zapier and n8n on OZIVX — covering real pricing, standout features, and who should actually use it (Businesses seeking self-hosted AI automation tools.).",
+      "cta": "Get the full comparison table at https://ozivx.com/reviews/bytechef/ — link in bio.",
+      "full_script": "[0-3s HOOK] Looking for the best AI Workflow Automation tool in 2026? Let's break down ByteChef.\n[3-18s BODY] We tested ByteChef against Zapier and n8n on OZIVX — covering real pricing, standout features, and who should actually use it (Businesses seeking self-hosted AI automation tools.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/bytechef/ — link in bio.",
+      "caption": "Looking for the best AI Workflow Automation tool in 2026? Let's break down ByteChef.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/bytechef/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #ByteChef",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#ByteChef"
+      ],
+      "on_screen_text": [
+        "0-3s: ByteChef Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/bytechef/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-05T14:34:00.101Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "glypmagic",
