@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-04T06:01:19.534Z",
+  "updated_at": "2026-12-05T14:34:03.498Z",
   "reviews": [
+    {
+      "slug": "bytechef",
+      "tool_name": "ByteChef",
+      "category": "AI Workflow Automation",
+      "cat_key": "automation",
+      "seo_title": "ByteChef Review & Comparison (2026) | OZIVX",
+      "summary": "Independent review, pricing breakdown, and comparison of ByteChef on OZIVX.",
+      "best_for": "Businesses seeking self-hosted AI automation tools.",
+      "score": 75,
+      "review_url": "/reviews/bytechef/",
+      "website": "https://www.bytechef.io",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_BYTECHEF}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 176.4,
+      "published_at": "2026-12-05T14:34:00.101Z"
+    },
     {
       "slug": "glypmagic",
       "tool_name": "GlypMagic",
