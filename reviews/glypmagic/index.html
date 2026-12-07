@@ -40,6 +40,13 @@
     tr:last-child td{border-bottom:none}
     .bottom-cta{margin-top:28px;padding:22px;border-radius:14px;background:#0f172a;border:1px solid rgba(56,189,248,0.3);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
     .disc{margin-top:24px;padding:14px;border-radius:10px;background:#0f172a;border:1px solid var(--border);color:var(--muted);font-size:13px}
+    .related-reviews{margin-top:24px;padding:20px 22px;border-radius:14px;background:var(--card);border:1px solid var(--border)}
+    .related-reviews h2{margin:0 0 12px;font-size:1.05rem;color:#fff}
+    .related-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .related-card{display:block;padding:12px 14px;border-radius:10px;background:#0f172a;border:1px solid var(--border);text-decoration:none;transition:border-color .18s ease}
+    .related-card:hover{border-color:var(--accent)}
+    .related-card strong{display:block;color:var(--text);font-size:14px;margin-bottom:3px}
+    .related-card span{display:block;color:var(--muted);font-size:12px;line-height:1.4}
     .sticky-cta-bar{display:none}
     @media (max-width:768px){
       body.sticky-cta-active{padding-bottom:84px}
@@ -73,7 +80,7 @@
         <div class="meta-box"><span>Est. Monthly Plan</span><strong>~$69/mo</strong></div>
         <div class="meta-box"><span>Top Alternatives</span><strong>Synthesia, Pictory</strong></div>
       </div>
-      <a class="cta-btn" href="{{AFFILIATE_LINK_GLYPMAGIC}}" target="_blank" rel="noopener noreferrer sponsored">Visit GlypMagic Official Site ↗</a>
+      <a class="cta-btn" href="https://www.glypmagic.com" data-affiliate-placeholder="{{AFFILIATE_LINK_GLYPMAGIC}}" target="_blank" rel="noopener noreferrer sponsored">Visit GlypMagic Official Site ↗</a>
     </section>
 
     <main class="card">
@@ -124,9 +131,18 @@
           <strong style="font-size:1.05rem">Ready to try GlypMagic?</strong>
           <div style="color:#94a3b8;font-size:14px">Explore current plans and features directly on the official website.</div>
         </div>
-        <a class="cta-btn" href="{{AFFILIATE_LINK_GLYPMAGIC}}" target="_blank" rel="noopener noreferrer sponsored">Get Started with GlypMagic ↗</a>
+        <a class="cta-btn" href="https://www.glypmagic.com" data-affiliate-placeholder="{{AFFILIATE_LINK_GLYPMAGIC}}" target="_blank" rel="noopener noreferrer sponsored">Get Started with GlypMagic ↗</a>
       </div>
     </main>
+
+    <section class="related-reviews" aria-label="Related Reviews">
+      <h2>Related Reviews</h2>
+      <div class="related-grid">
+        <a class="related-card" href="/reviews/pictory/"><strong>Pictory Review</strong><span>AI Video Creation &middot; 8.5/10</span></a>
+        <a class="related-card" href="/reviews/contentin-for-agents/"><strong>ContentIn for Agents Review</strong><span>AI Video Creation &middot; 9.0/10</span></a>
+        <a class="related-card" href="/reviews/strada/"><strong>Strada Review</strong><span>AI Workflow Automation &middot; 8.6/10</span></a>
+      </div>
+    </section>
 
     <footer class="disc"><strong>Affiliate Disclosure:</strong> Some links on this page are affiliate links. If you purchase through them, OZIVX may earn a commission at no extra cost to you.</footer>
   </div>
@@ -173,7 +189,7 @@
         var resolved=(entry&&(entry.affiliate_url||entry.fallback_url))||fallbackUrl;
         if(resolved){
           link.href=resolved;
-          document.querySelectorAll("a[href*='{{AFFILIATE_LINK_']").forEach(function(a){a.href=resolved;});
+          document.querySelectorAll("a[href*='{{AFFILIATE_LINK_'], a[data-affiliate-placeholder]").forEach(function(a){a.href=resolved;});
         }
       }).catch(function(){});
       syncVisibility();
