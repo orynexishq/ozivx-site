@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-05T14:34:03.498Z",
+  "updated_at": "2026-12-07T06:01:40.307Z",
   "reviews": [
+    {
+      "slug": "mira",
+      "tool_name": "Mira",
+      "category": "AI Development Tools",
+      "cat_key": "coding",
+      "seo_title": "Mira Review: The Ultimate AI Development Tool",
+      "summary": "Mira is a powerful AI development tool that enhances simulation capabilities for developers, allowing them to focus on innovation. Learn more in our comprehensive review.",
+      "best_for": "AI developers seeking efficient simulation tools.",
+      "score": 80,
+      "review_url": "/reviews/mira/",
+      "website": "https://www.mirasim.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_MIRA}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 180,
+      "published_at": "2026-12-07T06:01:36.293Z"
+    },
+    {
+      "slug": "spyfolio",
+      "tool_name": "Spyfolio",
+      "category": "AI Coding Tools",
+      "cat_key": "coding",
+      "seo_title": "Spyfolio Review: Optimize Your Developer Portfolio",
+      "summary": "Spyfolio is an essential AI tool for developers looking for comprehensive portfolio tracking and analytics, outperforming competitors like DataDog and New Relic.",
+      "best_for": "Developers looking for comprehensive portfolio tracking and analytics.",
+      "score": 90,
+      "review_url": "/reviews/spyfolio/",
+      "website": "https://www.spyfolio.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_SPYFOLIO}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 198,
+      "published_at": "2026-12-07T06:01:36.292Z"
+    },
     {
       "slug": "bytechef",
       "tool_name": "ByteChef",
