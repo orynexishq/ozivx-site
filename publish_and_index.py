@@ -3,6 +3,7 @@
 
 Usage:
     python publish_and_index.py <slug>
+    python publish_and_index.py --indexnow-only <slug>
     python publish_and_index.py bytechef --dry-run
 """
 
@@ -504,6 +505,11 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
     parser.add_argument("slug", help="Review slug under reviews/<slug>/index.html (e.g. bytechef)")
     parser.add_argument(
+        "--indexnow-only",
+        action="store_true",
+        help="Skip Dev.to publishing and submit the review URL and sitemap.xml directly to IndexNow.",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="Parse and print the Dev.to and IndexNow payloads without making network requests.",
@@ -513,8 +519,29 @@ def main(argv: Optional[List[str]] = None) -> int:
     slug = args.slug.strip().strip("/")
     repo_root = Path(__file__).resolve().parent
 
-    article = extract_review_data(repo_root, slug)
+    html_path = repo_root / "reviews" / slug / "index.html"
+    if not html_path.is_file():
+        raise FileNotFoundError(f"Review HTML not found: {html_path}")
+
     indexnow_key, indexnow_key_location = find_indexnow_key(repo_root)
+
+    if args.indexnow_only:
+        if args.dry_run:
+            print("=== DRY RUN (IndexNow only, no network requests sent) ===")
+            print(f"IndexNow Key:  {indexnow_key} ({indexnow_key_location})")
+            print(
+                "IndexNow URLs: "
+                f"{SITE_ORIGIN}/reviews/{slug}/, {SITE_ORIGIN}/sitemap.xml"
+            )
+            return 0
+
+        print(f"[1/1] Submitting {SITE_ORIGIN}/reviews/{slug}/ and sitemap.xml to IndexNow...")
+        status, msg = submit_to_indexnow(slug, indexnow_key, indexnow_key_location)
+        detail = f" ({msg})" if msg else ""
+        print(f"      IndexNow response: HTTP {status}{detail}")
+        return 0
+
+    article = extract_review_data(repo_root, slug)
 
     if args.dry_run:
         print("=== DRY RUN (no network requests sent) ===")
