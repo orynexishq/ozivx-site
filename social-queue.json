@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-05T14:34:04.858Z",
+  "updated_at": "2026-12-07T06:01:41.753Z",
   "queue": [
+    {
+      "slug": "mira",
+      "tool_name": "Mira",
+      "review_url": "https://ozivx.com/reviews/mira/",
+      "status": "ready",
+      "created_at": "2026-12-07T06:01:36.293Z",
+      "x_thread_hook": "Unlock the potential of AI development with @Mira! Discover efficient simulation tools that help you innovate faster. Learn more: https://ozivx.com/reviews/mira/ #AI #DevelopmentTools #TechInnovation",
+      "linkedin_post": "Are you an AI developer searching for an efficient simulation tool? Look no further! Mira offers advanced capabilities that streamline your development process, allowing you to focus on innovation. In our latest review, we compare Mira with other leading tools like Unity and TensorFlow. Explore the key features, pros and cons, and pricing breakdown. Check it out here: https://ozivx.com/reviews/mira/",
+      "instagram_caption": "🚀 Elevate your AI development game with Mira! This tool streamlines your simulation processes and enhances your coding efficiency. Curious how it stacks against Unity and TensorFlow? 🤔 Tap to read our full review! 🔍✨ #AIDevelopment #SimulationTools #TechReview #Mira #Ozivx #AIInnovators {{AFFILIATE_LINK_MIRA}}",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Development Tools tool in 2026? Let's break down Mira.\n[3-18s BODY] We tested Mira against Unity and TensorFlow on OZIVX — covering real pricing, standout features, and who should actually use it (AI developers seeking efficient simulation tools.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/mira/ — link in bio."
+    },
+    {
+      "slug": "spyfolio",
+      "tool_name": "Spyfolio",
+      "review_url": "https://ozivx.com/reviews/spyfolio/",
+      "status": "ready",
+      "created_at": "2026-12-07T06:01:36.292Z",
+      "x_thread_hook": "Unlock AI-driven insights for your coding portfolio with Spyfolio. Compare now and boost your productivity! https://ozivx.com/reviews/spyfolio/ #Spyfolio #CodingTools #DeveloperAnalytics",
+      "linkedin_post": "Unlock your potential as a developer with proper portfolio management! 💻 Spyfolio is here to transform your coding experience with AI-driven insights. Compare it with competitors like DataDog and New Relic to see the perfect fit for your needs. Explore our full review to learn more! https://ozivx.com/reviews/spyfolio/",
+      "instagram_caption": "Hey developers! 📈 Looking to elevate your coding portfolio? Check out our review of Spyfolio, the AI tool that analyzes your workflow and boosts your productivity! Compare it against DataDog and New Relic and find the best fit for you! Click the link in bio! #Spyfolio #AICoding #DevTools #DeveloperLife #PortfolioManagement",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Coding Tools tool in 2026? Let's break down Spyfolio.\n[3-18s BODY] We tested Spyfolio against DataDog and New Relic on OZIVX — covering real pricing, standout features, and who should actually use it (Developers looking for comprehensive portfolio tracking and analytics.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/spyfolio/ — link in bio."
+    },
     {
       "slug": "bytechef",
       "tool_name": "ByteChef",
