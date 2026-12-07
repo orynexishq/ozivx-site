@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-05T14:34:06.352Z",
-  "total_packages": 7,
+  "updated_at": "2026-12-07T06:01:43.334Z",
+  "total_packages": 9,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "mira",
+      "tool_name": "Mira",
+      "review_url": "https://ozivx.com/reviews/mira/",
+      "hook": "Looking for the best AI Development Tools tool in 2026? Let's break down Mira.",
+      "body": "We tested Mira against Unity and TensorFlow on OZIVX — covering real pricing, standout features, and who should actually use it (AI developers seeking efficient simulation tools.).",
+      "cta": "Get the full comparison table at https://ozivx.com/reviews/mira/ — link in bio.",
+      "full_script": "[0-3s HOOK] Looking for the best AI Development Tools tool in 2026? Let's break down Mira.\n[3-18s BODY] We tested Mira against Unity and TensorFlow on OZIVX — covering real pricing, standout features, and who should actually use it (AI developers seeking efficient simulation tools.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/mira/ — link in bio.",
+      "caption": "Looking for the best AI Development Tools tool in 2026? Let's break down Mira.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/mira/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Mira",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Mira"
+      ],
+      "on_screen_text": [
+        "0-3s: Mira Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/mira/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-07T06:01:36.293Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "spyfolio",
+      "tool_name": "Spyfolio",
+      "review_url": "https://ozivx.com/reviews/spyfolio/",
+      "hook": "Looking for the best AI Coding Tools tool in 2026? Let's break down Spyfolio.",
+      "body": "We tested Spyfolio against DataDog and New Relic on OZIVX — covering real pricing, standout features, and who should actually use it (Developers looking for comprehensive portfolio tracking and analytics.).",
+      "cta": "Get the full comparison table at https://ozivx.com/reviews/spyfolio/ — link in bio.",
+      "full_script": "[0-3s HOOK] Looking for the best AI Coding Tools tool in 2026? Let's break down Spyfolio.\n[3-18s BODY] We tested Spyfolio against DataDog and New Relic on OZIVX — covering real pricing, standout features, and who should actually use it (Developers looking for comprehensive portfolio tracking and analytics.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/spyfolio/ — link in bio.",
+      "caption": "Looking for the best AI Coding Tools tool in 2026? Let's break down Spyfolio.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/spyfolio/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Spyfolio",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Spyfolio"
+      ],
+      "on_screen_text": [
+        "0-3s: Spyfolio Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/spyfolio/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-07T06:01:36.292Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "bytechef",
