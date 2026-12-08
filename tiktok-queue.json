@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-07T06:01:43.334Z",
-  "total_packages": 9,
+  "updated_at": "2026-12-08T06:01:41.064Z",
+  "total_packages": 11,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "helprange",
+      "tool_name": "HelpRange",
+      "review_url": "https://ozivx.com/reviews/helprange/",
+      "hook": "Are you tired of mediocre customer service? 🥱",
+      "body": "Check out HelpRange! It's an AI-powered tool designed to enhance your customer service operations with video and user-generated content creation. Increase your customer satisfaction and retention rates easily! 💡",
+      "cta": "Want to learn more about how HelpRange stacks up against competitors like Zendesk and Freshdesk? Head to ozivx.com for our complete review!",
+      "full_script": "[0-3s HOOK] Are you tired of mediocre customer service? 🥱\n[3-18s BODY] Check out HelpRange! It's an AI-powered tool designed to enhance your customer service operations with video and user-generated content creation. Increase your customer satisfaction and retention rates easily! 💡\n[18-30s CTA] Want to learn more about how HelpRange stacks up against competitors like Zendesk and Freshdesk? Head to ozivx.com for our complete review!",
+      "caption": "Are you tired of mediocre customer service? 🥱\n\nFull 2026 review & comparison: https://ozivx.com/reviews/helprange/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #HelpRange",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#HelpRange"
+      ],
+      "on_screen_text": [
+        "0-3s: HelpRange Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/helprange/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-08T06:01:33.061Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "morrow-company-brain-company-os",
+      "tool_name": "Morrow - Company Brain / Company OS",
+      "review_url": "https://ozivx.com/reviews/morrow-company-brain-company-os/",
+      "hook": "Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Morrow - Company Brain / Company OS.",
+      "body": "We tested Morrow - Company Brain / Company OS against Notion and Airtable on OZIVX — covering real pricing, standout features, and who should actually use it (Businesses looking for an AI-driven company management tool.).",
+      "cta": "Get the full comparison table at https://ozivx.com/reviews/morrow-company-brain-company-os/ — link in bio.",
+      "full_script": "[0-3s HOOK] Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Morrow - Company Brain / Company OS.\n[3-18s BODY] We tested Morrow - Company Brain / Company OS against Notion and Airtable on OZIVX — covering real pricing, standout features, and who should actually use it (Businesses looking for an AI-driven company management tool.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/morrow-company-brain-company-os/ — link in bio.",
+      "caption": "Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Morrow - Company Brain / Company OS.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/morrow-company-brain-company-os/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #MorrowCompanyBrainCompanyOS",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#MorrowCompanyBrainCompanyOS"
+      ],
+      "on_screen_text": [
+        "0-3s: Morrow - Company Brain / Company OS Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/morrow-company-brain-company-os/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-08T06:01:33.060Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "mira",
