@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-07T06:01:41.753Z",
+  "updated_at": "2026-12-08T06:01:38.962Z",
   "queue": [
+    {
+      "slug": "helprange",
+      "tool_name": "HelpRange",
+      "review_url": "https://ozivx.com/reviews/helprange/",
+      "status": "ready",
+      "created_at": "2026-12-08T06:01:33.061Z",
+      "x_thread_hook": "Boost your customer service with HelpRange! Discover how it stands against Zendesk and Freshdesk 👉 https://ozivx.com/reviews/helprange/ #CustomerService #HelpRange #AI",
+      "linkedin_post": "🚀 Elevate your customer service management with HelpRange! This AI-driven tool not only streamlines your operations but also enhances customer engagement through video and user-generated content creation. As we compare it with industry leaders Zendesk and Freshdesk, it’s clear that HelpRange offers unique features tailored for businesses focused on service quality improvement. Dive into our detailed review and discover how HelpRange can transform your customer interactions. Read more: https://ozivx.com/reviews/helprange/",
+      "instagram_caption": "🌟 Ready to elevate your customer service? Meet HelpRange! This innovative tool combines AI insights with video and UGC creation, making it a strong competitor against Zendesk and Freshdesk. Are you looking to enhance your service quality management? Check out our detailed review now for all the insights! 👉 https://ozivx.com/reviews/helprange/ #HelpRange #CustomerService #AI #UGC #SaaSTools",
+      "tiktok_script": "[0-3s HOOK] Are you tired of mediocre customer service? 🥱\n[3-18s BODY] Check out HelpRange! It's an AI-powered tool designed to enhance your customer service operations with video and user-generated content creation. Increase your customer satisfaction and retention rates easily! 💡\n[18-30s CTA] Want to learn more about how HelpRange stacks up against competitors like Zendesk and Freshdesk? Head to ozivx.com for our complete review!"
+    },
+    {
+      "slug": "morrow-company-brain-company-os",
+      "tool_name": "Morrow - Company Brain / Company OS",
+      "review_url": "https://ozivx.com/reviews/morrow-company-brain-company-os/",
+      "status": "ready",
+      "created_at": "2026-12-08T06:01:33.060Z",
+      "x_thread_hook": "Discover how Morrow streamlines company management with AI! Learn more: https://ozivx.com/reviews/morrow-company-brain-company-os/ #AIVideoCreation #ProductivityTools #BusinessManagement",
+      "linkedin_post": "Looking to optimize your business processes with cutting-edge technology? Discover Morrow - Company Brain / Company OS, an AI-driven tool that revolutionizes company management. From project management to powerful analytics, Morrow has everything a modern business needs. Explore how it compares with Notion and Airtable. Find out more here: https://ozivx.com/reviews/morrow-company-brain-company-os/",
+      "instagram_caption": "Unlock the potential of your business with Morrow - Company Brain / Company OS! 🌟 This AI-driven management tool streamlines processes and boosts efficiency. Discover how Morrow stacks up against popular tools like Notion and Airtable. Check it out now! 👉 [Link in Bio] #AIManagement #Productivity #BusinessGoals #Morrow #TechTools",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Morrow - Company Brain / Company OS.\n[3-18s BODY] We tested Morrow - Company Brain / Company OS against Notion and Airtable on OZIVX — covering real pricing, standout features, and who should actually use it (Businesses looking for an AI-driven company management tool.).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/morrow-company-brain-company-os/ — link in bio."
+    },
     {
       "slug": "mira",
       "tool_name": "Mira",
