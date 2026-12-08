@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-07T06:01:40.307Z",
+  "updated_at": "2026-12-08T06:01:36.941Z",
   "reviews": [
+    {
+      "slug": "helprange",
+      "tool_name": "HelpRange",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "HelpRange Review: Elevate Customer Service Efficiency",
+      "summary": "Discover HelpRange, the AI video and UGC creation tool that enhances customer service efficiency. Learn how it stacks up against industry leaders in our in-depth review.",
+      "best_for": "Companies aiming to improve their service quality management.",
+      "score": 90,
+      "review_url": "/reviews/helprange/",
+      "website": "https://www.helprange.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_HELPRANGE}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-08T06:01:33.061Z"
+    },
+    {
+      "slug": "morrow-company-brain-company-os",
+      "tool_name": "Morrow - Company Brain / Company OS",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "Morrow - Company Brain / Company OS Review | OZIVX",
+      "summary": "Morrow is an AI-driven company management tool that streamlines business processes, perfect for modern organizations. Learn how it stacks up against competitors like Notion and Airtable.",
+      "best_for": "Businesses looking for an AI-driven company management tool.",
+      "score": 95,
+      "review_url": "/reviews/morrow-company-brain-company-os/",
+      "website": "https://www.morrow.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_MORROW_COMPANY_BRAIN_COMPANY_OS}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-08T06:01:33.060Z"
+    },
     {
       "slug": "mira",
       "tool_name": "Mira",
