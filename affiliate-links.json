@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-03T15:30:00Z",
+  "updated_at": "2026-12-10T16:00:00Z",
   "links": {
     "code-climate": {
       "tool_name": "Code Climate",
@@ -61,10 +61,10 @@
     "pictory": {
       "tool_name": "Pictory",
       "placeholder": "{{AFFILIATE_LINK_PICTORY}}",
-      "affiliate_url": "",
+      "affiliate_url": "https://pictory.ai?fpr=ozivx-c34529",
       "fallback_url": "https://pictory.ai",
-      "status": "pending_approval",
-      "updated_at": "2026-12-01T16:10:00Z"
+      "status": "approved",
+      "updated_at": "2026-12-10T16:00:00Z"
     },
     "contentin-for-agents": {
       "tool_name": "ContentIn for Agents",
