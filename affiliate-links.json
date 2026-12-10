@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "updated_at": "2026-12-10T16:00:00Z",
+  "updated_at": "2026-12-11T00:00:00Z",
   "links": {
     "code-climate": {
       "tool_name": "Code Climate",
@@ -81,6 +81,70 @@
       "fallback_url": "https://www.landbase.com",
       "status": "pending_approval",
       "updated_at": "2026-12-03T15:30:00Z"
+    },
+    "invideo": {
+      "tool_name": "InVideo",
+      "placeholder": "{{AFFILIATE_LINK_INVIDEO}}",
+      "affiliate_url": "",
+      "fallback_url": "https://invideo.io",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "fliki": {
+      "tool_name": "Fliki",
+      "placeholder": "{{AFFILIATE_LINK_FLIKI}}",
+      "affiliate_url": "",
+      "fallback_url": "https://fliki.ai",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "heygen": {
+      "tool_name": "HeyGen",
+      "placeholder": "{{AFFILIATE_LINK_HEYGEN}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.heygen.com",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "veed": {
+      "tool_name": "VEED",
+      "placeholder": "{{AFFILIATE_LINK_VEED}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.veed.io",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "synthesia": {
+      "tool_name": "Synthesia",
+      "placeholder": "{{AFFILIATE_LINK_SYNTHESIA}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.synthesia.io",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "opus-clip": {
+      "tool_name": "Opus Clip",
+      "placeholder": "{{AFFILIATE_LINK_OPUS_CLIP}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.opus.pro",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "lumen5": {
+      "tool_name": "Lumen5",
+      "placeholder": "{{AFFILIATE_LINK_LUMEN5}}",
+      "affiliate_url": "",
+      "fallback_url": "https://lumen5.com",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
+    },
+    "kapwing": {
+      "tool_name": "Kapwing",
+      "placeholder": "{{AFFILIATE_LINK_KAPWING}}",
+      "affiliate_url": "",
+      "fallback_url": "https://www.kapwing.com",
+      "status": "pending_approval",
+      "updated_at": "2026-12-11T00:00:00Z"
     }
   },
   "note": "Maps OZIVX tool slugs to approved affiliate URLs. When affiliate_url is empty, frontend and updater fall back to fallback_url."
