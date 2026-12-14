@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-08T06:01:38.962Z",
+  "updated_at": "2026-12-14T06:01:22.324Z",
   "queue": [
+    {
+      "slug": "vorp",
+      "tool_name": "VORP",
+      "review_url": "https://ozivx.com/reviews/vorp/",
+      "status": "ready",
+      "created_at": "2026-12-14T06:01:16.954Z",
+      "x_thread_hook": "Unlock coding mastery with VORP's AI tools! Efficient development awaits you. #VORP #CodingTools #AI https://ozivx.com/reviews/vorp/",
+      "linkedin_post": "Are you a coder looking to enhance your productivity? Check out VORP, the AI-powered development tool that transforms coding efficiency. With real-time insights and collaboration features, it's designed for tech-savvy teams. Compare it with GitLab and Bitbucket to see which tool best fits your needs! Read our full review here: https://ozivx.com/reviews/vorp/",
+      "instagram_caption": "🚀 Elevate your coding game with VORP! The AI-powered tool crafted for developers looking to enhance efficiency and collaboration. 💻✨ Make coding smarter, not harder! Compare it with GitLab and Bitbucket to find your perfect match. 👉 Read more: https://ozivx.com/reviews/vorp/ #VORP #CodingEfficiency #AIDevelopment #GitLab #Bitbucket",
+      "tiktok_script": "[0-3s HOOK] Ready to supercharge your coding? 🚀 Meet VORP! \n[3-18s BODY] This AI-powered tool offers real-time coding insights, making your development process smoother than ever! Perfect for tech-savvy teams, VORP optimizes your workflow and enhances collaboration.\n[18-30s CTA] Want to learn more? Check out the full review on ozivx.com to see how VORP compares with GitLab and Bitbucket! https://ozivx.com!"
+    },
     {
       "slug": "helprange",
       "tool_name": "HelpRange",
