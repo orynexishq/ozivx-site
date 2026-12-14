@@ -1,9 +1,35 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-08T06:01:41.064Z",
-  "total_packages": 11,
+  "updated_at": "2026-12-14T06:01:23.978Z",
+  "total_packages": 12,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "vorp",
+      "tool_name": "VORP",
+      "review_url": "https://ozivx.com/reviews/vorp/",
+      "hook": "Ready to supercharge your coding? 🚀 Meet VORP!",
+      "body": "This AI-powered tool offers real-time coding insights, making your development process smoother than ever! Perfect for tech-savvy teams, VORP optimizes your workflow and enhances collaboration.",
+      "cta": "Want to learn more? Check out the full review on ozivx.com to see how VORP compares with GitLab and Bitbucket! https://ozivx.com!",
+      "full_script": "[0-3s HOOK] Ready to supercharge your coding? 🚀 Meet VORP! \n[3-18s BODY] This AI-powered tool offers real-time coding insights, making your development process smoother than ever! Perfect for tech-savvy teams, VORP optimizes your workflow and enhances collaboration.\n[18-30s CTA] Want to learn more? Check out the full review on ozivx.com to see how VORP compares with GitLab and Bitbucket! https://ozivx.com!",
+      "caption": "Ready to supercharge your coding? 🚀 Meet VORP!\n\nFull 2026 review & comparison: https://ozivx.com/reviews/vorp/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #VORP",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#VORP"
+      ],
+      "on_screen_text": [
+        "0-3s: VORP Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/vorp/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-14T06:01:16.954Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "helprange",
