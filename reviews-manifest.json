@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-11T00:00:00.000Z",
+  "updated_at": "2026-12-14T06:01:20.805Z",
   "reviews": [
+    {
+      "slug": "vorp",
+      "tool_name": "VORP",
+      "category": "AI Development Tools",
+      "cat_key": "coding",
+      "seo_title": "VORP Review: AI Development Tools for Coders",
+      "summary": "Explore VORP, the AI-enhanced coding tool that maximizes efficiency for tech-savvy teams. Compare its unique features with GitLab and Bitbucket.",
+      "best_for": "Tech-savvy teams needing efficient coding tools.",
+      "score": 75,
+      "review_url": "/reviews/vorp/",
+      "website": "https://www.vorp.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_VORP}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 147,
+      "published_at": "2026-12-14T06:01:16.954Z"
+    },
     {
       "slug": "pictory-vs-invideo",
       "tool_name": "Pictory vs InVideo",
