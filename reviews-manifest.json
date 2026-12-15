@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-14T06:01:20.805Z",
+  "updated_at": "2026-12-15T06:01:40.071Z",
   "reviews": [
+    {
+      "slug": "pixverse",
+      "tool_name": "PixVerse",
+      "category": "AI Video Creation",
+      "cat_key": "content",
+      "seo_title": "PixVerse Review: AI Video Creation Tool",
+      "summary": "PixVerse offers leading-edge AI video creation tools designed for video marketers and content creators. Discover its standout features and pricing.",
+      "best_for": "Video marketers and content creators",
+      "score": 95,
+      "review_url": "/reviews/pixverse/",
+      "website": "https://www.pixverse.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_PIXVERSE}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-15T06:01:36.574Z"
+    },
+    {
+      "slug": "jason-ai",
+      "tool_name": "Jason AI",
+      "category": "AI Voiceover SaaS",
+      "cat_key": "content",
+      "seo_title": "Jason AI Review: The Ultimate Voiceover SaaS Tool",
+      "summary": "Jason AI is a powerful AI voiceover tool designed for content creators and marketers, offering advanced features and straightforward pricing.",
+      "best_for": "Content creators and marketers",
+      "score": 90,
+      "review_url": "/reviews/jason-ai/",
+      "website": "https://www.jasonai.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_JASON_AI}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-15T06:01:36.574Z"
+    },
     {
       "slug": "vorp",
       "tool_name": "VORP",
