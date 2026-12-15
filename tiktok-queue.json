@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-14T06:01:23.978Z",
-  "total_packages": 12,
+  "updated_at": "2026-12-15T06:01:43.126Z",
+  "total_packages": 14,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "pixverse",
+      "tool_name": "PixVerse",
+      "review_url": "https://ozivx.com/reviews/pixverse/",
+      "hook": "Want to create videos in minutes? 🌟",
+      "body": "Meet PixVerse, your new AI-powered video creation tool! With tons of templates and intuitive features, it's perfect for marketers and creators. Imagine turning scripts into stunning videos effortlessly using cutting-edge AI technology! 🤖🎥",
+      "cta": "Check out our full review at ozivx.com for more! Don't miss out! 🚀",
+      "full_script": "[0-3s HOOK] Want to create videos in minutes? 🌟\n[3-18s BODY] Meet PixVerse, your new AI-powered video creation tool! With tons of templates and intuitive features, it's perfect for marketers and creators. Imagine turning scripts into stunning videos effortlessly using cutting-edge AI technology! 🤖🎥\n[18-30s CTA] Check out our full review at ozivx.com for more! Don't miss out! 🚀",
+      "caption": "Want to create videos in minutes? 🌟\n\nFull 2026 review & comparison: https://ozivx.com/reviews/pixverse/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #PixVerse",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#PixVerse"
+      ],
+      "on_screen_text": [
+        "0-3s: PixVerse Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/pixverse/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-15T06:01:36.574Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "jason-ai",
+      "tool_name": "Jason AI",
+      "review_url": "https://ozivx.com/reviews/jason-ai/",
+      "hook": "Want to elevate your video content? Check out Jason AI! 🎤",
+      "body": "Jason AI offers high-quality voiceovers perfect for content creators and marketers. With its natural-sounding voices and customizable features, it’s a go-to tool for enhancing your videos. Whether you're making podcasts or video narrations, this tool has got you covered!",
+      "cta": "Interested in learning more? Hit the link to read our full review on ozivx.com!",
+      "full_script": "[0-3s HOOK] Want to elevate your video content? Check out Jason AI! 🎤\n\n[3-18s BODY] Jason AI offers high-quality voiceovers perfect for content creators and marketers. With its natural-sounding voices and customizable features, it’s a go-to tool for enhancing your videos. Whether you're making podcasts or video narrations, this tool has got you covered!\n\n[18-30s CTA] Interested in learning more? Hit the link to read our full review on ozivx.com!",
+      "caption": "Want to elevate your video content? Check out Jason AI! 🎤\n\nFull 2026 review & comparison: https://ozivx.com/reviews/jason-ai/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #JasonAI",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#JasonAI"
+      ],
+      "on_screen_text": [
+        "0-3s: Jason AI Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/jason-ai/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-15T06:01:36.574Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "vorp",
