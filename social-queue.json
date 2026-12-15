@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-14T06:01:22.324Z",
+  "updated_at": "2026-12-15T06:01:41.532Z",
   "queue": [
+    {
+      "slug": "pixverse",
+      "tool_name": "PixVerse",
+      "review_url": "https://ozivx.com/reviews/pixverse/",
+      "status": "ready",
+      "created_at": "2026-12-15T06:01:36.574Z",
+      "x_thread_hook": "Struggling with video creation? Meet PixVerse—your AI-powered solution! Boost engagement easily. Learn more: https://ozivx.com/reviews/pixverse/ #AI #VideoMarketing #ContentCreation",
+      "linkedin_post": "🚀 Unlock the potential of AI in your video marketing strategy with PixVerse! This powerful tool simplifies video creation, perfect for marketers and content creators alike. Discover its unique features and how it compares to competitors like Synthesia and Pictory in our in-depth review: https://ozivx.com/reviews/pixverse/",
+      "instagram_caption": "🎬 Ready to elevate your video content game? Meet PixVerse - the AI video creation tool that brings your ideas to life! With user-friendly features and stunning templates, it’s perfect for marketers & content creators alike! Swipe up to read our full review on ozivx.com/reviews/pixverse/! #AI #VideoCreation #ContentCreators #MarketingTools #PixVerse",
+      "tiktok_script": "[0-3s HOOK] Want to create videos in minutes? 🌟\n[3-18s BODY] Meet PixVerse, your new AI-powered video creation tool! With tons of templates and intuitive features, it's perfect for marketers and creators. Imagine turning scripts into stunning videos effortlessly using cutting-edge AI technology! 🤖🎥\n[18-30s CTA] Check out our full review at ozivx.com for more! Don't miss out! 🚀"
+    },
+    {
+      "slug": "jason-ai",
+      "tool_name": "Jason AI",
+      "review_url": "https://ozivx.com/reviews/jason-ai/",
+      "status": "ready",
+      "created_at": "2026-12-15T06:01:36.574Z",
+      "x_thread_hook": "Discover how Jason AI elevates your voiceover game! 🎤 Check out our review: https://ozivx.com/reviews/jason-ai/ #VoiceoverSaaS #Review #JasonAI",
+      "linkedin_post": "Unlock the potential of your content with Jason AI! This powerful AI voiceover tool delivers high-quality voiceovers to elevate your marketing efforts. With its user-friendly interface and multi-language support, Jason AI is perfect for content creators and marketers. Dive into our comprehensive review to discover features, pricing, and how it compares to competitors like Descript and Synthesia. Learn more here: https://ozivx.com/reviews/jason-ai/",
+      "instagram_caption": "Ready to take your content to the next level? 🚀 Meet Jason AI, the AI voiceover tool designed for content creators and marketers! With stunning voice quality and easy-to-use features, it's a game-changer for your video and audio projects. Check out our detailed review for insights, pricing, and comparisons! 👉 Read more at ozivx.com/reviews/jason-ai/ #Voiceover #AIVoiceover #ContentCreation #JasonAI #SaaS",
+      "tiktok_script": "[0-3s HOOK] Want to elevate your video content? Check out Jason AI! 🎤\n\n[3-18s BODY] Jason AI offers high-quality voiceovers perfect for content creators and marketers. With its natural-sounding voices and customizable features, it’s a go-to tool for enhancing your videos. Whether you're making podcasts or video narrations, this tool has got you covered!\n\n[18-30s CTA] Interested in learning more? Hit the link to read our full review on ozivx.com!"
+    },
     {
       "slug": "vorp",
       "tool_name": "VORP",
