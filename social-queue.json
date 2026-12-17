@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-15T06:01:41.532Z",
+  "updated_at": "2026-12-17T06:01:51.470Z",
   "queue": [
+    {
+      "slug": "g-mos",
+      "tool_name": "G-MOS",
+      "review_url": "https://ozivx.com/reviews/g-mos/",
+      "status": "ready",
+      "created_at": "2026-12-17T06:01:45.912Z",
+      "x_thread_hook": "Unlock your coding potential with G-MOS! Discover how this AI tool is changing the game for developers. 👉 https://ozivx.com/reviews/g-mos/ #GMOStool #AIDevTools #CodeSmart",
+      "linkedin_post": "🚀 Exciting News in AI Development! 🌟 Discover G-MOS, an innovative tool that's changing how developers approach coding. With its unique AI features, G-MOS is setting a new standard in the development world. Check out our in-depth review and how it stacks up against AWS Amplify and Motionmallow here: https://ozivx.com/reviews/g-mos/ #GMOStool #AIProgramming #DevTools",
+      "instagram_caption": "Transform your coding flow with G-MOS! 🌟 Dive into our full review of this AI development tool and see how it compares to AWS Amplify and Motionmallow! 🚀✨ Check it out 👉 https://ozivx.com/reviews/g-mos/ #GMOStool #AIDevelopment #CodingLife #DevTools #TechInnovation",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Dev Tools tool in 2026? Let's break down G-MOS.\n[3-18s BODY] We tested G-MOS against AWS Amplify and Motionmallow on OZIVX — covering real pricing, standout features, and who should actually use it (high-demand AI IDEs).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/g-mos/ — link in bio."
+    },
+    {
+      "slug": "kea-by-heard-labs",
+      "tool_name": "Kea by Heard Labs",
+      "review_url": "https://ozivx.com/reviews/kea-by-heard-labs/",
+      "status": "ready",
+      "created_at": "2026-12-17T06:01:45.912Z",
+      "x_thread_hook": "Unlock the future of cloud development with Kea by Heard Labs! Discover how it stacks up against G-MOS and AWS Amplify 🚀 #Kea #CloudDev #AI https://ozivx.com/reviews/kea-by-heard-labs/",
+      "linkedin_post": "Kea by Heard Labs is reshaping the landscape of AI development tools! With a focus on enhancing cloud workflows, it stands tall against competitors like G-MOS and AWS Amplify. Discover its features, pros, cons, and pricing breakdown. A must-read for developers looking to stay at the forefront of technology! Read more here: https://ozivx.com/reviews/kea-by-heard-labs/",
+      "instagram_caption": "🌟 Discover the power of Kea by Heard Labs, your go-to tool for cloud development! From AI-driven features to incredible productivity tools, Kea is a winner in our latest comparison against G-MOS and AWS Amplify. Learn more about its strengths, weaknesses, and pricing details in our review! 👉 Read the full article now at https://ozivx.com/reviews/kea-by-heard-labs/ #KeaByHeardLabs #CloudDevelopment #AI #TechTools #SaaS",
+      "tiktok_script": "[0-3s HOOK] Are you a developer looking for the next big thing in cloud tools? \n[3-18s BODY] Meet Kea by Heard Labs! It’s packed with AI-driven features designed to enhance your workflow and productivity. But how does it compare to G-MOS and AWS Amplify? Let’s find out!\n[18-30s CTA] For the full comparison and what makes Kea stand out, visit ozivx.com/reviews/kea-by-heard-labs!"
+    },
     {
       "slug": "pixverse",
       "tool_name": "PixVerse",
