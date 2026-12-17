@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-15T06:01:40.071Z",
+  "updated_at": "2026-12-17T06:01:49.672Z",
   "reviews": [
+    {
+      "slug": "g-mos",
+      "tool_name": "G-MOS",
+      "category": "AI Dev Tools",
+      "cat_key": "coding",
+      "seo_title": "G-MOS Review: The Future of AI Development Tools",
+      "summary": "Discover the power of G-MOS, an AI development tool designed for today's developer needs. Learn more about its unique features and pricing.",
+      "best_for": "high-demand AI IDEs",
+      "score": 90,
+      "review_url": "/reviews/g-mos/",
+      "website": "https://www.gmos.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_G_MOS}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 180,
+      "published_at": "2026-12-17T06:01:45.912Z"
+    },
+    {
+      "slug": "kea-by-heard-labs",
+      "tool_name": "Kea by Heard Labs",
+      "category": "AI Dev Tools",
+      "cat_key": "coding",
+      "seo_title": "Kea by Heard Labs Review: A Cloud Developer's Dream",
+      "summary": "Explore Kea by Heard Labs, a powerful AI development tool designed for cloud platforms. Discover its features, pros, cons, and how it stacks up against competitors.",
+      "best_for": "cloud development platforms",
+      "score": 75,
+      "review_url": "/reviews/kea-by-heard-labs/",
+      "website": "https://www.kea.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_KEA_BY_HEARD_LABS}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 120,
+      "published_at": "2026-12-17T06:01:45.912Z"
+    },
     {
       "slug": "pixverse",
       "tool_name": "PixVerse",
