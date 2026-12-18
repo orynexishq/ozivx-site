@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-17T06:01:49.672Z",
+  "updated_at": "2026-12-18T06:01:53.238Z",
   "reviews": [
+    {
+      "slug": "vocci",
+      "tool_name": "Vocci",
+      "category": "AI Voiceover",
+      "cat_key": "content",
+      "seo_title": "Vocci Review: The Future of AI Voiceover Technology",
+      "summary": "Vocci is an AI voiceover tool designed for businesses looking to create professional voiceovers efficiently. Learn more about its benefits and pricing on OZIVX.",
+      "best_for": "Businesses needing professional voiceovers for videos.",
+      "score": 85,
+      "review_url": "/reviews/vocci/",
+      "website": "https://www.glypmagic.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_VOCCI}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-18T06:01:50.146Z"
+    },
+    {
+      "slug": "ateve",
+      "tool_name": "Ateve",
+      "category": "AI Video",
+      "cat_key": "content",
+      "seo_title": "Ateve Review: Transform Your Video Creation",
+      "summary": "Ateve is an innovative AI video creation tool that simplifies video production for creators. Compare its features and pricing with Synthesia and Pictory!",
+      "best_for": "Creators looking for high-quality AI-generated video content.",
+      "score": 85,
+      "review_url": "/reviews/ateve/",
+      "website": "https://www.glypmagic.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_ATEVE}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2026-12-18T06:01:50.145Z"
+    },
     {
       "slug": "g-mos",
       "tool_name": "G-MOS",
