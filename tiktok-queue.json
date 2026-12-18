@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-17T06:01:53.029Z",
-  "total_packages": 16,
+  "updated_at": "2026-12-18T06:01:55.379Z",
+  "total_packages": 18,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "vocci",
+      "tool_name": "Vocci",
+      "review_url": "https://ozivx.com/reviews/vocci/",
+      "hook": "Want to create professional voiceovers effortlessly? 🎤💥",
+      "body": "Meet Vocci—an AI voiceover tool that transforms text into natural-sounding audio! It's perfect for videos, podcasts, and more, with a user-friendly interface and multiple voice options. Why struggle with old methods when you can level up your content today?",
+      "cta": "Check out our full review at ozivx.com for all the juicy details and see how Vocci compares to other voiceover tools!",
+      "full_script": "[0-3s HOOK] Want to create professional voiceovers effortlessly? 🎤💥\n\n[3-18s BODY] Meet Vocci—an AI voiceover tool that transforms text into natural-sounding audio! It's perfect for videos, podcasts, and more, with a user-friendly interface and multiple voice options. Why struggle with old methods when you can level up your content today?\n\n[18-30s CTA] Check out our full review at ozivx.com for all the juicy details and see how Vocci compares to other voiceover tools!",
+      "caption": "Want to create professional voiceovers effortlessly? 🎤💥\n\nFull 2026 review & comparison: https://ozivx.com/reviews/vocci/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Vocci",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Vocci"
+      ],
+      "on_screen_text": [
+        "0-3s: Vocci Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/vocci/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-18T06:01:50.146Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "ateve",
+      "tool_name": "Ateve",
+      "review_url": "https://ozivx.com/reviews/ateve/",
+      "hook": "Want to create stunning videos effortlessly?",
+      "body": "Meet Ateve! The AI video tool that changes the game for content creators with high-quality outputs and customizable templates. Perfect for marketers and educators!",
+      "cta": "Check it out now and read our full review at ozivx.com!",
+      "full_script": "[0-3s HOOK] Want to create stunning videos effortlessly? \n[3-18s BODY] Meet Ateve! The AI video tool that changes the game for content creators with high-quality outputs and customizable templates. Perfect for marketers and educators! \n[18-30s CTA] Check it out now and read our full review at ozivx.com!",
+      "caption": "Want to create stunning videos effortlessly?\n\nFull 2026 review & comparison: https://ozivx.com/reviews/ateve/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Ateve",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Ateve"
+      ],
+      "on_screen_text": [
+        "0-3s: Ateve Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/ateve/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-18T06:01:50.145Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "g-mos",
