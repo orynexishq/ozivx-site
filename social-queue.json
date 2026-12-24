@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-17T06:01:51.470Z",
+  "updated_at": "2026-12-24T06:01:55.234Z",
   "queue": [
+    {
+      "slug": "claude-3d-builds",
+      "tool_name": "Claude 3D Builds",
+      "review_url": "https://ozivx.com/reviews/claude-3d-builds/",
+      "status": "ready",
+      "created_at": "2026-12-24T06:01:49.993Z",
+      "x_thread_hook": "Revolutionize your 3D app development with AI! Discover Claude 3D Builds vs Unity & Blender @ozivx  https://ozivx.com/reviews/claude-3d-builds/ #3DDevelopment #AI #SaaSTools",
+      "linkedin_post": "🔥 Are you looking to enhance your 3D app development journey? Check out our comprehensive review of Claude 3D Builds, a revolutionary AI-powered tool that's designed to streamline processes and enhance collaboration. We also compare it with industry giants Unity and Blender—see how it stacks up! Read more here: https://ozivx.com/reviews/claude-3d-builds/",
+      "instagram_caption": "🌟 Jump into the future of 3D app development with Claude 3D Builds! This AI-driven platform transforms how teams create complex 3D environments. Curious how it compares to Unity and Blender? Dive into our in-depth review and see the distinct advantages! 👉 https://ozivx.com/reviews/claude-3d-builds/ #3DDevelopment #AI #Claude3DBuilds #Unity #Blender",
+      "tiktok_script": "[0-3s HOOK] Looking to revolutionize your 3D app development workflow? Check this out!  \n[3-18s BODY] Introducing Claude 3D Builds—an AI-powered platform that streamlines 3D development like never before! It's perfect for teams wanting to boost efficiency. Plus, we compare it head-to-head with Unity and Blender!  \n[18-30s CTA] Want to dive deeper? Head to ozivx.com for the complete review on Claude 3D Builds!"
+    },
+    {
+      "slug": "speechless",
+      "tool_name": "Speechless",
+      "review_url": "https://ozivx.com/reviews/speechless/",
+      "status": "ready",
+      "created_at": "2026-12-24T06:01:49.992Z",
+      "x_thread_hook": "Boost your coding efficiency with Speechless! Discover its features, pricing, and how it compares with CodePen & Glitch! https://ozivx.com/reviews/speechless/ #coding #AI #developer",
+      "linkedin_post": "🚀 Elevate your coding experience with Speechless! This AI IDE is designed for developers looking to enhance their collaboration and efficiency. With features like real-time coding assistance and customizable environments, it's a game-changer in coding environments. If you're considering tools like CodePen or Glitch, check our in-depth comparison to find your best fit! More details here: https://ozivx.com/reviews/speechless/",
+      "instagram_caption": "🖥️ Ready to transform your coding workflow? Dive into our review of Speechless, the AI IDE that enhances collaboration for developers! Learn how it stacks up against CodePen and Glitch and why it could be your next go-to tool. Check it out here 👉 https://ozivx.com/reviews/speechless/ #Speechless #AI #CodingTools #DevLife #Programming",
+      "tiktok_script": "[0-3s HOOK] Stop struggling with coding alone! Here’s a tool that transforms collaboration. \n[3-18s BODY] Meet Speechless! An AI IDE that elevates your coding experience by letting you collaborate in real-time, get AI code assistance, and more! Perfect for developers who work in teams! \n[18-30s CTA] Want to learn more? Check out ozivx.com for a full review and comparison with CodePen and Glitch!"
+    },
     {
       "slug": "g-mos",
       "tool_name": "G-MOS",
