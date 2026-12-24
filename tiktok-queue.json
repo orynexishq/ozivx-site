@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-18T06:01:55.379Z",
-  "total_packages": 18,
+  "updated_at": "2026-12-24T06:01:56.825Z",
+  "total_packages": 20,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "claude-3d-builds",
+      "tool_name": "Claude 3D Builds",
+      "review_url": "https://ozivx.com/reviews/claude-3d-builds/",
+      "hook": "Looking to revolutionize your 3D app development workflow? Check this out!",
+      "body": "Introducing Claude 3D Builds—an AI-powered platform that streamlines 3D development like never before! It's perfect for teams wanting to boost efficiency. Plus, we compare it head-to-head with Unity and Blender!",
+      "cta": "Want to dive deeper? Head to ozivx.com for the complete review on Claude 3D Builds!",
+      "full_script": "[0-3s HOOK] Looking to revolutionize your 3D app development workflow? Check this out!  \n[3-18s BODY] Introducing Claude 3D Builds—an AI-powered platform that streamlines 3D development like never before! It's perfect for teams wanting to boost efficiency. Plus, we compare it head-to-head with Unity and Blender!  \n[18-30s CTA] Want to dive deeper? Head to ozivx.com for the complete review on Claude 3D Builds!",
+      "caption": "Looking to revolutionize your 3D app development workflow? Check this out!\n\nFull 2026 review & comparison: https://ozivx.com/reviews/claude-3d-builds/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Claude3DBuilds",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Claude3DBuilds"
+      ],
+      "on_screen_text": [
+        "0-3s: Claude 3D Builds Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/claude-3d-builds/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-24T06:01:49.993Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "speechless",
+      "tool_name": "Speechless",
+      "review_url": "https://ozivx.com/reviews/speechless/",
+      "hook": "Stop struggling with coding alone! Here’s a tool that transforms collaboration.",
+      "body": "Meet Speechless! An AI IDE that elevates your coding experience by letting you collaborate in real-time, get AI code assistance, and more! Perfect for developers who work in teams!",
+      "cta": "Want to learn more? Check out ozivx.com for a full review and comparison with CodePen and Glitch!",
+      "full_script": "[0-3s HOOK] Stop struggling with coding alone! Here’s a tool that transforms collaboration. \n[3-18s BODY] Meet Speechless! An AI IDE that elevates your coding experience by letting you collaborate in real-time, get AI code assistance, and more! Perfect for developers who work in teams! \n[18-30s CTA] Want to learn more? Check out ozivx.com for a full review and comparison with CodePen and Glitch!",
+      "caption": "Stop struggling with coding alone! Here’s a tool that transforms collaboration.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/speechless/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Speechless",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Speechless"
+      ],
+      "on_screen_text": [
+        "0-3s: Speechless Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/speechless/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-24T06:01:49.992Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "vocci",
