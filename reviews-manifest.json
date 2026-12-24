@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-18T06:01:53.238Z",
+  "updated_at": "2026-12-24T06:01:53.745Z",
   "reviews": [
+    {
+      "slug": "claude-3d-builds",
+      "tool_name": "Claude 3D Builds",
+      "category": "Cloud Dev Platforms",
+      "cat_key": "coding",
+      "seo_title": "Claude 3D Builds Review: AI-Powered Development",
+      "summary": "Claude 3D Builds is an AI-centric platform ideal for scaling 3D app development workflows, offering significant features and streamlined processes.",
+      "best_for": "teams looking to scale 3D app development with AI.",
+      "score": 90,
+      "review_url": "/reviews/claude-3d-builds/",
+      "website": "https://www.claude3d.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_CLAUDE_3D_BUILDS}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 162,
+      "published_at": "2026-12-24T06:01:49.993Z"
+    },
+    {
+      "slug": "speechless",
+      "tool_name": "Speechless",
+      "category": "AI IDEs",
+      "cat_key": "coding",
+      "seo_title": "Speechless Review: Elevate Your Coding Efficiency",
+      "summary": "Explore how Speechless, designed for developers, improves coding efficiency through collaboration, and see how it stacks up against CodePen and Glitch.",
+      "best_for": "developers seeking to improve coding efficiency.",
+      "score": 85,
+      "review_url": "/reviews/speechless/",
+      "website": "https://www.speechless.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_SPEECHLESS}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 117,
+      "published_at": "2026-12-24T06:01:49.992Z"
+    },
     {
       "slug": "vocci",
       "tool_name": "Vocci",
