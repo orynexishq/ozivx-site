@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-24T06:01:55.234Z",
+  "updated_at": "2026-12-25T06:01:36.424Z",
   "queue": [
+    {
+      "slug": "railway",
+      "tool_name": "Railway",
+      "review_url": "https://ozivx.com/reviews/railway/",
+      "status": "ready",
+      "created_at": "2026-12-25T06:01:31.654Z",
+      "x_thread_hook": "Discover how Railway simplifies app deployment for developers! Learn more about this platform and its features at https://ozivx.com/reviews/railway/ #SaaS #DevelopmentTools #Railway",
+      "linkedin_post": "🚀 Streamline your app deployment with Railway! This powerful SaaS tool offers a user-friendly interface, making it perfect for developers and teams. Check out our detailed review to find out how it compares to Render and Heroku. Whether you're just starting out or scaling up, Railway could be the right fit for you. Read more: https://ozivx.com/reviews/railway/",
+      "instagram_caption": "🌟 Simplify your app deployment with Railway! 🚀 In our latest review, we explore this user-friendly platform and its features that cater to developers and teams. 🛠️ Dive into the details and see how it compares to Render and Heroku! 👉 Check out our full review at ozivx.com/reviews/railway/ #SaaS #AppDevelopment #Railway #DevTools #TechForGood",
+      "tiktok_script": "[0-3s HOOK] Are you a developer tired of complicated app deployments? \n\n[3-18s BODY] Meet Railway—a user-friendly platform that makes deploying applications a breeze! With one-click deployments, custom environments, and powerful integrations, it's perfect for teams looking to streamline their workflow. \n\n[18-30s CTA] Ready to simplify your app deployment? Check out our full review at ozivx.com!"
+    },
     {
       "slug": "claude-3d-builds",
       "tool_name": "Claude 3D Builds",
