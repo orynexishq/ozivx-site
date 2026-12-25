@@ -1,9 +1,35 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-24T06:01:56.825Z",
-  "total_packages": 20,
+  "updated_at": "2026-12-25T06:01:37.983Z",
+  "total_packages": 21,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "railway",
+      "tool_name": "Railway",
+      "review_url": "https://ozivx.com/reviews/railway/",
+      "hook": "Are you a developer tired of complicated app deployments?",
+      "body": "Meet Railway—a user-friendly platform that makes deploying applications a breeze! With one-click deployments, custom environments, and powerful integrations, it's perfect for teams looking to streamline their workflow.",
+      "cta": "Ready to simplify your app deployment? Check out our full review at ozivx.com!",
+      "full_script": "[0-3s HOOK] Are you a developer tired of complicated app deployments? \n\n[3-18s BODY] Meet Railway—a user-friendly platform that makes deploying applications a breeze! With one-click deployments, custom environments, and powerful integrations, it's perfect for teams looking to streamline their workflow. \n\n[18-30s CTA] Ready to simplify your app deployment? Check out our full review at ozivx.com!",
+      "caption": "Are you a developer tired of complicated app deployments?\n\nFull 2026 review & comparison: https://ozivx.com/reviews/railway/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Railway",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Railway"
+      ],
+      "on_screen_text": [
+        "0-3s: Railway Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/railway/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-25T06:01:31.654Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "claude-3d-builds",
