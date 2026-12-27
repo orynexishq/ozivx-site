@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-25T06:01:34.981Z",
+  "updated_at": "2026-12-27T06:01:48.070Z",
   "reviews": [
+    {
+      "slug": "heygen",
+      "tool_name": "HeyGen",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "HeyGen Review: AI Video & UGC Creation Tool",
+      "summary": "HeyGen is a leading platform for AI-generated videos and UGC, offering robust features and competitive pricing. Explore its potential today!",
+      "best_for": "Performance marketers and brands creating AI spokesperson & UGC videos",
+      "score": 93,
+      "review_url": "/reviews/heygen/",
+      "website": "https://www.heygen.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_HEYGEN}}",
+      "commission_rate": "20% recurring (12 months)",
+      "projected_ltv_payout_usd": 213.6,
+      "published_at": "2026-12-27T06:01:44.331Z"
+    },
+    {
+      "slug": "elevenlabs",
+      "tool_name": "ElevenLabs",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "ElevenLabs Review: Top AI Voiceover Tool",
+      "summary": "ElevenLabs is a leading AI voiceover tool ideal for creators seeking high-quality lifelike audio. Discover its features, pricing, and how it compares to industry rivals.",
+      "best_for": "Creators and developers generating lifelike AI voiceovers and dubbing",
+      "score": 92,
+      "review_url": "/reviews/elevenlabs/",
+      "website": "https://elevenlabs.io",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_ELEVENLABS}}",
+      "commission_rate": "22% recurring (12 months)",
+      "projected_ltv_payout_usd": 116.16,
+      "published_at": "2026-12-27T06:01:44.331Z"
+    },
     {
       "slug": "railway",
       "tool_name": "Railway",
