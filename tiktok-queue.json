@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-25T06:01:37.983Z",
-  "total_packages": 21,
+  "updated_at": "2026-12-27T06:01:51.305Z",
+  "total_packages": 23,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "heygen",
+      "tool_name": "HeyGen",
+      "review_url": "https://ozivx.com/reviews/heygen/",
+      "hook": "Want to create stunning videos without breaking the bank? Check this out!",
+      "body": "Introducing HeyGen - an AI video creation tool that's revolutionizing how brands produce content. With its user-friendly interface and powerful features, you can generate high-quality videos in minutes, perfect for social media or marketing campaigns.",
+      "cta": "Ready to enhance your marketing strategy? Head to ozivx.com and check out our full HeyGen review now!",
+      "full_script": "[0-3s HOOK] Want to create stunning videos without breaking the bank? Check this out! \n[3-18s BODY] Introducing HeyGen - an AI video creation tool that's revolutionizing how brands produce content. With its user-friendly interface and powerful features, you can generate high-quality videos in minutes, perfect for social media or marketing campaigns. \n[18-30s CTA] Ready to enhance your marketing strategy? Head to ozivx.com and check out our full HeyGen review now!",
+      "caption": "Want to create stunning videos without breaking the bank? Check this out!\n\nFull 2026 review & comparison: https://ozivx.com/reviews/heygen/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #HeyGen",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#HeyGen"
+      ],
+      "on_screen_text": [
+        "0-3s: HeyGen Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/heygen/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-27T06:01:44.331Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "elevenlabs",
+      "tool_name": "ElevenLabs",
+      "review_url": "https://ozivx.com/reviews/elevenlabs/",
+      "hook": "Want to create stunning lifelike voiceovers? Check this out!",
+      "body": "ElevenLabs is the ultimate AI tool that generates incredible audio quality, perfect for videos, podcasts, and more! With customizable voices, you can tailor the sound to fit your brand perfectly.",
+      "cta": "Don't miss out! Dive into our full review for all the details at ozivx.com!",
+      "full_script": "[0-3s HOOK] Want to create stunning lifelike voiceovers? Check this out!\n[3-18s BODY] ElevenLabs is the ultimate AI tool that generates incredible audio quality, perfect for videos, podcasts, and more! With customizable voices, you can tailor the sound to fit your brand perfectly.\n[18-30s CTA] Don't miss out! Dive into our full review for all the details at ozivx.com!",
+      "caption": "Want to create stunning lifelike voiceovers? Check this out!\n\nFull 2026 review & comparison: https://ozivx.com/reviews/elevenlabs/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #ElevenLabs",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#ElevenLabs"
+      ],
+      "on_screen_text": [
+        "0-3s: ElevenLabs Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/elevenlabs/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-27T06:01:44.331Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "railway",
