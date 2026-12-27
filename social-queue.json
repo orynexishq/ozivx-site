@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-25T06:01:36.424Z",
+  "updated_at": "2026-12-27T06:01:49.645Z",
   "queue": [
+    {
+      "slug": "heygen",
+      "tool_name": "HeyGen",
+      "review_url": "https://ozivx.com/reviews/heygen/",
+      "status": "ready",
+      "created_at": "2026-12-27T06:01:44.331Z",
+      "x_thread_hook": "Unlock the future of video marketing with HeyGen! Create stunning AI-generated videos effortlessly. Discover more at https://ozivx.com/reviews/heygen/ #AIVideo #UserGeneratedContent",
+      "linkedin_post": "In the evolving landscape of digital marketing, video content is king. HeyGen provides businesses with the tools to create high-quality AI-generated videos effortlessly. With features that cater to performance marketers and brands looking for authentic engagement, HeyGen stands out in the AI video space. Learn more about how it compares to competitors like Synthesia and Creatify in our latest review! https://ozivx.com/reviews/heygen/",
+      "instagram_caption": "🚀 Transform your marketing game with HeyGen! This AI video creation tool is perfect for brands and marketers looking to engage their audience with authentic, high-quality video content. Discover how it measures up against other competitors and learn about its unique features! Check the link in bio for the full review! #AIVideo #UGC #ContentCreation #MarketingTools #HeyGen",
+      "tiktok_script": "[0-3s HOOK] Want to create stunning videos without breaking the bank? Check this out! \n[3-18s BODY] Introducing HeyGen - an AI video creation tool that's revolutionizing how brands produce content. With its user-friendly interface and powerful features, you can generate high-quality videos in minutes, perfect for social media or marketing campaigns. \n[18-30s CTA] Ready to enhance your marketing strategy? Head to ozivx.com and check out our full HeyGen review now!"
+    },
+    {
+      "slug": "elevenlabs",
+      "tool_name": "ElevenLabs",
+      "review_url": "https://ozivx.com/reviews/elevenlabs/",
+      "status": "ready",
+      "created_at": "2026-12-27T06:01:44.331Z",
+      "x_thread_hook": "Discover the power of AI with ElevenLabs for stunning voiceovers! Check our detailed review: https://ozivx.com/reviews/elevenlabs/ #AI #Voiceover #ElevenLabs",
+      "linkedin_post": "🚀 Revolutionize your content creation with ElevenLabs! Our latest review dives into the top-notch AI voiceover tool that’s taking the industry by storm. With unrivaled lifelike audio and customizable features, it's perfect for creators and developers alike. Learn more about pricing and comparisons with competitors. Read the full review here: https://ozivx.com/reviews/elevenlabs/",
+      "instagram_caption": "🎤✨ Elevate your audio content with ElevenLabs! Check out our in-depth review of the leading AI voiceover tool that delivers lifelike voiceovers in multiple languages. Perfect for creators looking to enhance their projects! 🌍❤️👉 Click the link in bio to explore more! #ElevenLabs #AI #Voiceover #ContentCreation #TechReview",
+      "tiktok_script": "[0-3s HOOK] Want to create stunning lifelike voiceovers? Check this out!\n[3-18s BODY] ElevenLabs is the ultimate AI tool that generates incredible audio quality, perfect for videos, podcasts, and more! With customizable voices, you can tailor the sound to fit your brand perfectly.\n[18-30s CTA] Don't miss out! Dive into our full review for all the details at ozivx.com!"
+    },
     {
       "slug": "railway",
       "tool_name": "Railway",
