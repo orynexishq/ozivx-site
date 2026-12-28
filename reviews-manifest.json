@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-27T06:01:48.070Z",
+  "updated_at": "2026-12-28T06:01:21.437Z",
   "reviews": [
+    {
+      "slug": "traversal-remote-desktop",
+      "tool_name": "Traversal: Remote Desktop",
+      "category": "AI Coding & Dev Tools",
+      "cat_key": "coding",
+      "seo_title": "Traversal: Remote Desktop Review & Comparison",
+      "summary": "Traversal: Remote Desktop is ideal for teams seeking efficient coding solutions. Learn about its features, pros, and pricing in our in-depth review.",
+      "best_for": "teams needing efficient remote coding solutions",
+      "score": 80,
+      "review_url": "/reviews/traversal-remote-desktop/",
+      "website": "https://www.traversal.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_TRAVERSAL_REMOTE_DESKTOP}}",
+      "commission_rate": "25% recurring (12 months)",
+      "projected_ltv_payout_usd": 144,
+      "published_at": "2026-12-28T06:01:17.902Z"
+    },
     {
       "slug": "heygen",
       "tool_name": "HeyGen",
