@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-28T06:01:22.943Z",
+  "updated_at": "2026-12-29T06:01:19.006Z",
   "queue": [
+    {
+      "slug": "aiwritebook",
+      "tool_name": "AIWriteBook",
+      "review_url": "https://ozivx.com/reviews/aiwritebook/",
+      "status": "ready",
+      "created_at": "2026-12-29T06:01:13.491Z",
+      "x_thread_hook": "Unlock your writing potential with AIWriteBook! 🌟 Effortlessly create books with AI assistance. Join now: https://ozivx.com/reviews/aiwritebook/ #AIWriteBook #WritingCommunity #BookWriting",
+      "linkedin_post": "Introducing AIWriteBook – the AI-powered writing tool specially designed for aspiring authors and content creators. 📝 With a user-friendly interface and advanced features such as editing tools and publishing integration, AIWriteBook helps streamline the entire writing process. Dive into our in-depth review where we compare it with Jasper AI and Writesonic to find your perfect writing companion. 💡 Check it out here: https://ozivx.com/reviews/aiwritebook/",
+      "instagram_caption": "✨ Write your book with ease using AIWriteBook! 💻📖 This innovative AI writing tool empowers authors to transform their ideas into polished manuscripts effortlessly. Discover how it stacks against Jasper AI and Writesonic in our latest comparison! 👉💡 Read more at ozivx.com/reviews/aiwritebook/ #AIWriteBook #WritingTools #BookAuthors #ContentCreation #AIWriting",
+      "tiktok_script": "[0-3s HOOK] Are you an aspiring author struggling to write that book? Here's the perfect solution! \n[3-18s BODY] Meet AIWriteBook, the revolutionary AI writing tool that helps you effortlessly create and publish your books. With features like intuitive editing and publishing integration, you'll wonder how you ever wrote without it! \n[18-30s CTA] Ready to unlock your writing potential? Check out our full review at ozivx.com!"
+    },
     {
       "slug": "traversal-remote-desktop",
       "tool_name": "Traversal: Remote Desktop",
