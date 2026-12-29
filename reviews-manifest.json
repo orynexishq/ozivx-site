@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-28T06:01:21.437Z",
+  "updated_at": "2026-12-29T06:01:17.492Z",
   "reviews": [
+    {
+      "slug": "aiwritebook",
+      "tool_name": "AIWriteBook",
+      "category": "AI Writing Tools",
+      "cat_key": "content",
+      "seo_title": "AIWriteBook Review: Unleashing Your Author Potential",
+      "summary": "AIWriteBook empowers authors with advanced AI technology, making book writing and publishing effortless. Discover its features, pricing, and how it compares to Jasper AI and Writesonic!",
+      "best_for": "Content creators and authors",
+      "score": 90,
+      "review_url": "/reviews/aiwritebook/",
+      "website": "https://www.aiwritebook.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_AIWRITEBOOK}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 252,
+      "published_at": "2026-12-29T06:01:13.491Z"
+    },
     {
       "slug": "traversal-remote-desktop",
       "tool_name": "Traversal: Remote Desktop",
