@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-29T06:01:19.006Z",
+  "updated_at": "2026-12-31T06:02:12.711Z",
   "queue": [
+    {
+      "slug": "outpost",
+      "tool_name": "Outpost",
+      "review_url": "https://ozivx.com/reviews/outpost/",
+      "status": "ready",
+      "created_at": "2026-12-31T06:02:07.714Z",
+      "x_thread_hook": "We just reviewed Outpost (9.0/10) — pricing, pros/cons & head-to-head comparison vs SonarQube & CodeScene.\n\nFull breakdown:\nhttps://ozivx.com/reviews/outpost/\n\n#AI #SaaS",
+      "linkedin_post": "Evaluating Outpost for your 2026 stack?\n\nWe published an independent breakdown on OZIVX covering core features, pricing, and a head-to-head comparison with SonarQube and CodeScene.\n\nRead the full review: https://ozivx.com/reviews/outpost/",
+      "instagram_caption": "Comparing Outpost vs SonarQube & CodeScene in 2026? 🚀\n\nWe broke down pricing, pros/cons, and the best-for verdict on OZIVX (9.0/10).\n\nTap the link in bio to read the full review!\n🔗 https://ozivx.com/reviews/outpost/\n\n#AItools #SaaS #Automation #OZIVX",
+      "tiktok_script": "[0-3s HOOK] Looking for the best Code Review Tools tool in 2026? Let's break down Outpost.\n[3-18s BODY] We tested Outpost against SonarQube and CodeScene on OZIVX — covering real pricing, standout features, and who should actually use it (teams needing efficient code quality automation).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/outpost/ — link in bio."
+    },
+    {
+      "slug": "anvil",
+      "tool_name": "Anvil",
+      "review_url": "https://ozivx.com/reviews/anvil/",
+      "status": "ready",
+      "created_at": "2026-12-31T06:02:07.713Z",
+      "x_thread_hook": "Unlock your development potential with Anvil! Effortlessly build web applications using Python. Discover more: https://ozivx.com/reviews/anvil/ #WebDevelopment #Anvil #Python",
+      "linkedin_post": "🚀 Looking for a way to streamline your web application development? Anvil is the solution! With its intuitive interface and Python support, developers can easily create robust applications. In our review, discover how Anvil stacks up against competitors like Bubble and OutSystems. To learn more, read our full review: https://ozivx.com/reviews/anvil/",
+      "instagram_caption": "Ready to level up your web development game? Anvil makes it easy to create powerful web applications with its user-friendly tools and Python support. Check out our latest review to find out how Anvil compares to Bubble and OutSystems! 🚀✨ #WebDevelopment #Anvil #AItools #Python #Startup #ozivx",
+      "tiktok_script": "[0-3s HOOK] Want to build web apps effortlessly? Meet Anvil! 🚀 \n[3-18s BODY] It's a game-changer for developers, offering a drag-and-drop interface and Python support. Enjoy real-time collaboration and strong database integration—perfect for teams! \n[18-30s CTA] Ready to take your development skills to the next level? Learn more at ozivx.com/reviews/anvil!"
+    },
     {
       "slug": "aiwritebook",
       "tool_name": "AIWriteBook",
