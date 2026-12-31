@@ -1,9 +1,61 @@
 {
   "profile": "@ozivx01",
   "feed_url": "https://ozivx.com/tiktok-queue.json",
-  "updated_at": "2026-12-29T06:01:20.679Z",
-  "total_packages": 25,
+  "updated_at": "2026-12-31T06:02:14.256Z",
+  "total_packages": 27,
   "packages": [
+    {
+      "profile": "@ozivx01",
+      "slug": "outpost",
+      "tool_name": "Outpost",
+      "review_url": "https://ozivx.com/reviews/outpost/",
+      "hook": "Looking for the best Code Review Tools tool in 2026? Let's break down Outpost.",
+      "body": "We tested Outpost against SonarQube and CodeScene on OZIVX — covering real pricing, standout features, and who should actually use it (teams needing efficient code quality automation).",
+      "cta": "Get the full comparison table at https://ozivx.com/reviews/outpost/ — link in bio.",
+      "full_script": "[0-3s HOOK] Looking for the best Code Review Tools tool in 2026? Let's break down Outpost.\n[3-18s BODY] We tested Outpost against SonarQube and CodeScene on OZIVX — covering real pricing, standout features, and who should actually use it (teams needing efficient code quality automation).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/outpost/ — link in bio.",
+      "caption": "Looking for the best Code Review Tools tool in 2026? Let's break down Outpost.\n\nFull 2026 review & comparison: https://ozivx.com/reviews/outpost/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Outpost",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Outpost"
+      ],
+      "on_screen_text": [
+        "0-3s: Outpost Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/outpost/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-31T06:02:07.714Z"
+    },
+    {
+      "profile": "@ozivx01",
+      "slug": "anvil",
+      "tool_name": "Anvil",
+      "review_url": "https://ozivx.com/reviews/anvil/",
+      "hook": "Want to build web apps effortlessly? Meet Anvil! 🚀",
+      "body": "It's a game-changer for developers, offering a drag-and-drop interface and Python support. Enjoy real-time collaboration and strong database integration—perfect for teams!",
+      "cta": "Ready to take your development skills to the next level? Learn more at ozivx.com/reviews/anvil!",
+      "full_script": "[0-3s HOOK] Want to build web apps effortlessly? Meet Anvil! 🚀 \n[3-18s BODY] It's a game-changer for developers, offering a drag-and-drop interface and Python support. Enjoy real-time collaboration and strong database integration—perfect for teams! \n[18-30s CTA] Ready to take your development skills to the next level? Learn more at ozivx.com/reviews/anvil!",
+      "caption": "Want to build web apps effortlessly? Meet Anvil! 🚀\n\nFull 2026 review & comparison: https://ozivx.com/reviews/anvil/\nFollow @ozivx01 for daily AI & SaaS breakdowns.\n\n#AItools #SaaS #TechReview #Productivity #OZIVX #Anvil",
+      "hashtags": [
+        "#AItools",
+        "#SaaS",
+        "#TechReview",
+        "#Productivity",
+        "#OZIVX",
+        "#Anvil"
+      ],
+      "on_screen_text": [
+        "0-3s: Anvil Review (2026)",
+        "3-18s: Features, Pricing & Competitors",
+        "18-30s: Full Breakdown -> ozivx.com/reviews/anvil/"
+      ],
+      "status": "ready_to_post",
+      "created_at": "2026-12-31T06:02:07.713Z"
+    },
     {
       "profile": "@ozivx01",
       "slug": "aiwritebook",
