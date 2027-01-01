@@ -1,6 +1,38 @@
 {
-  "updated_at": "2026-12-31T06:02:11.211Z",
+  "updated_at": "2027-01-01T06:02:09.239Z",
   "reviews": [
+    {
+      "slug": "murror",
+      "tool_name": "Murror",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "Murror Review & Comparison (2026) | OZIVX",
+      "summary": "Independent review, pricing breakdown, and comparison of Murror on OZIVX.",
+      "best_for": "Video marketers and businesses",
+      "score": 85,
+      "review_url": "/reviews/murror/",
+      "website": "https://www.murror.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_MURROR}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2027-01-01T06:02:05.904Z"
+    },
+    {
+      "slug": "firecrawl",
+      "tool_name": "Firecrawl",
+      "category": "AI Video & UGC Creation",
+      "cat_key": "content",
+      "seo_title": "Firecrawl Review: AI Video Creation Simplified",
+      "summary": "Firecrawl is an AI-driven video creation tool designed to simplify the content production process for marketers and creators. Learn more about its features and pricing.",
+      "best_for": "Content creators and marketers",
+      "score": 95,
+      "review_url": "/reviews/firecrawl/",
+      "website": "https://www.firecrawl.com",
+      "affiliate_placeholder": "{{AFFILIATE_LINK_FIRECRAWL}}",
+      "commission_rate": "30% recurring (12 months)",
+      "projected_ltv_payout_usd": 248.4,
+      "published_at": "2027-01-01T06:02:05.903Z"
+    },
     {
       "slug": "outpost",
       "tool_name": "Outpost",
