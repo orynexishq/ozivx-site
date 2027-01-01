@@ -1,6 +1,28 @@
 {
-  "updated_at": "2026-12-31T06:02:12.711Z",
+  "updated_at": "2027-01-01T06:02:10.818Z",
   "queue": [
+    {
+      "slug": "murror",
+      "tool_name": "Murror",
+      "review_url": "https://ozivx.com/reviews/murror/",
+      "status": "ready",
+      "created_at": "2027-01-01T06:02:05.904Z",
+      "x_thread_hook": "We just reviewed Murror (8.5/10) — pricing, pros/cons & head-to-head comparison vs Wideo & Animaker.\n\nFull breakdown:\nhttps://ozivx.com/reviews/murror/\n\n#AI #SaaS",
+      "linkedin_post": "Evaluating Murror for your 2026 stack?\n\nWe published an independent breakdown on OZIVX covering core features, pricing, and a head-to-head comparison with Wideo and Animaker.\n\nRead the full review: https://ozivx.com/reviews/murror/",
+      "instagram_caption": "Comparing Murror vs Wideo & Animaker in 2026? 🚀\n\nWe broke down pricing, pros/cons, and the best-for verdict on OZIVX (8.5/10).\n\nTap the link in bio to read the full review!\n🔗 https://ozivx.com/reviews/murror/\n\n#AItools #SaaS #Automation #OZIVX",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Murror.\n[3-18s BODY] We tested Murror against Wideo and Animaker on OZIVX — covering real pricing, standout features, and who should actually use it (Video marketers and businesses).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/murror/ — link in bio."
+    },
+    {
+      "slug": "firecrawl",
+      "tool_name": "Firecrawl",
+      "review_url": "https://ozivx.com/reviews/firecrawl/",
+      "status": "ready",
+      "created_at": "2027-01-01T06:02:05.903Z",
+      "x_thread_hook": "Create stunning videos effortlessly with Firecrawl! Discover how this AI tool competes with Vidnoz & InVideo: https://ozivx.com/reviews/firecrawl/ #VideoCreation #AI #ContentCreation",
+      "linkedin_post": "🚀 Dive into the world of AI video creation with Firecrawl! If you're a content creator or marketer looking for an intuitive tool to streamline your video production process, this is worth checking out. With its advanced features and user-friendly interface, Firecrawl is set to revolutionize how you create videos. Learn more about Firecrawl and how it stacks up against competitors like Vidnoz and InVideo at https://ozivx.com/reviews/firecrawl/. #Firecrawl #AIVideo #ContentCreators #VideoMarketing",
+      "instagram_caption": "🎥 Ready to elevate your video content? Meet Firecrawl, the AI tool that makes video creation effortless! Perfect for marketers and content creators alike. Check out our in-depth review and see how it compares against the competition! 👉 Link in bio! #Firecrawl #VideoCreation #ContentMarketing #AIVideo #Marketers #VideoContent",
+      "tiktok_script": "[0-3s HOOK] Looking for the best AI Video & UGC Creation tool in 2026? Let's break down Firecrawl.\n[3-18s BODY] We tested Firecrawl against Vidnoz and InVideo on OZIVX — covering real pricing, standout features, and who should actually use it (Content creators and marketers).\n[18-30s CTA] Get the full comparison table at https://ozivx.com/reviews/firecrawl/ — link in bio."
+    },
     {
       "slug": "outpost",
       "tool_name": "Outpost",
